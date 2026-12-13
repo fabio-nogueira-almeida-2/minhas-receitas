@@ -2,7 +2,7 @@
   "sourceUrl": "https://www.icloud.com/notes/0b0gbmq7WPiv1X6_Y3_APDFXA",
   "sourceName": "Pasta 'Receitas' — Apple Notes & Lembretes",
   "owner": "Fábio Nogueira",
-  "lastSynced": "2026-12-13T16:55:31.127Z",
+  "lastSynced": "2026-12-13T17:02:57.643Z",
   "isSampleData": false,
   "recipes": [
     {
@@ -1381,8 +1381,8 @@
     {
       "id": "pork-belly-burnt-ends",
       "title": "Pork Belly Burnt Ends — \"Bolo de Cenoura\"",
-      "category": "food",
-      "subcategory": "Churrasco & BBQ",
+      "category": "bbq",
+      "subcategory": "American Barbecue",
       "flavorProfile": [
         "defumado",
         "caramelizado",
@@ -1509,8 +1509,8 @@
     {
       "id": "molho-barbecue-pitmaster",
       "title": "Molho Barbecue do Pitmaster",
-      "category": "food",
-      "subcategory": "Churrasco & BBQ",
+      "category": "bbq",
+      "subcategory": "American Barbecue",
       "flavorProfile": [
         "agridoce",
         "picante",
@@ -1629,8 +1629,8 @@
     {
       "id": "dry-rub-bbq",
       "title": "Dry Rub para BBQ",
-      "category": "food",
-      "subcategory": "Churrasco & BBQ",
+      "category": "bbq",
+      "subcategory": "American Barbecue",
       "flavorProfile": [
         "especiado",
         "defumado",
@@ -1696,8 +1696,8 @@
     {
       "id": "chimichurri",
       "title": "Chimichurri",
-      "category": "food",
-      "subcategory": "Churrasco & BBQ",
+      "category": "bbq",
+      "subcategory": "American Barbecue",
       "flavorProfile": [
         "herbáceo",
         "ácido",
@@ -1769,8 +1769,8 @@
     {
       "id": "acompanhamentos-bbq",
       "title": "Acompanhamentos para American BBQ",
-      "category": "food",
-      "subcategory": "Churrasco & BBQ",
+      "category": "bbq",
+      "subcategory": "American Barbecue",
       "flavorProfile": [
         "bbq",
         "conforto",
@@ -1890,7 +1890,6 @@
       "tags": [
         "Molhos",
         "Entradinhas",
-        "BBQ",
         "Rápido"
       ],
       "image": "./assets/images/maionese-manjericao.jpg",
@@ -2666,8 +2665,8 @@
     {
       "id": "american-bbq-guia-pit",
       "title": "American BBQ — Guia do Pit Smoker",
-      "category": "food",
-      "subcategory": "Churrasco & BBQ",
+      "category": "bbq",
+      "subcategory": "American Barbecue",
       "flavorProfile": [
         "defumado",
         "bbq",
@@ -2819,8 +2818,8 @@
     {
       "id": "carne-defumada",
       "title": "Carne Defumada",
-      "category": "food",
-      "subcategory": "Churrasco & BBQ",
+      "category": "bbq",
+      "subcategory": "American Barbecue",
       "flavorProfile": [
         "defumado",
         "suculento",
@@ -3211,7 +3210,13 @@
         "Abra cada porção com rolo em discos de aproximadamente 20 cm de diâmetro.",
         "Aqueça uma frigideira em fogo médio com gotas de azeite e doure cada disco por 1 a 2 min de cada lado."
       ],
-      "tips": "Mantenha os pães prontos embrulhados em um pano limpo para conservar o vapor e a maciez."
+      "tips": "Mantenha os pães prontos embrulhados em um pano limpo para conservar o vapor e a maciez.",
+      "references": [
+        {
+          "label": "Vídeo de referência — Greek Pita Bread (YouTube)",
+          "url": "https://www.youtube.com/watch?v=KjMvpNBCR4w"
+        }
+      ]
     },
     {
       "id": "batata-frita",
@@ -3337,7 +3342,6 @@
       "difficulty": "Fácil",
       "tags": [
         "Entradinhas",
-        "BBQ",
         "Salada",
         "Acompanhamento"
       ],

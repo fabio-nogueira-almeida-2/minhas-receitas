@@ -1,4 +1,4 @@
-const CACHE_NAME = 'receitas-pwa-v7';
+const CACHE_NAME = 'receitas-pwa-v8';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -12,6 +12,11 @@ const STATIC_ASSETS = [
   './js/discovery.js',
   './manifest.json',
   './assets/icon.svg',
+  './assets/apple-touch-icon.png',
+  './assets/icon-152.png',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/favicon-32.png',
   './assets/images/negroni.jpg',
   './assets/images/old-fashioned.jpg',
   './assets/images/fitzgerald.jpg',

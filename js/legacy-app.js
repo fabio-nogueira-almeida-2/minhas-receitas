@@ -12,9 +12,8 @@
   var state = {
     recipes: [],
     favorites: {},
-    view: 'catalog',         // 'catalog' | 'detail' | 'bbq' | 'pantry' | 'discover'
-    prevView: 'catalog',
-    category: 'all',         // 'all' | 'drink' | 'food' | 'favorites'
+    section: 'drink',        // 'drink' | 'food' | 'bbq' | 'favorites' | 'pantry' | 'discover' | 'detail'
+    prevSection: 'drink',
     tag: '',
     search: '',
     visualMode: 'photo',     // 'photo' | 'illustration'
@@ -30,6 +29,24 @@
     discoverQuery: '',
     discoverSource: null,
     timer: { remaining: 0, running: false, id: null, label: '' }
+  };
+
+  var CATEGORY_META = {
+    drink: {
+      title: 'Drinks',
+      sub: 'Coquet\u00E9is cl\u00E1ssicos, aperitivos, sours e highballs.',
+      placeholder: 'Buscar drinks por nome ou destilado (ex.: gin, bourbon, campari)...'
+    },
+    food: {
+      title: 'Comidas',
+      sub: 'Pratos principais, entradinhas, empanadas, p\u00E3es e molhos.',
+      placeholder: 'Buscar comidas por nome ou ingrediente (ex.: empanada, pita, risoto)...'
+    },
+    favorites: {
+      title: 'Favoritas',
+      sub: 'Suas receitas marcadas com cora\u00E7\u00E3o em qualquer categoria.',
+      placeholder: 'Buscar nas suas favoritas...'
+    }
   };
 
   var BBQ_TEMPERATURES = [
@@ -109,7 +126,7 @@
       baseSpirit: 'Whisky',
       prepTime: '5 min',
       keywords: ['gengibre', 'whisky', 'moscow', 'mule', 'mel', 'citrico', 'picante', 'defumado', 'bbq'],
-      why: 'Une gengibre e lim\u00E3o (como no Moscow Mule) com whisky escoc\u00EAs, mel e final defumado — combina demais com BBQ.',
+      why: 'Une gengibre e lim\u00E3o (como no Moscow Mule) com whisky escoc\u00EAs, mel e final defumado \u2014 combina demais com BBQ.',
       ingredients: ['50 ml Blended Scotch Whisky', '20 ml Lim\u00E3o siciliano', '20 ml Xarope de mel e gengibre', '7 ml Whisky defumado (Islay)'],
       steps: ['Bata o blended whisky, lim\u00E3o e xarope com gelo e coe para copo baixo com gelo grande.', 'Flutue o whisky defumado por cima.']
     },
@@ -135,7 +152,7 @@
     },
     {
       title: 'Pulled Pork no Pit Smoker',
-      category: 'food',
+      category: 'bbq',
       prepTime: 'Low & Slow',
       keywords: ['bbq', 'churrasco', 'pit', 'smoker', 'defumado', 'porco', 'carne', 'lanche', 'coleslaw'],
       why: 'Cl\u00E1ssico absoluto do American BBQ (grelha do meio, 96\u201398 \u00B0C internos) que combina perfeitamente com seu Coleslaw.',
@@ -143,17 +160,8 @@
       steps: ['Defume a 110\u2013130 \u00B0C na grelha do meio borrifando Spritz apenas na carne.', 'Embale no Stall (~72 \u00B0C) e leve at\u00E9 96\u201398 \u00B0C com sonda entrando macia.', 'Descanse 30 min e desfie.']
     },
     {
-      title: 'Pork Belly Burnt Ends',
-      category: 'food',
-      prepTime: '4 h',
-      keywords: ['bbq', 'churrasco', 'pit', 'smoker', 'defumado', 'porco', 'agridoce', 'entradinha', 'petisco'],
-      why: 'Cubos caramelizados de barriga su\u00EDna defumada no pit — petisco irresist\u00EDvel na linha do seu Bolinho de Porco Agridoce.',
-      ingredients: ['1,5 kg Barriga su\u00EDna sem pele em cubos', 'Dry rub de BBQ', 'Manteiga, a\u00E7\u00FAcar mascavo e molho barbecue'],
-      steps: ['Defume os cubos temperados a 120 \u00B0C por 2h30.', 'Transfira para forma de alum\u00EDnio com manteiga, mascavo e molho BBQ, cubra e asse at\u00E9 derreter (~96 \u00B0C).']
-    },
-    {
       title: 'Mac and Cheese Defumado',
-      category: 'food',
+      category: 'bbq',
       prepTime: '40 min',
       keywords: ['bbq', 'churrasco', 'queijo', 'gorgonzola', 'cremoso', 'prato', 'acompanhamento', 'massa'],
       why: 'Acompanhamento cl\u00E1ssico de American BBQ que pode ir direto para o pit smoker nos \u00FAltimos 25 minutos para ganhar aroma de fuma\u00E7a.',
@@ -235,6 +243,18 @@
     return s;
   }
 
+  function getCategoryLabel(cat) {
+    if (cat === 'drink') return 'Drink';
+    if (cat === 'bbq') return 'American BBQ';
+    return 'Comida';
+  }
+
+  function getCategoryBadgeClass(cat) {
+    if (cat === 'food') return 'is-food';
+    if (cat === 'bbq') return 'is-bbq';
+    return '';
+  }
+
   function safeGetStorage(key) {
     try { return window.localStorage.getItem(key); } catch (e) { return null; }
   }
@@ -254,11 +274,14 @@
     return (rounded % 1 === 0) ? String(rounded) : String(rounded).replace('.', ',');
   }
 
-  /* ---- Inline Editorial SVG Illustrations (Safari 9 Native Support) ---- */
+  /* ---- Guaranteed Editorial SVG Illustrations (Safari 9 Native Support) ---- */
 
   function renderIllustration(recipe) {
-    if (recipe.category === 'drink') {
-      var v = recipe.visual || {};
+    var cat = recipe ? recipe.category : 'food';
+    var name = norm((recipe && recipe.title) || '');
+
+    if (cat === 'drink') {
+      var v = (recipe && recipe.visual) || {};
       var glass = v.glass || 'rocks';
       var color = v.liquidColor || '#B84A27';
       var bodySvg = '';
@@ -302,6 +325,86 @@
         bodySvg + '</svg>';
     }
 
+    if (cat === 'bbq') {
+      if (name.indexOf('rub') !== -1) {
+        return '<svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="120" cy="112" r="78" fill="#B84A27" fill-opacity="0.14"/>' +
+          '<rect x="86" y="76" width="68" height="104" rx="14" fill="#FFFDF9" stroke="#3A312B" stroke-width="3"/>' +
+          '<rect x="92" y="100" width="56" height="72" rx="8" fill="#B84A27"/>' +
+          '<rect x="92" y="56" width="56" height="20" rx="6" fill="#3A312B"/>' +
+          '<rect x="96" y="116" width="48" height="30" rx="4" fill="#FAF6F0"/>' +
+          '<line x1="104" y1="127" x2="136" y2="127" stroke="#3A312B" stroke-width="2.5"/>' +
+          '<line x1="108" y1="136" x2="132" y2="136" stroke="#B84A27" stroke-width="2"/>' +
+          '</svg>';
+      }
+      if (name.indexOf('molho') !== -1 || name.indexOf('chimichurri') !== -1) {
+        var sauceFill = name.indexOf('chimichurri') !== -1 ? '#3F6347' : '#7A2314';
+        return '<svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="120" cy="112" r="78" fill="' + sauceFill + '" fill-opacity="0.14"/>' +
+          '<path d="M56 122 C56 164 84 180 120 180 C156 180 184 164 184 122 Z" fill="#FFFDF9" stroke="#3A312B" stroke-width="3"/>' +
+          '<ellipse cx="120" cy="122" rx="64" ry="18" fill="' + sauceFill + '" stroke="#3A312B" stroke-width="3"/>' +
+          '<line x1="142" y1="116" x2="178" y2="70" stroke="#3A312B" stroke-width="4"/>' +
+          '</svg>';
+      }
+      // Pit Smoker barrel + flame
+      return '<svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">' +
+        '<circle cx="120" cy="112" r="78" fill="#B84A27" fill-opacity="0.15"/>' +
+        '<path d="M84 54 C78 44 90 36 86 28" fill="none" stroke="#887B70" stroke-width="3"/>' +
+        '<path d="M98 52 C92 42 104 34 100 26" fill="none" stroke="#887B70" stroke-width="2.5"/>' +
+        '<rect x="84" y="60" width="12" height="34" rx="3" fill="#3A312B"/>' +
+        '<rect x="64" y="92" width="100" height="58" rx="22" fill="#2B2521" stroke="#1E1915" stroke-width="3"/>' +
+        '<rect x="156" y="108" width="34" height="36" rx="10" fill="#B84A27" stroke="#1E1915" stroke-width="3"/>' +
+        '<line x1="88" y1="150" x2="78" y2="188" stroke="#3A312B" stroke-width="4"/>' +
+        '<line x1="144" y1="150" x2="154" y2="188" stroke="#3A312B" stroke-width="4"/>' +
+        '<circle cx="114" cy="118" r="10" fill="#FAF6F0" stroke="#B84A27" stroke-width="2.5"/>' +
+        '</svg>';
+    }
+
+    // Food illustrations matched by dish family
+    if (name.indexOf('empanada') !== -1) {
+      return '<svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">' +
+        '<circle cx="120" cy="112" r="76" fill="#C98A3A" fill-opacity="0.16"/>' +
+        '<path d="M56 146 C62 84 178 84 184 146 Z" fill="#DDA04E" stroke="#3A312B" stroke-width="3"/>' +
+        '<path d="M62 146 Q120 162 178 146" fill="none" stroke="#8C5319" stroke-width="3"/>' +
+        '</svg>';
+    }
+    if (name.indexOf('pizza') !== -1) {
+      return '<svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">' +
+        '<circle cx="120" cy="112" r="76" fill="#B84A27" fill-opacity="0.14"/>' +
+        '<polygon points="120,48 182,168 58,168" fill="#F2C978" stroke="#3A312B" stroke-width="3"/>' +
+        '<path d="M54 166 Q120 184 186 166" fill="none" stroke="#C57B3A" stroke-width="10"/>' +
+        '<circle cx="116" cy="110" r="9" fill="#B84A27"/>' +
+        '<circle cx="136" cy="138" r="9" fill="#B84A27"/>' +
+        '<circle cx="96" cy="144" r="8" fill="#3F6347"/>' +
+        '</svg>';
+    }
+    if (name.indexOf('pao') !== -1 || name.indexOf('pita') !== -1 || name.indexOf('torrad') !== -1 || name.indexOf('massa') !== -1) {
+      return '<svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">' +
+        '<circle cx="120" cy="112" r="76" fill="#C98A3A" fill-opacity="0.15"/>' +
+        '<ellipse cx="120" cy="126" rx="70" ry="38" fill="#E3B169" stroke="#3A312B" stroke-width="3"/>' +
+        '<path d="M84 114 Q102 126 112 138" fill="none" stroke="#8C5319" stroke-width="3"/>' +
+        '<path d="M114 106 Q132 120 142 136" fill="none" stroke="#8C5319" stroke-width="3"/>' +
+        '</svg>';
+    }
+    if (name.indexOf('pesto') !== -1 || name.indexOf('molho') !== -1 || name.indexOf('maionese') !== -1) {
+      return '<svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">' +
+        '<circle cx="120" cy="112" r="76" fill="#3F6347" fill-opacity="0.15"/>' +
+        '<path d="M58 124 C58 164 86 180 120 180 C154 180 182 164 182 124 Z" fill="#FFFDF9" stroke="#3A312B" stroke-width="3"/>' +
+        '<ellipse cx="120" cy="124" rx="62" ry="18" fill="#4C7A4A" stroke="#3A312B" stroke-width="3"/>' +
+        '<circle cx="108" cy="122" r="5" fill="#F2E7D8"/>' +
+        '<circle cx="134" cy="126" r="4" fill="#F2E7D8"/>' +
+        '</svg>';
+    }
+    if (name.indexOf('coleslaw') !== -1 || name.indexOf('salada') !== -1 || name.indexOf('berinjela') !== -1 || name.indexOf('abobrinha') !== -1) {
+      return '<svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">' +
+        '<circle cx="120" cy="112" r="76" fill="#3F6347" fill-opacity="0.14"/>' +
+        '<path d="M56 126 C56 168 86 182 120 182 C154 182 184 168 184 126 Z" fill="#FAF6F0" stroke="#3A312B" stroke-width="3"/>' +
+        '<circle cx="96" cy="114" r="18" fill="#6E9A68"/>' +
+        '<circle cx="122" cy="108" r="20" fill="#3F6347"/>' +
+        '<circle cx="146" cy="116" r="16" fill="#C97343"/>' +
+        '</svg>';
+    }
+
     return '<svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">' +
       '<circle cx="120" cy="112" r="76" fill="#3F6347" fill-opacity="0.12"/>' +
       '<ellipse cx="120" cy="128" rx="72" ry="40" fill="#FAF6F0" stroke="#3A312B" stroke-width="3"/>' +
@@ -311,13 +414,24 @@
       '</svg>';
   }
 
+  // Global Safari 9 onerror fallback so NO card or detail ever stays blank
+  window.__legacyImgFallback = function (imgEl, recipeId) {
+    if (!imgEl || !imgEl.parentNode) return;
+    var recipe = findRecipeById(recipeId);
+    var box = document.createElement('div');
+    box.className = 'card-svg-box';
+    box.innerHTML = renderIllustration(recipe || { category: 'food', title: imgEl.alt || '' });
+    imgEl.parentNode.replaceChild(box, imgEl);
+  };
+
   function renderMediaInner(recipe, forceMode) {
     var mode = forceMode || (recipe.category === 'drink' ? state.visualMode : 'photo');
     var hasPhoto = recipe.image && recipe.image.length > 0;
     if (mode === 'illustration' || !hasPhoto) {
       return '<div class="card-svg-box">' + renderIllustration(recipe) + '</div>';
     }
-    return '<img src="' + esc(recipe.image) + '" alt="' + esc(recipe.title) + '" />';
+    var safeId = String(recipe.id || '').replace(/'/g, '');
+    return '<img src="' + esc(recipe.image) + '" alt="' + esc(recipe.title) + '" onerror="window.__legacyImgFallback(this,\'' + safeId + '\')" />';
   }
 
   /* ---- Data Loading via XMLHttpRequest ---- */
@@ -365,32 +479,66 @@
     safeSetStorage(STORAGE_FAVS, JSON.stringify(arr));
   }
 
-  /* ---- View Switching ---- */
+  /* ---- Counts & Section Switching (Strict 3-Category Separation) ---- */
 
-  function showView(name) {
-    if (name !== 'detail') state.prevView = state.view === 'detail' ? state.prevView : state.view;
-    state.view = name;
+  function updateNavCounts() {
+    var drinks = 0;
+    var foods = 0;
+    var bbq = 0;
+    var favs = 0;
+    for (var i = 0; i < state.recipes.length; i++) {
+      var r = state.recipes[i];
+      if (r.category === 'drink') drinks++;
+      else if (r.category === 'bbq') bbq++;
+      else foods++;
+      if (state.favorites[r.id]) favs++;
+    }
+    if (byId('count-drink')) byId('count-drink').innerHTML = drinks;
+    if (byId('count-food')) byId('count-food').innerHTML = foods;
+    if (byId('count-bbq')) byId('count-bbq').innerHTML = bbq;
+    if (byId('count-favorites')) byId('count-favorites').innerHTML = favs;
+  }
 
-    var views = ['catalog', 'detail', 'bbq', 'pantry', 'discover'];
-    for (var i = 0; i < views.length; i++) {
-      var el = byId('view-' + views[i]);
+  function showSection(name) {
+    if (name !== 'detail') {
+      state.prevSection = (state.section === 'detail') ? state.prevSection : state.section;
+      if (state.section !== name) {
+        state.tag = '';
+        state.search = '';
+        if (byId('search-input')) byId('search-input').value = '';
+        if (byId('search-clear')) addClass(byId('search-clear'), 'is-hidden');
+      }
+    }
+    state.section = name;
+
+    var isCatalog = (name === 'drink' || name === 'food' || name === 'favorites');
+    var viewPairs = [
+      ['view-catalog', isCatalog],
+      ['view-detail', name === 'detail'],
+      ['view-bbq', name === 'bbq'],
+      ['view-pantry', name === 'pantry'],
+      ['view-discover', name === 'discover']
+    ];
+    var i;
+    for (i = 0; i < viewPairs.length; i++) {
+      var el = byId(viewPairs[i][0]);
       if (el) {
-        if (views[i] === name) removeClass(el, 'is-hidden');
+        if (viewPairs[i][1]) removeClass(el, 'is-hidden');
         else addClass(el, 'is-hidden');
       }
     }
 
-    var navMap = { catalog: 'nav-catalog', bbq: 'nav-bbq', pantry: 'nav-pantry', discover: 'nav-discover' };
-    for (var key in navMap) {
-      if (!navMap.hasOwnProperty(key)) continue;
-      var btn = byId(navMap[key]);
+    var navIds = ['drink', 'food', 'bbq', 'favorites', 'pantry', 'discover'];
+    for (i = 0; i < navIds.length; i++) {
+      var btn = byId('nav-' + navIds[i]);
       if (btn) {
-        if (key === name) addClass(btn, 'is-active');
+        if (navIds[i] === name) addClass(btn, 'is-active');
         else removeClass(btn, 'is-active');
       }
     }
 
-    if (name === 'catalog') renderCatalog();
+    updateNavCounts();
+    if (isCatalog) renderCatalog();
     else if (name === 'bbq') renderBbq();
     else if (name === 'pantry') renderPantry();
     else if (name === 'discover') renderDiscover();
@@ -402,7 +550,8 @@
 
   function buildCard(recipe, matchLabel) {
     var isFav = !!state.favorites[recipe.id];
-    var isFood = recipe.category === 'food';
+    var badgeCls = getCategoryBadgeClass(recipe.category);
+    var badgeLabel = getCategoryLabel(recipe.category);
     var tagsHtml = '';
     var tags = recipe.tags || [];
     for (var i = 0; i < tags.length && i < 3; i++) {
@@ -416,13 +565,13 @@
         '<div class="recipe-card" data-open-id="' + esc(recipe.id) + '">' +
           '<div class="card-media">' +
             renderMediaInner(recipe, null) +
-            '<span class="card-badge ' + (isFood ? 'is-food' : '') + '">' + (isFood ? 'Comida' : 'Bebida') + '</span>' +
+            '<span class="card-badge ' + badgeCls + '">' + badgeLabel + '</span>' +
             '<button type="button" class="card-fav ' + (isFav ? 'is-fav' : '') + '" data-fav-id="' + esc(recipe.id) + '">' + (isFav ? '\u2665' : '\u2661') + '</button>' +
             (matchLabel ? '<span class="card-match">' + esc(matchLabel) + '</span>' : '') +
           '</div>' +
           '<div class="card-body">' +
             '<div class="card-meta clearfix">' +
-              '<span>' + esc(recipe.subcategory || (isFood ? 'Cozinha' : 'Coquetelaria')) + '</span>' +
+              '<span>' + esc(recipe.subcategory || badgeLabel) + '</span>' +
               '<span class="card-meta-right">' + esc(recipe.prepTime || '') + '</span>' +
             '</div>' +
             '<h3 class="card-title">' + esc(recipe.title) + '</h3>' +
@@ -437,37 +586,24 @@
     );
   }
 
-  /* ---- Catalog View ---- */
+  /* ---- Isolated Category Catalog View ---- */
 
   function renderCatalog() {
-    var total = state.recipes.length;
-    var drinks = 0;
-    var foods = 0;
-    var favs = 0;
-    var i;
+    updateNavCounts();
 
-    for (i = 0; i < total; i++) {
-      if (state.recipes[i].category === 'drink') drinks++;
-      else foods++;
-      if (state.favorites[state.recipes[i].id]) favs++;
+    var sec = state.section;
+    var meta = CATEGORY_META[sec] || CATEGORY_META.drink;
+    if (byId('catalog-title')) byId('catalog-title').innerHTML = esc(meta.title);
+    if (byId('catalog-sub')) byId('catalog-sub').innerHTML = esc(meta.sub);
+    if (byId('search-input')) byId('search-input').placeholder = meta.placeholder;
+
+    // Photo/Illustration switch belongs strictly to Drinks
+    var visWrap = byId('visual-switch');
+    if (visWrap) {
+      if (sec === 'drink') removeClass(visWrap, 'is-hidden');
+      else addClass(visWrap, 'is-hidden');
     }
 
-    byId('count-all').innerHTML = total;
-    byId('count-drink').innerHTML = drinks;
-    byId('count-food').innerHTML = foods;
-    byId('count-favorites').innerHTML = favs;
-
-    // Update active category pill
-    var cats = ['all', 'drink', 'food', 'favorites'];
-    for (i = 0; i < cats.length; i++) {
-      var pill = byId('tab-' + cats[i]);
-      if (pill) {
-        if (cats[i] === state.category) addClass(pill, 'is-active');
-        else removeClass(pill, 'is-active');
-      }
-    }
-
-    // Visual switch buttons
     if (state.visualMode === 'photo') {
       addClass(byId('vbtn-photo'), 'is-active');
       removeClass(byId('vbtn-illus'), 'is-active');
@@ -476,14 +612,16 @@
       addClass(byId('vbtn-illus'), 'is-active');
     }
 
-    // Build tag strip
+    // Build category-specific tag strip
+    var total = state.recipes.length;
     var tagCounts = {};
     var tagOrder = [];
+    var i;
     for (i = 0; i < total; i++) {
       var r = state.recipes[i];
-      if (state.category === 'drink' && r.category !== 'drink') continue;
-      if (state.category === 'food' && r.category !== 'food') continue;
-      if (state.category === 'favorites' && !state.favorites[r.id]) continue;
+      if (sec === 'drink' && r.category !== 'drink') continue;
+      if (sec === 'food' && r.category !== 'food') continue;
+      if (sec === 'favorites' && !state.favorites[r.id]) continue;
       var rt = r.tags || [];
       for (var t = 0; t < rt.length; t++) {
         if (!tagCounts[rt[t]]) {
@@ -501,16 +639,16 @@
     }
     byId('tag-row').innerHTML = tagHtml;
 
-    // Filter recipes
+    // Filter recipes strictly inside active category
     var q = norm(state.search);
     var html = '';
     var shown = 0;
 
     for (i = 0; i < total; i++) {
       var item = state.recipes[i];
-      if (state.category === 'drink' && item.category !== 'drink') continue;
-      if (state.category === 'food' && item.category !== 'food') continue;
-      if (state.category === 'favorites' && !state.favorites[item.id]) continue;
+      if (sec === 'drink' && item.category !== 'drink') continue;
+      if (sec === 'food' && item.category !== 'food') continue;
+      if (sec === 'favorites' && !state.favorites[item.id]) continue;
 
       if (state.tag) {
         var hasTag = false;
@@ -537,7 +675,7 @@
     if (shown === 0) {
       byId('cards-grid').innerHTML =
         '<div class="section-card" style="text-align:center;">' +
-          '<h3>Nenhuma receita encontrada na sua lista</h3>' +
+          '<h3>Nenhuma receita encontrada nesta categoria</h3>' +
           '<p>Que tal pesquisar receitas parecidas fora da sua lista?</p>' +
           '<button type="button" class="btn btn-primary" id="btn-empty-sim">Buscar fora da lista</button>' +
           '<button type="button" class="btn btn-outline" id="btn-empty-reset">Limpar filtros</button>' +
@@ -574,20 +712,20 @@
     state.checkedIngs = {};
     state.doneSteps = {};
     renderDetail();
-    showView('detail');
+    showSection('detail');
   }
 
   function renderDetail() {
     var recipe = findRecipeById(state.currentRecipeId);
     if (!recipe) return;
 
-    var isFood = recipe.category === 'food';
+    var isDrink = recipe.category === 'drink';
     var isFav = !!state.favorites[recipe.id];
     var servingsScaled = recipe.servings ? formatScaled(recipe.servings, state.scale) : '1';
-    var servingLabel = recipe.servingLabel || (isFood ? 'por\u00E7\u00F5es' : 'dose');
+    var servingLabel = recipe.servingLabel || (isDrink ? 'dose' : 'por\u00E7\u00F5es');
 
     var visualBtns = '';
-    if (!isFood) {
+    if (isDrink) {
       visualBtns =
         '<div style="text-align:center;margin-bottom:14px;">' +
           '<button type="button" class="btn btn-sm ' + (state.detailVisual === 'photo' ? 'btn-primary' : 'btn-outline') + '" data-dvis="photo">Foto de Refer\u00EAncia</button>' +
@@ -595,7 +733,7 @@
         '</div>';
     }
 
-    // Reference Tables (e.g., American BBQ temperatures)
+    // Reference Tables
     var refTablesHtml = '';
     var tables = recipe.referenceTables || [];
     for (var tb = 0; tb < tables.length; tb++) {
@@ -654,7 +792,7 @@
         '</li>';
     }
 
-    // References
+    // References (e.g. YouTube video reference for Pão de Pita, BBQ links)
     var refsHtml = '';
     var refs = recipe.references || [];
     if (refs.length) {
@@ -673,6 +811,7 @@
       '<div class="detail-card">' +
         '<div class="detail-media">' + renderMediaInner(recipe, state.detailVisual) + '</div>' +
         visualBtns +
+        '<span class="mini-tag" style="margin-bottom:8px;">' + esc(getCategoryLabel(recipe.category)) + '</span>' +
         '<h2 class="detail-title">' + esc(recipe.title) + '</h2>' +
         '<p class="detail-desc">' + esc(recipe.description || '') + '</p>' +
         '<div class="meta-strip">' +
@@ -699,12 +838,14 @@
       '</div>';
   }
 
-  /* ---- Dedicated American BBQ View ---- */
+  /* ---- Dedicated American Barbecue View (Strictly category === 'bbq') ---- */
 
   function renderBbq() {
-    // Temperature cards
+    updateNavCounts();
+
     var tempHtml = '';
-    for (var i = 0; i < BBQ_TEMPERATURES.length; i++) {
+    var i;
+    for (i = 0; i < BBQ_TEMPERATURES.length; i++) {
       var item = BBQ_TEMPERATURES[i];
       if (state.bbqGroup !== 'all' && item.group !== state.bbqGroup) continue;
       tempHtml +=
@@ -717,7 +858,6 @@
     }
     byId('bbq-temp-grid').innerHTML = tempHtml;
 
-    // Filter pills active state
     var groups = ['all', 'bovino', 'suino', 'aves', 'burger'];
     for (i = 0; i < groups.length; i++) {
       var gb = byId('bbq-g-' + groups[i]);
@@ -727,7 +867,6 @@
       }
     }
 
-    // Spritz calculator
     var vol = state.spritzVol;
     var vinegar = Math.round(vol / 3);
     var appleJuice = vol - vinegar;
@@ -754,12 +893,11 @@
       }
     }
 
-    // BBQ Recipes from main list
+    // Strictly show only recipes categorized as 'bbq'
     var bbqHtml = '';
     for (i = 0; i < state.recipes.length; i++) {
       var r = state.recipes[i];
-      var blob = norm([r.title, r.subcategory, (r.tags || []).join(' ')].join(' '));
-      if (blob.indexOf('bbq') !== -1 || blob.indexOf('churrasco') !== -1 || blob.indexOf('defumad') !== -1) {
+      if (r.category === 'bbq') {
         bbqHtml += buildCard(r, '');
       }
     }
@@ -852,7 +990,8 @@
     var scored = [];
     for (i = 0; i < EXTERNAL_CATALOG.length; i++) {
       var cand = EXTERNAL_CATALOG[i];
-      if (state.discoverType !== 'all' && cand.category !== state.discoverType) continue;
+      var candGroup = cand.category === 'drink' ? 'drink' : 'food';
+      if (state.discoverType !== 'all' && candGroup !== state.discoverType) continue;
       if (isInUserList(cand.title)) continue;
 
       var hay = norm(cand.title + ' ' + (cand.baseSpirit || '') + ' ' + cand.why + ' ' + cand.keywords.join(' ') + ' ' + cand.ingredients.join(' '));
@@ -877,7 +1016,7 @@
         '<div class="discover-card">' +
           '<div class="clearfix" style="margin-bottom:4px;">' +
             '<strong style="font-family:Georgia,serif;font-size:19px;">' + esc(d.title) + '</strong> ' +
-            '<span class="mini-tag" style="float:right;">' + (d.category === 'food' ? 'Comida' : 'Bebida') + ' \u00B7 ' + esc(d.prepTime) + '</span>' +
+            '<span class="mini-tag" style="float:right;">' + esc(getCategoryLabel(d.category)) + ' \u00B7 ' + esc(d.prepTime) + '</span>' +
           '</div>' +
           '<p class="discover-why">' + esc(d.why) + '</p>' +
           '<p style="font-size:14px;margin:0 0 8px 0;"><strong>Ingredientes:</strong> ' + esc(d.ingredients.join(' \u00B7 ')) + '</p>' +
@@ -904,18 +1043,19 @@
           id: 'ext-' + (new Date().getTime()),
           title: d.title,
           category: d.category,
-          subcategory: d.category === 'food' ? 'Descobertas' : ('Descobertas (' + (d.baseSpirit || 'Bar') + ')'),
+          subcategory: d.category === 'bbq' ? 'American Barbecue' : (d.category === 'food' ? 'Descobertas' : ('Descobertas (' + (d.baseSpirit || 'Bar') + ')')),
           baseSpirit: d.baseSpirit || '',
           description: d.why,
           prepTime: d.prepTime,
-          servings: d.category === 'food' ? 2 : 1,
-          servingLabel: d.category === 'food' ? 'por\u00E7\u00F5es' : 'dose',
+          servings: d.category === 'drink' ? 1 : 2,
+          servingLabel: d.category === 'drink' ? 'dose' : 'por\u00E7\u00F5es',
           tags: [d.baseSpirit || 'Nova Descoberta'],
           image: '',
           ingredients: ings,
           steps: d.steps,
           tips: ''
         });
+        updateNavCounts();
         renderDiscover();
         return;
       }
@@ -971,9 +1111,10 @@
         var fid = el.getAttribute('data-fav-id');
         state.favorites[fid] = !state.favorites[fid];
         saveFavs();
-        if (state.view === 'catalog') renderCatalog();
-        else if (state.view === 'bbq') renderBbq();
-        else if (state.view === 'pantry') renderPantry();
+        updateNavCounts();
+        if (state.section === 'drink' || state.section === 'food' || state.section === 'favorites') renderCatalog();
+        else if (state.section === 'bbq') renderBbq();
+        else if (state.section === 'pantry') renderPantry();
         return;
       }
 
@@ -982,9 +1123,9 @@
         e.stopPropagation();
         var src = findRecipeById(el.getAttribute('data-sim-id'));
         state.discoverSource = src;
-        state.discoverType = src ? src.category : 'all';
+        state.discoverType = src ? (src.category === 'drink' ? 'drink' : 'food') : 'all';
         state.discoverQuery = src ? ('Parecido com ' + src.title) : '';
-        showView('discover');
+        showSection('discover');
         return;
       }
 
@@ -1047,60 +1188,56 @@
         return;
       }
 
-      if (target.id === 'btn-back-list') { showView(state.prevView || 'catalog'); return; }
+      if (target.id === 'btn-back-list') { showSection(state.prevSection || 'drink'); return; }
       if (target.id === 'btn-det-fav') {
         state.favorites[state.currentRecipeId] = !state.favorites[state.currentRecipeId];
         saveFavs();
+        updateNavCounts();
         renderDetail();
         return;
       }
       if (target.id === 'btn-det-similar') {
         var cur = findRecipeById(state.currentRecipeId);
         state.discoverSource = cur;
-        state.discoverType = cur ? cur.category : 'all';
+        state.discoverType = cur ? (cur.category === 'drink' ? 'drink' : 'food') : 'all';
         state.discoverQuery = cur ? ('Parecido com ' + cur.title) : '';
-        showView('discover');
+        showSection('discover');
         return;
       }
       if (target.id === 'btn-empty-sim') {
         state.discoverSource = null;
-        state.discoverType = 'all';
+        state.discoverType = state.section === 'drink' ? 'drink' : (state.section === 'food' ? 'food' : 'all');
         state.discoverQuery = state.search;
-        showView('discover');
+        showSection('discover');
         return;
       }
       if (target.id === 'btn-empty-reset') {
         state.search = '';
         state.tag = '';
-        state.category = 'all';
         byId('search-input').value = '';
         addClass(byId('search-clear'), 'is-hidden');
         renderCatalog();
       }
     });
 
-    // Top Nav
-    byId('nav-catalog').onclick = function () { showView('catalog'); };
-    byId('nav-bbq').onclick = function () { showView('bbq'); };
-    byId('nav-pantry').onclick = function () { showView('pantry'); };
+    // Top Nav (3 Strict Categories + Utilities)
+    byId('nav-drink').onclick = function () { showSection('drink'); };
+    byId('nav-food').onclick = function () { showSection('food'); };
+    byId('nav-bbq').onclick = function () { showSection('bbq'); };
+    byId('nav-favorites').onclick = function () { showSection('favorites'); };
+    byId('nav-pantry').onclick = function () { showSection('pantry'); };
     byId('nav-discover').onclick = function () {
       state.discoverSource = null;
-      state.discoverType = 'all';
-      showView('discover');
+      state.discoverType = state.section === 'drink' ? 'drink' : (state.section === 'food' || state.section === 'bbq' ? 'food' : 'all');
+      showSection('discover');
     };
-    byId('brand-home').onclick = function (e) { e.preventDefault(); showView('catalog'); };
+    byId('brand-home').onclick = function (e) { e.preventDefault(); showSection('drink'); };
 
-    byId('btn-hero-discover').onclick = function () {
-      state.discoverSource = null;
-      state.discoverType = 'all';
-      showView('discover');
-    };
-    byId('btn-hero-bbq').onclick = function () { showView('bbq'); };
     byId('btn-bbq-discover').onclick = function () {
       state.discoverSource = null;
       state.discoverType = 'food';
       state.discoverQuery = 'American BBQ pit smoker defumado';
-      showView('discover');
+      showSection('discover');
     };
 
     // Theme toggle
@@ -1130,19 +1267,7 @@
       renderCatalog();
     };
 
-    // Category tabs
-    var cats = ['all', 'drink', 'food', 'favorites'];
-    for (var i = 0; i < cats.length; i++) {
-      (function (cat) {
-        byId('tab-' + cat).onclick = function () {
-          state.category = cat;
-          state.tag = '';
-          renderCatalog();
-        };
-      })(cats[i]);
-    }
-
-    // Visual mode switch
+    // Visual mode switch (Drinks)
     byId('vbtn-photo').onclick = function () {
       state.visualMode = 'photo';
       safeSetStorage(STORAGE_VISUAL, 'photo');
@@ -1156,6 +1281,7 @@
 
     // BBQ Protein filters
     var groups = ['all', 'bovino', 'suino', 'aves', 'burger'];
+    var i;
     for (i = 0; i < groups.length; i++) {
       (function (g) {
         byId('bbq-g-' + g).onclick = function () {
@@ -1219,14 +1345,24 @@
       return;
     }
 
-    renderCatalog();
-
     var hash = window.location.hash || '';
     if (hash === '#bbq') {
-      showView('bbq');
-    } else if (hash.indexOf('#receita=') === 0) {
+      showSection('bbq');
+    } else if (hash === '#comidas') {
+      showSection('food');
+    } else {
+      showSection('drink');
+    }
+
+    if (hash.indexOf('#receita=') === 0) {
       var rid = decodeURIComponent(hash.replace('#receita=', ''));
-      if (findRecipeById(rid)) openRecipe(rid);
+      var rec = findRecipeById(rid);
+      if (rec) {
+        if (rec.category === 'bbq' || rec.category === 'food' || rec.category === 'drink') {
+          state.prevSection = rec.category;
+        }
+        openRecipe(rid);
+      }
     }
   });
 })();

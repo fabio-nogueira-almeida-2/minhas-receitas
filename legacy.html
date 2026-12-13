@@ -3,11 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
-  <title>Caderno de Receitas — Modo Clássico (iPad &amp; Navegadores Antigos)</title>
-  <meta name="description" content="Caderno de Receitas de Bebidas, Comidas e American BBQ otimizado para iPad mini 1 (iOS 9) e navegadores antigos." />
+  <title>Caderno de Receitas — Drinks, Comidas &amp; American Barbecue</title>
+  <meta name="description" content="Caderno de Receitas dividido em American Barbecue, Drinks e Comidas — Modo Clássico compatível com iPad mini 1 (iOS 9)." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Receitas" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./assets/icon-152.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="stylesheet" href="./css/legacy.css" />
 </head>
@@ -16,18 +20,23 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="clearfix">
-        <a href="#top" class="brand" id="brand-home">
-          <span class="brand-title">Caderno de Receitas</span>
-          <span class="brand-sub">Bar, Cozinha &amp; BBQ &middot; Modo Clássico</span>
+        <a href="#top" class="brand clearfix" id="brand-home">
+          <img src="./assets/apple-touch-icon.png" alt="" class="brand-icon" width="34" height="34" />
+          <span class="brand-copy">
+            <span class="brand-title">Caderno de Receitas</span>
+            <span class="brand-sub">Drinks &middot; Comidas &middot; BBQ &middot; Modo Clássico</span>
+          </span>
         </a>
         <div class="topbar-right">
           <button type="button" class="theme-btn" id="btn-theme">Claro / Escuro</button>
         </div>
       </div>
 
-      <nav class="nav-bar" aria-label="Navegação principal">
-        <button type="button" class="nav-btn is-active" id="nav-catalog">Receitas</button>
-        <button type="button" class="nav-btn" id="nav-bbq">American BBQ</button>
+      <nav class="nav-bar" aria-label="Categorias principais">
+        <button type="button" class="nav-btn is-active" id="nav-drink">Drinks <span class="pill-count" id="count-drink">0</span></button>
+        <button type="button" class="nav-btn" id="nav-food">Comidas <span class="pill-count" id="count-food">0</span></button>
+        <button type="button" class="nav-btn" id="nav-bbq">American Barbecue <span class="pill-count" id="count-bbq">0</span></button>
+        <button type="button" class="nav-btn" id="nav-favorites">Favoritas <span class="pill-count" id="count-favorites">0</span></button>
         <button type="button" class="nav-btn" id="nav-pantry">Tenho em Casa</button>
         <button type="button" class="nav-btn nav-btn-accent" id="nav-discover">Descobrir Parecidas</button>
       </nav>
@@ -35,33 +44,23 @@
   </header>
 
   <main class="container main" id="top">
-    <!-- VIEW 1: Catalog -->
+    <!-- VIEW 1: Strictly Isolated Category Catalog (Drinks, Comidas, or Favoritas) -->
     <section id="view-catalog">
-      <div class="hero-box">
-        <h1 class="hero-title">Suas bebidas &amp; comidas, prontas para preparar.</h1>
-        <p class="hero-sub">Versão leve compatível com iPad mini 1 (iOS 9) — com checklist, multiplicador de doses, ilustrações e sessão American BBQ.</p>
-        <div>
-          <button type="button" class="btn btn-primary" id="btn-hero-discover">Pesquisar parecidas fora da lista</button>
-          <button type="button" class="btn btn-outline" id="btn-hero-bbq">Sessão American BBQ</button>
+      <div class="cat-intro clearfix">
+        <div class="cat-intro-text">
+          <h1 class="cat-heading" id="catalog-title">Drinks</h1>
+          <p class="cat-sub" id="catalog-sub">Coquetéis clássicos, aperitivos, sours e highballs.</p>
+        </div>
+        <div class="visual-switch" id="visual-switch">
+          <button type="button" class="vbtn is-active" id="vbtn-photo">Foto</button>
+          <button type="button" class="vbtn" id="vbtn-illus">Ilustração</button>
         </div>
       </div>
 
       <div class="controls-box">
         <div class="search-wrap">
-          <input type="search" class="search-input" id="search-input" placeholder="Buscar por nome ou ingrediente (ex.: gin, limão, brisket)..." autocomplete="off" />
+          <input type="search" class="search-input" id="search-input" placeholder="Buscar drinks por nome ou destilado (ex.: gin, bourbon, campari)..." autocomplete="off" />
           <button type="button" class="search-clear is-hidden" id="search-clear" aria-label="Limpar busca">&times;</button>
-        </div>
-
-        <div class="filter-row">
-          <button type="button" class="cat-pill is-active" id="tab-all">Todas <span class="pill-count" id="count-all">0</span></button>
-          <button type="button" class="cat-pill" id="tab-drink">Bebidas <span class="pill-count" id="count-drink">0</span></button>
-          <button type="button" class="cat-pill" id="tab-food">Comidas <span class="pill-count" id="count-food">0</span></button>
-          <button type="button" class="cat-pill" id="tab-favorites">Favoritas <span class="pill-count" id="count-favorites">0</span></button>
-
-          <div class="visual-switch">
-            <button type="button" class="vbtn is-active" id="vbtn-photo">Foto</button>
-            <button type="button" class="vbtn" id="vbtn-illus">Ilustração</button>
-          </div>
         </div>
 
         <div class="tag-row" id="tag-row"></div>
@@ -77,23 +76,23 @@
       <div id="detail-container"></div>
     </section>
 
-    <!-- VIEW 3: Dedicated American BBQ Section -->
+    <!-- VIEW 3: Dedicated American Barbecue Section (Zero Mixing) -->
     <section id="view-bbq" class="is-hidden">
       <div class="bbq-banner">
         <div class="bbq-banner-img">
-          <img src="./assets/images/american-bbq.jpg" alt="American BBQ — Brisket e Costela Defumada" />
+          <img src="./assets/images/american-bbq.jpg" alt="American Barbecue — Brisket e Costela Defumada" />
         </div>
         <div class="bbq-banner-body">
           <span class="bbq-kicker">Pit Smoker &middot; Low &amp; Slow</span>
           <h2 class="detail-title">American Barbecue</h2>
-          <p class="detail-desc">Painel rápido para consultar ao lado do pit: temperaturas dos 10 cortes, distribuição nas grelhas, calculadora de Spritz e regras de envelopamento.</p>
+          <p class="detail-desc">Tudo sobre defumação no pit: temperaturas dos 10 cortes, distribuição nas grelhas, calculadora de Spritz, regras de envelopamento e suas receitas de BBQ.</p>
           <div class="kpi-grid">
             <div class="kpi-col"><div class="kpi-box"><span>Temperatura do Pit</span><strong>110 °C – 130 °C</strong></div></div>
             <div class="kpi-col"><div class="kpi-box"><span>Stall (Embalar)</span><strong>~72 °C internos</strong></div></div>
             <div class="kpi-col"><div class="kpi-box"><span>Tirar do Envelopamento</span><strong>96 °C – 98 °C</strong></div></div>
           </div>
           <div style="margin-top:8px;">
-            <button type="button" class="btn btn-primary" id="btn-bbq-discover">Descobrir receitas de BBQ fora da lista</button>
+            <button type="button" class="btn btn-primary" id="btn-bbq-discover">Pesquisar receitas de BBQ fora da lista</button>
           </div>
         </div>
       </div>
@@ -168,9 +167,9 @@
         </ol>
       </div>
 
-      <!-- BBQ Recipes -->
+      <!-- Exclusively BBQ Recipes -->
       <div style="margin-bottom:14px;">
-        <h3 style="font-family:Georgia,serif;font-size:21px;margin:0 0 10px 0;">Receitas &amp; Guias de BBQ</h3>
+        <h3 style="font-family:Georgia,serif;font-size:21px;margin:0 0 10px 0;">Receitas de American Barbecue</h3>
         <div class="cards-grid" id="bbq-cards"></div>
       </div>
 
@@ -203,9 +202,9 @@
         <h2 class="detail-title">Descobrir parecidas fora da sua lista</h2>
         <p class="detail-desc">Todas as sugestões excluem automaticamente receitas que já estão na sua lista.</p>
         <div class="filter-row">
-          <button type="button" class="cat-pill is-active" id="dtype-all">Bebidas &amp; Comidas</button>
-          <button type="button" class="cat-pill" id="dtype-drink">Só Bebidas</button>
-          <button type="button" class="cat-pill" id="dtype-food">Só Comidas</button>
+          <button type="button" class="cat-pill is-active" id="dtype-all">Drinks &amp; Comidas</button>
+          <button type="button" class="cat-pill" id="dtype-drink">Só Drinks</button>
+          <button type="button" class="cat-pill" id="dtype-food">Só Comidas &amp; BBQ</button>
         </div>
         <form id="discover-form" style="margin-top:8px;">
           <input type="text" class="search-input" id="discover-input" placeholder="Ex.: parecido com Negroni, gin cítrico, BBQ defumado..." style="margin-bottom:10px;" />
@@ -227,7 +226,7 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container clearfix">
-      <span>Caderno de Receitas &middot; Modo Clássico (iOS 9 / iPad mini 1)</span>
+      <span>Caderno de Receitas &middot; Modo Clássico</span>
       <span class="footer-right">
         <a href="./index.html?mode=modern">Tentar Modo Moderno</a>
       </span>

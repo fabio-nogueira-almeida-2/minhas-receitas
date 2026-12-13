@@ -95,6 +95,18 @@ body.theme-dark .brand {
   color: #F5EFE6;
 }
 
+.brand-icon {
+  float: left;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  margin-right: 10px;
+}
+
+.brand-copy {
+  float: left;
+}
+
 .brand-title {
   display: block;
   font-family: Georgia, 'Times New Roman', serif;
@@ -257,6 +269,45 @@ body.theme-dark .btn-outline {
 
 body.theme-dark .hero-box {
   border-bottom-color: #332B24;
+}
+
+.cat-intro {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E7DDD0;
+}
+
+body.theme-dark .cat-intro {
+  border-bottom-color: #332B24;
+}
+
+.cat-intro-text {
+  float: left;
+  margin-right: 12px;
+  margin-bottom: 6px;
+}
+
+.cat-heading {
+  margin: 0 0 2px 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 26px;
+  font-weight: bold;
+  line-height: 1.15;
+}
+
+.cat-sub {
+  margin: 0;
+  font-size: 14px;
+  color: #5C5148;
+}
+
+body.theme-dark .cat-sub {
+  color: #C6B9AA;
+}
+
+.cat-intro .visual-switch {
+  float: right;
+  margin: 4px 0 0 0;
 }
 
 .hero-title {
@@ -529,6 +580,11 @@ body.theme-dark .card-media {
 
 .card-badge.is-food {
   color: #3F6347;
+}
+
+.card-badge.is-bbq {
+  color: #9A3412;
+  background-color: #FFF4EC;
 }
 
 .card-fav {

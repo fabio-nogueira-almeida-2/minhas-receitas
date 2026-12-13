@@ -2,8 +2,8 @@
  * Main Application Controller — Caderno de Receitas (Bar & Cozinha)
  */
 
-import { renderDrinkIllustration, renderFoodIllustration, inferDrinkVisual } from './illustrations.js';
-import { parseAppleNotesText, formatRecipeForAppleNotes, slugify } from './notes-parser.js';
+import { renderRecipeIllustration, inferDrinkVisual } from './illustrations.js';
+import { formatRecipeForAppleNotes, slugify } from './notes-parser.js';
 import { discoverSimilarRecipes, fetchCocktailReferencePhoto } from './discovery.js';
 
 const STORAGE_KEYS = {
@@ -11,21 +11,40 @@ const STORAGE_KEYS = {
   FAVORITES: 'receitas_favorites_v1',
   THEME: 'receitas_theme_v1',
   VISUAL_MODE: 'receitas_visual_mode_v1',
-  GEMINI_KEY: 'receitas_gemini_key_v1',
-  GH_REPO: 'receitas_gh_repo_v1',
-  GH_TOKEN: 'receitas_gh_token_v1',
-  BANNER_DISMISSED: 'receitas_banner_dismissed_v1'
+  GEMINI_KEY: 'receitas_gemini_key_v1'
 };
 
-const ICLOUD_SOURCE_URL = 'https://www.icloud.com/notes/0b0gbmq7WPiv1X6_Y3_APDFXA';
+const CATEGORY_META = {
+  drink: {
+    title: 'Drinks',
+    caption: 'Coquetéis clássicos, aperitivos, sours e highballs.',
+    placeholder: 'Buscar drinks por nome ou destilado (ex.: gin, bourbon, campari)...',
+    badge: 'Drink'
+  },
+  food: {
+    title: 'Comidas',
+    caption: 'Pratos principais, entradinhas, empanadas, pães e molhos.',
+    placeholder: 'Buscar comidas por nome ou ingrediente (ex.: empanada, pita, risoto)...',
+    badge: 'Comida'
+  },
+  bbq: {
+    title: 'American Barbecue',
+    caption: 'Pit smoker, temperaturas, Spritz, rubs, molhos e cortes defumados.',
+    placeholder: 'Buscar receitas de American Barbecue...',
+    badge: 'American BBQ'
+  },
+  favorites: {
+    title: 'Favoritas',
+    caption: 'Suas receitas marcadas com coração em qualquer categoria.',
+    placeholder: 'Buscar nas suas favoritas...',
+    badge: 'Favorita'
+  }
+};
 
 const state = {
-  sourceUrl: ICLOUD_SOURCE_URL,
-  isSampleData: true,
   recipes: [],
   favorites: new Set(),
-  activeView: 'catalog',       // 'catalog' | 'pantry'
-  activeCategory: 'all',       // 'all' | 'drink' | 'food' | 'favorites'
+  activeSection: 'drink',      // 'drink' | 'food' | 'bbq' | 'favorites' | 'pantry'
   selectedTag: '',
   searchQuery: '',
   visualMode: 'photo',         // 'photo' | 'illustration'
@@ -76,6 +95,18 @@ function formatScaledAmount(amount, scale) {
   return Number.isInteger(rounded) ? String(rounded) : String(rounded).replace('.', ',');
 }
 
+function getCategoryLabel(cat) {
+  if (cat === 'drink') return 'Drink';
+  if (cat === 'bbq') return 'American BBQ';
+  return 'Comida';
+}
+
+function getCategoryBadgeClass(cat) {
+  if (cat === 'food') return 'is-food';
+  if (cat === 'bbq') return 'is-bbq';
+  return '';
+}
+
 let toastTimeout = null;
 function showToast(message) {
   const el = $('#toast');
@@ -93,7 +124,6 @@ function showToast(message) {
 // ============================================================================
 
 async function loadInitialData() {
-  // Restore preferences
   try {
     const savedFavs = JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVORITES) || '[]');
     state.favorites = new Set(savedFavs);
@@ -107,17 +137,11 @@ async function loadInitialData() {
   state.visualMode = localStorage.getItem(STORAGE_KEYS.VISUAL_MODE) || 'photo';
   state.geminiApiKey = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || '';
 
-  const savedRepo = localStorage.getItem(STORAGE_KEYS.GH_REPO);
-  if (savedRepo && $('#gh-repo-input')) $('#gh-repo-input').value = savedRepo;
-
-  // Always fetch canonical data/recipes.json as the authoritative base
   try {
     const res = await fetch('./data/recipes.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('Falha ao carregar recipes.json');
     const data = await res.json();
     state.recipes = Array.isArray(data.recipes) ? data.recipes : [];
-    state.isSampleData = Boolean(data.isSampleData);
-    state.sourceUrl = data.sourceUrl || ICLOUD_SOURCE_URL;
   } catch (err) {
     console.error(err);
     showToast('Não foi possível carregar data/recipes.json.');
@@ -125,15 +149,7 @@ async function loadInitialData() {
 }
 
 function persistLocalRecipes() {
-  const payload = {
-    sourceUrl: state.sourceUrl || ICLOUD_SOURCE_URL,
-    sourceName: "Pasta 'Receitas' — Apple Notes",
-    lastSynced: new Date().toISOString(),
-    isSampleData: state.isSampleData,
-    recipes: state.recipes
-  };
-  localStorage.setItem(STORAGE_KEYS.CUSTOM_RECIPES, JSON.stringify(payload));
-  return payload;
+  localStorage.setItem(STORAGE_KEYS.CUSTOM_RECIPES, JSON.stringify({ recipes: state.recipes }));
 }
 
 function persistFavorites() {
@@ -141,7 +157,7 @@ function persistFavorites() {
 }
 
 // ============================================================================
-// Rendering: Media, Cards, Tags, Counts
+// Rendering: Guaranteed Non-Blank Media, Cards, Tags, Counts
 // ============================================================================
 
 function renderMediaBlock(recipe, forceMode = null) {
@@ -149,36 +165,27 @@ function renderMediaBlock(recipe, forceMode = null) {
   const hasPhoto = Boolean(recipe.image && recipe.image.trim());
 
   if (mode === 'illustration' || !hasPhoto) {
-    const svg = recipe.category === 'drink'
-      ? renderDrinkIllustration(recipe)
-      : renderFoodIllustration(recipe);
-    return `<div class="card-illustration-wrap">${svg}</div>`;
+    return `<div class="card-illustration-wrap">${renderRecipeIllustration(recipe)}</div>`;
   }
 
-  return `<img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.title)}" loading="lazy" />`;
+  // data-fallback-id guarantees any failed/broken photo automatically swaps to its tailored illustration
+  return `<img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.title)}" data-fallback-id="${escapeHtml(recipe.id)}" loading="lazy" />`;
 }
 
 function updateCounts() {
-  const total = state.recipes.length;
   const drinks = state.recipes.filter((r) => r.category === 'drink').length;
   const foods = state.recipes.filter((r) => r.category === 'food').length;
+  const bbq = state.recipes.filter((r) => r.category === 'bbq').length;
   const favs = state.recipes.filter((r) => state.favorites.has(r.id)).length;
 
-  $('#count-all').textContent = total;
-  $('#count-drink').textContent = drinks;
-  $('#count-food').textContent = foods;
-  $('#count-favorites').textContent = favs;
-}
-
-function updateSyncBanner() {
-  const banner = $('#sync-banner');
-  if (!banner) return;
-  const dismissed = sessionStorage.getItem(STORAGE_KEYS.BANNER_DISMISSED) === '1';
-  if (!state.isSampleData || dismissed) {
-    banner.hidden = true;
-  } else {
-    banner.hidden = false;
-  }
+  const elDrink = $('#count-drink');
+  const elFood = $('#count-food');
+  const elBbq = $('#count-bbq');
+  const elFav = $('#count-favorites');
+  if (elDrink) elDrink.textContent = drinks;
+  if (elFood) elFood.textContent = foods;
+  if (elBbq) elBbq.textContent = bbq;
+  if (elFav) elFav.textContent = favs;
 }
 
 function renderTagStrip() {
@@ -186,10 +193,10 @@ function renderTagStrip() {
   if (!strip) return;
 
   const relevant = state.recipes.filter((r) => {
-    if (state.activeCategory === 'drink') return r.category === 'drink';
-    if (state.activeCategory === 'food') return r.category === 'food';
-    if (state.activeCategory === 'favorites') return state.favorites.has(r.id);
-    return true;
+    if (state.activeSection === 'drink') return r.category === 'drink';
+    if (state.activeSection === 'food') return r.category === 'food';
+    if (state.activeSection === 'favorites') return state.favorites.has(r.id);
+    return false;
   });
 
   const tagCounts = new Map();
@@ -219,9 +226,9 @@ function renderTagStrip() {
 function getFilteredRecipes() {
   const q = norm(state.searchQuery);
   return state.recipes.filter((r) => {
-    if (state.activeCategory === 'drink' && r.category !== 'drink') return false;
-    if (state.activeCategory === 'food' && r.category !== 'food') return false;
-    if (state.activeCategory === 'favorites' && !state.favorites.has(r.id)) return false;
+    if (state.activeSection === 'drink' && r.category !== 'drink') return false;
+    if (state.activeSection === 'food' && r.category !== 'food') return false;
+    if (state.activeSection === 'favorites' && !state.favorites.has(r.id)) return false;
     if (state.selectedTag && !(r.tags || []).includes(state.selectedTag)) return false;
 
     if (q) {
@@ -241,7 +248,8 @@ function getFilteredRecipes() {
 
 function buildRecipeCardHtml(recipe, matchLabel = '') {
   const isFav = state.favorites.has(recipe.id);
-  const isFood = recipe.category === 'food';
+  const badgeClass = getCategoryBadgeClass(recipe.category);
+  const badgeLabel = getCategoryLabel(recipe.category);
   const tagsHtml = (recipe.tags || [])
     .slice(0, 3)
     .map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`)
@@ -252,7 +260,7 @@ function buildRecipeCardHtml(recipe, matchLabel = '') {
       <div class="card-media">
         ${renderMediaBlock(recipe)}
         <div class="card-top-overlay">
-          <span class="cat-badge ${isFood ? 'is-food' : ''}">${isFood ? 'Comida' : 'Bebida'}</span>
+          <span class="cat-badge ${badgeClass}">${badgeLabel}</span>
           <button type="button" class="card-fav-btn ${isFav ? 'is-fav' : ''}" data-fav-id="${escapeHtml(recipe.id)}" aria-label="Favoritar ${escapeHtml(recipe.title)}">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
@@ -263,7 +271,7 @@ function buildRecipeCardHtml(recipe, matchLabel = '') {
       </div>
       <div class="card-body">
         <div class="card-eyebrow">
-          <span>${escapeHtml(recipe.subcategory || (isFood ? 'Cozinha' : 'Coquetelaria'))}</span>
+          <span>${escapeHtml(recipe.subcategory || badgeLabel)}</span>
           <span>${escapeHtml(recipe.prepTime || '')}</span>
         </div>
         <h3 class="card-title">${escapeHtml(recipe.title)}</h3>
@@ -279,6 +287,19 @@ function buildRecipeCardHtml(recipe, matchLabel = '') {
 
 function renderCatalog() {
   updateCounts();
+
+  const meta = CATEGORY_META[state.activeSection] || CATEGORY_META.drink;
+  const heading = $('#catalog-heading');
+  const caption = $('#catalog-caption');
+  const searchInput = $('#search-input');
+  const visualWrap = $('#visual-toggle-wrap');
+
+  if (heading) heading.textContent = meta.title;
+  if (caption) caption.textContent = meta.caption;
+  if (searchInput) searchInput.placeholder = meta.placeholder;
+  // Photo/Illustration switcher is specific to Drinks
+  if (visualWrap) visualWrap.hidden = state.activeSection !== 'drink';
+
   renderTagStrip();
 
   const grid = $('#recipe-grid');
@@ -293,7 +314,6 @@ function renderCatalog() {
     grid.innerHTML = list.map((r) => buildRecipeCardHtml(r)).join('');
   }
 
-  // Sync visual toggle buttons
   $$('.vtoggle-btn').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.visual === state.visualMode);
   });
@@ -415,20 +435,20 @@ async function openRecipeDetail(recipeId) {
 }
 
 function renderRecipeDetailBody(recipe) {
-  const isFood = recipe.category === 'food';
+  const isDrink = recipe.category === 'drink';
   const badge = $('#detail-category-badge');
-  badge.textContent = isFood ? 'Comida' : 'Bebida';
-  badge.classList.toggle('is-food', isFood);
+  badge.textContent = getCategoryLabel(recipe.category);
+  badge.className = `cat-badge ${getCategoryBadgeClass(recipe.category)}`.trim();
   $('#detail-time-badge').textContent = recipe.prepTime || '';
 
   const favBtn = $('#btn-detail-fav');
   favBtn.classList.toggle('is-active', state.favorites.has(recipe.id));
 
-  const effectiveVisual = state.detailVisualOverride || 'photo';
-  const hasPhoto = Boolean(recipe.image);
+  const effectiveVisual = isDrink ? (state.detailVisualOverride || 'photo') : 'photo';
+  const hasPhoto = Boolean(recipe.image && recipe.image.trim());
 
   const servingsScaled = recipe.servings ? formatScaledAmount(recipe.servings, state.currentScale) : '1';
-  const servingLabel = recipe.servingLabel || (isFood ? 'porções' : 'dose');
+  const servingLabel = recipe.servingLabel || (isDrink ? 'dose' : 'porções');
 
   const ingredientsHtml = (recipe.ingredients || [])
     .map((ing, idx) => {
@@ -467,7 +487,7 @@ function renderRecipeDetailBody(recipe) {
     .map((sc) => `<button type="button" class="scale-btn ${state.currentScale === sc ? 'is-active' : ''}" data-scale="${sc}">${sc === 0.5 ? '½x' : `${sc}x`}</button>`)
     .join('');
 
-  const visualSwitchHtml = !isFood
+  const visualSwitchHtml = isDrink
     ? `
       <div class="detail-visual-switch">
         <button type="button" class="${effectiveVisual === 'photo' && hasPhoto ? 'is-active' : ''}" data-dvis="photo" ${!hasPhoto ? 'title="Foto de referência indisponível para este drink"' : ''}>Foto</button>
@@ -584,10 +604,11 @@ function updateAiConfigStatus() {
 }
 
 async function openDiscoverModal({ query = '', typeFilter = 'all', sourceRecipe = null } = {}) {
-  state.discoverType = typeFilter;
+  const normalizedType = typeFilter === 'drink' || typeFilter === 'food' ? typeFilter : 'all';
+  state.discoverType = normalizedType;
   state.discoverSourceRecipe = sourceRecipe;
 
-  $$('.pill-choice').forEach((p) => p.classList.toggle('is-active', p.dataset.dtype === typeFilter));
+  $$('.discover-type-pills .pill-choice').forEach((p) => p.classList.toggle('is-active', p.dataset.dtype === normalizedType));
   $('#discover-query').value = query || (sourceRecipe ? `Parecido com ${sourceRecipe.title}` : '');
   updateAiConfigStatus();
 
@@ -639,11 +660,10 @@ async function runDiscoverySearch() {
 
   resultsEl.innerHTML = results
     .map((item, idx) => {
+      const cat = item.category || 'food';
       const mediaHtml = item.image
-        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
-        : item.category === 'drink'
-        ? renderDrinkIllustration(item)
-        : renderFoodIllustration(item);
+        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" data-fallback-cat="${escapeHtml(cat)}" data-fallback-title="${escapeHtml(item.title)}" loading="lazy" />`
+        : `<div class="card-illustration-wrap">${renderRecipeIllustration(item)}</div>`;
 
       const ingsSummary = (item.ingredients || [])
         .map((i) => `${i.amount ? `${i.amount}${i.unit ? ' ' + i.unit : ''} ` : ''}${i.item}`)
@@ -662,14 +682,14 @@ async function runDiscoverySearch() {
           <div>
             <div class="discover-card-title-row">
               <h3>${escapeHtml(item.title)}</h3>
-              <span class="cat-badge ${item.category === 'food' ? 'is-food' : ''}">${item.category === 'food' ? 'Comida' : 'Bebida'} &middot; ${escapeHtml(item.prepTime || 'Rápido')}</span>
+              <span class="cat-badge ${getCategoryBadgeClass(cat)}">${getCategoryLabel(cat)} &middot; ${escapeHtml(item.prepTime || 'Rápido')}</span>
             </div>
             <p class="discover-reason">${escapeHtml(item.whySimilar || '')}</p>
             <p class="discover-ingredients-mini"><strong>Ingredientes:</strong> ${escapeHtml(ingsSummary)}</p>
             <ol class="discover-steps-mini">${stepsMini}</ol>
             <div class="discover-card-actions">
               <button type="button" class="btn btn-sm btn-primary" data-add-disc="${idx}">+ Adicionar na minha lista</button>
-              <button type="button" class="btn btn-sm btn-outline" data-copy-disc="${idx}">Copiar para Apple Notes</button>
+              <button type="button" class="btn btn-sm btn-outline" data-copy-disc="${idx}">Copiar receita</button>
               <a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Ver na Web &nearr;</a>
             </div>
           </div>
@@ -680,203 +700,6 @@ async function runDiscoverySearch() {
 
   // Store last results on container for action handlers
   resultsEl._lastResults = results;
-}
-
-// ============================================================================
-// Apple Notes Hub, Importer & GitHub Publisher
-// ============================================================================
-
-function syncSourceUrlUi() {
-  const url = state.sourceUrl || ICLOUD_SOURCE_URL;
-  const input = $('#notes-link-input');
-  if (input) input.value = url;
-  const modalLink = $('#btn-modal-open-icloud');
-  if (modalLink) modalLink.href = url;
-}
-
-function openNotesModal(defaultTab = 'paste') {
-  syncSourceUrlUi();
-  const modal = $('#notes-modal');
-  modal.hidden = false;
-  document.body.style.overflow = 'hidden';
-  switchNotesTab(defaultTab);
-}
-
-async function importFromLink(rawUrl) {
-  const url = (rawUrl || '').trim();
-  const feedback = $('#link-import-feedback');
-  if (!url) return;
-
-  // Save as the active source URL across the app
-  state.sourceUrl = url;
-  syncSourceUrlUi();
-  persistLocalRecipes();
-
-  feedback.hidden = false;
-  feedback.classList.remove('is-error');
-
-  // iCloud Notes links always require Apple Account authentication & block cross-origin browser reads
-  if (/icloud\.com\/notes\//i.test(url)) {
-    feedback.innerHTML =
-      'Link do Apple Notes salvo como fonte oficial! Como o iCloud exige login da sua Conta Apple e bloqueia leitura direta por outros sites, clique em <strong>Abrir no iCloud</strong> acima, copie suas notas e toque em <strong>Colar da Área de Transferência</strong> logo abaixo (ou use o Atalho iOS na aba ao lado).';
-    showToast('Link do Apple Notes salvo! Use "Abrir no iCloud" + "Colar".');
-    return;
-  }
-
-  feedback.textContent = 'Buscando receitas no link informado...';
-  try {
-    const res = await fetch(url, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const text = await res.text();
-    const parsed = parseAppleNotesText(text);
-    if (!parsed.length) {
-      feedback.classList.add('is-error');
-      feedback.textContent = 'O link respondeu, mas não encontrei receitas em texto/JSON estruturado. Tente copiar o texto e colar abaixo.';
-      return;
-    }
-    importNotesContent(text);
-    feedback.textContent = `Importado direto do link! ${parsed.length} receita(s) carregada(s).`;
-  } catch {
-    feedback.classList.add('is-error');
-    feedback.textContent = 'Este link bloqueia leitura direta pelo navegador (login ou CORS). Abra o link, copie o conteúdo e toque em "Colar da Área de Transferência" abaixo.';
-  }
-}
-
-async function pasteFromClipboardAndImport() {
-  const feedback = $('#import-feedback');
-  if (!navigator.clipboard?.readText) {
-    feedback.hidden = false;
-    feedback.classList.add('is-error');
-    feedback.textContent = 'Seu navegador bloqueou a leitura automática. Cole manualmente (Cmd+V / Ctrl+V) na caixa acima e clique em "Importar receitas agora".';
-    return;
-  }
-
-  try {
-    const text = await navigator.clipboard.readText();
-    if (!text.trim()) {
-      showToast('A área de transferência está vazia.');
-      return;
-    }
-    $('#notes-paste-area').value = text;
-    importNotesContent(text);
-  } catch {
-    feedback.hidden = false;
-    feedback.classList.add('is-error');
-    feedback.textContent = 'Permissão de leitura negada. Cole manualmente na caixa acima e clique em "Importar receitas agora".';
-  }
-}
-
-function switchNotesTab(tabName) {
-  $$('.sub-tab').forEach((t) => t.classList.toggle('is-active', t.dataset.ntab === tabName));
-  $$('.ntab-panel').forEach((p) => {
-    p.hidden = p.id !== `ntab-${tabName}`;
-  });
-}
-
-function importNotesContent(rawText) {
-  const feedback = $('#import-feedback');
-  const parsed = parseAppleNotesText(rawText);
-
-  if (!parsed.length) {
-    feedback.hidden = false;
-    feedback.classList.add('is-error');
-    feedback.textContent = 'Não consegui identificar uma receita válida. Coloque o título na primeira linha e os ingredientes/preparo abaixo.';
-    return;
-  }
-
-  const mode = $('input[name="import-mode"]:checked')?.value || 'merge';
-  if (mode === 'replace') {
-    state.recipes = parsed;
-    state.isSampleData = false;
-  } else {
-    // Merge deduplicating by normalized title
-    const existingNames = new Set(state.recipes.map((r) => norm(r.title)));
-    const newItems = parsed.filter((r) => !existingNames.has(norm(r.title)));
-    state.recipes = [...newItems, ...state.recipes];
-    state.isSampleData = false;
-  }
-
-  persistLocalRecipes();
-  updateSyncBanner();
-  renderCatalog();
-  if (state.activeView === 'pantry') renderPantryView();
-
-  feedback.hidden = false;
-  feedback.classList.remove('is-error');
-  feedback.textContent = `Pronto! ${parsed.length} receita(s) importada(s) do Apple Notes (${parsed.filter((r) => r.category === 'drink').length} bebida(s) e ${parsed.filter((r) => r.category === 'food').length} comida(s)).`;
-  showToast(`${parsed.length} receita(s) importada(s) com sucesso!`);
-}
-
-function downloadRecipesJson() {
-  const payload = persistLocalRecipes();
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'recipes.json';
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast('recipes.json baixado!');
-}
-
-async function pushRecipesToGitHub() {
-  const repo = $('#gh-repo-input').value.trim();
-  const token = $('#gh-token-input').value.trim();
-  const feedback = $('#gh-push-feedback');
-
-  if (!repo || !repo.includes('/') || !token) {
-    feedback.hidden = false;
-    feedback.classList.add('is-error');
-    feedback.textContent = 'Informe o repositório (ex.: usuario/minhas-receitas) e seu token do GitHub.';
-    return;
-  }
-
-  localStorage.setItem(STORAGE_KEYS.GH_REPO, repo);
-  feedback.hidden = false;
-  feedback.classList.remove('is-error');
-  feedback.textContent = 'Publicando data/recipes.json no GitHub...';
-
-  try {
-    const apiBase = `https://api.github.com/repos/${repo}/contents/data/recipes.json`;
-    const headers = {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/vnd.github+json',
-      'Content-Type': 'application/json'
-    };
-
-    // Fetch current SHA if file exists
-    let sha;
-    const getRes = await fetch(apiBase, { headers });
-    if (getRes.ok) {
-      const existing = await getRes.json();
-      sha = existing.sha;
-    }
-
-    const payload = persistLocalRecipes();
-    const jsonStr = JSON.stringify(payload, null, 2);
-    const base64Content = btoa(unescape(encodeURIComponent(jsonStr)));
-
-    const putRes = await fetch(apiBase, {
-      method: 'PUT',
-      headers,
-      body: JSON.stringify({
-        message: 'Atualizar receitas sincronizadas do Apple Notes',
-        content: base64Content,
-        ...(sha ? { sha } : {})
-      })
-    });
-
-    if (!putRes.ok) {
-      const errData = await putRes.json().catch(() => ({}));
-      throw new Error(errData.message || `HTTP ${putRes.status}`);
-    }
-
-    feedback.textContent = 'Publicado com sucesso no GitHub! O GitHub Pages será atualizado em ~30 segundos.';
-    showToast('Receitas publicadas no GitHub Pages!');
-  } catch (err) {
-    feedback.classList.add('is-error');
-    feedback.textContent = `Erro ao publicar no GitHub: ${err.message}`;
-  }
 }
 
 // ============================================================================
@@ -1035,34 +858,57 @@ function renderBbqSpritz() {
 }
 
 function renderBbqView() {
+  updateCounts();
   renderBbqTemps();
   renderBbqSpritz();
 
   const bbqGrid = $('#bbq-recipe-grid');
   if (!bbqGrid) return;
-  const bbqRecipes = state.recipes.filter((r) => {
-    const blob = norm([r.title, r.subcategory, ...(r.tags || [])].join(' '));
-    return blob.includes('bbq') || blob.includes('churrasco') || blob.includes('defumad') || blob.includes('pit smoker');
-  });
-
+  // Strictly show only recipes categorized as 'bbq' — never mix with Comidas or Drinks
+  const bbqRecipes = state.recipes.filter((r) => r.category === 'bbq');
   bbqGrid.innerHTML = bbqRecipes.map((r) => buildRecipeCardHtml(r)).join('');
 }
 
-function switchView(viewName) {
-  state.activeView = viewName;
-  const mainHero = $('#main-hero');
-  if (mainHero) mainHero.hidden = viewName === 'bbq';
+function renderActiveSection() {
+  if (state.activeSection === 'bbq') renderBbqView();
+  else if (state.activeSection === 'pantry') renderPantryView();
+  else renderCatalog();
+}
 
-  $('#view-catalog').hidden = viewName !== 'catalog';
-  $('#view-bbq').hidden = viewName !== 'bbq';
-  $('#view-pantry').hidden = viewName !== 'pantry';
+function switchSection(section, { scroll = true } = {}) {
+  const valid = ['drink', 'food', 'bbq', 'favorites', 'pantry'];
+  const next = valid.includes(section) ? section : 'drink';
+  const changed = state.activeSection !== next;
+  state.activeSection = next;
 
-  $$('.desktop-nav .nav-link[data-view]').forEach((b) => b.classList.toggle('is-active', b.dataset.view === viewName));
-  $$('.mobile-bottom-nav .mnav-btn[data-view]').forEach((b) => b.classList.toggle('is-active', b.dataset.view === viewName));
+  if (changed) {
+    state.selectedTag = '';
+    state.searchQuery = '';
+    const searchInput = $('#search-input');
+    const searchClear = $('#search-clear');
+    if (searchInput) searchInput.value = '';
+    if (searchClear) searchClear.hidden = true;
+  }
 
-  if (viewName === 'pantry') renderPantryView();
-  if (viewName === 'bbq') renderBbqView();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const isCatalogSection = next === 'drink' || next === 'food' || next === 'favorites';
+  $('#view-catalog').hidden = !isCatalogSection;
+  $('#view-bbq').hidden = next !== 'bbq';
+  $('#view-pantry').hidden = next !== 'pantry';
+
+  // Sync active state across desktop nav, 3-pillar switcher, utility pills, and mobile bottom nav
+  $$('[data-section]').forEach((el) => {
+    const active = el.dataset.section === next;
+    el.classList.toggle('is-active', active);
+    if (el.getAttribute('role') === 'tab') {
+      el.setAttribute('aria-selected', String(active));
+    }
+  });
+
+  renderActiveSection();
+
+  if (scroll) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }
 
 async function shareContent({ title, text, url }) {
@@ -1085,6 +931,26 @@ async function shareContent({ title, text, url }) {
 // ============================================================================
 
 function bindEvents() {
+  // Guaranteed never-blank fallback: if ANY recipe or discovery image fails to load,
+  // swap it immediately for a tailored editorial SVG illustration.
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    if (!img.dataset.fallbackId && !img.dataset.fallbackCat) return;
+
+    const recipe = img.dataset.fallbackId
+      ? state.recipes.find((r) => r.id === img.dataset.fallbackId)
+      : {
+          category: img.dataset.fallbackCat || 'food',
+          title: img.dataset.fallbackTitle || img.alt || ''
+        };
+
+    const wrap = document.createElement('div');
+    wrap.className = 'card-illustration-wrap';
+    wrap.innerHTML = renderRecipeIllustration(recipe || { category: 'food', title: img.alt || '' });
+    img.replaceWith(wrap);
+  }, true);
+
   // Theme toggle
   $('#btn-toggle-theme').addEventListener('click', () => {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -1097,28 +963,40 @@ function bindEvents() {
     }
   });
 
-  // Navigation (Desktop + Mobile Bottom Nav)
-  $$('[data-view]').forEach((btn) => {
-    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  // Strict 3-Category & Utility Navigation (Desktop, Pillar Strip, Mobile Bottom Nav)
+  $$('[data-section]').forEach((btn) => {
+    btn.addEventListener('click', () => switchSection(btn.dataset.section));
   });
 
   $$('[data-action="open-discover"]').forEach((btn) => {
-    btn.addEventListener('click', () => openDiscoverModal({ typeFilter: 'all' }));
+    btn.addEventListener('click', () => {
+      const defaultType = state.activeSection === 'drink'
+        ? 'drink'
+        : state.activeSection === 'food' || state.activeSection === 'bbq'
+        ? 'food'
+        : 'all';
+      openDiscoverModal({ typeFilter: defaultType });
+    });
   });
 
-  $('#btn-hero-discover').addEventListener('click', () => openDiscoverModal({ typeFilter: 'all' }));
-  $('#btn-empty-discover').addEventListener('click', () => openDiscoverModal({ query: state.searchQuery, typeFilter: state.activeCategory === 'drink' || state.activeCategory === 'food' ? state.activeCategory : 'all' }));
+  $('#btn-empty-discover').addEventListener('click', () => {
+    const typeFilter = state.activeSection === 'drink'
+      ? 'drink'
+      : state.activeSection === 'food'
+      ? 'food'
+      : 'all';
+    openDiscoverModal({ query: state.searchQuery, typeFilter });
+  });
+
   $('#btn-reset-filters').addEventListener('click', () => {
     state.searchQuery = '';
     state.selectedTag = '';
-    state.activeCategory = 'all';
     $('#search-input').value = '';
     $('#search-clear').hidden = true;
-    $$('.cat-tab').forEach((t) => t.classList.toggle('is-active', t.dataset.cat === 'all'));
     renderCatalog();
   });
 
-  // Search
+  // Search (strictly within the active category)
   const searchInput = $('#search-input');
   const searchClear = $('#search-clear');
   searchInput.addEventListener('input', () => {
@@ -1134,27 +1012,12 @@ function bindEvents() {
     searchInput.focus();
   });
 
-  // Category Tabs
-  $$('.cat-tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      state.activeCategory = tab.dataset.cat;
-      state.selectedTag = '';
-      $$('.cat-tab').forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      renderCatalog();
-    });
-  });
-
-  // Visual Mode Toggle (Photo vs Illustration)
+  // Visual Mode Toggle (Photo vs Illustration — Drinks)
   $$('.vtoggle-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.visualMode = btn.dataset.visual;
       localStorage.setItem(STORAGE_KEYS.VISUAL_MODE, state.visualMode);
-      renderCatalog();
-      if (state.activeView === 'pantry') renderPantryView();
+      renderActiveSection();
     });
   });
 
@@ -1167,7 +1030,7 @@ function bindEvents() {
     renderCatalog();
   });
 
-  // Recipe Grid & Pantry Grid Delegation
+  // Recipe Grid, BBQ Grid & Pantry Grid Delegation
   const handleGridClick = (e) => {
     const favBtn = e.target.closest('[data-fav-id]');
     if (favBtn) {
@@ -1176,8 +1039,8 @@ function bindEvents() {
       if (state.favorites.has(id)) state.favorites.delete(id);
       else state.favorites.add(id);
       persistFavorites();
-      renderCatalog();
-      if (state.activeView === 'pantry') renderPantryView();
+      updateCounts();
+      renderActiveSection();
       return;
     }
 
@@ -1188,7 +1051,7 @@ function bindEvents() {
       if (recipe) {
         openDiscoverModal({
           query: `Parecido com ${recipe.title}`,
-          typeFilter: recipe.category,
+          typeFilter: recipe.category === 'drink' ? 'drink' : 'food',
           sourceRecipe: recipe
         });
       }
@@ -1207,7 +1070,7 @@ function bindEvents() {
 
   $('#brand-home').addEventListener('click', (e) => {
     e.preventDefault();
-    switchView('catalog');
+    switchSection('drink');
   });
 
   // Dedicated American BBQ Controls
@@ -1302,7 +1165,7 @@ function bindEvents() {
     if (e.target.closest('#btn-detail-find-similar')) {
       openDiscoverModal({
         query: `Parecido com ${recipe.title}`,
-        typeFilter: recipe.category,
+        typeFilter: recipe.category === 'drink' ? 'drink' : 'food',
         sourceRecipe: recipe
       });
       return;
@@ -1310,7 +1173,7 @@ function bindEvents() {
 
     if (e.target.closest('#btn-detail-copy-notes')) {
       navigator.clipboard.writeText(formatRecipeForAppleNotes(recipe))
-        .then(() => showToast('Receita copiada no formato Apple Notes!'))
+        .then(() => showToast('Receita copiada!'))
         .catch(() => showToast('Não foi possível copiar automaticamente.'));
     }
   });
@@ -1321,9 +1184,10 @@ function bindEvents() {
     if (state.favorites.has(state.currentRecipeId)) state.favorites.delete(state.currentRecipeId);
     else state.favorites.add(state.currentRecipeId);
     persistFavorites();
+    updateCounts();
     const recipe = state.recipes.find((r) => r.id === state.currentRecipeId);
     if (recipe) renderRecipeDetailBody(recipe);
-    renderCatalog();
+    renderActiveSection();
   });
 
   $('#btn-detail-share').addEventListener('click', () => {
@@ -1359,10 +1223,10 @@ function bindEvents() {
     showToast('Chave Gemini removida.');
   });
 
-  $$('.pill-choice').forEach((pill) => {
+  $$('.discover-type-pills .pill-choice').forEach((pill) => {
     pill.addEventListener('click', () => {
       state.discoverType = pill.dataset.dtype;
-      $$('.pill-choice').forEach((p) => p.classList.toggle('is-active', p === pill));
+      $$('.discover-type-pills .pill-choice').forEach((p) => p.classList.toggle('is-active', p === pill));
       runDiscoverySearch();
     });
   });
@@ -1387,31 +1251,39 @@ function bindEvents() {
     if (addBtn) {
       const item = results[parseInt(addBtn.dataset.addDisc, 10)];
       if (!item) return;
+      const itemBlob = norm(`${item.title} ${item.whySimilar || ''}`);
+      const isBbq = item.category === 'bbq' || (item.category !== 'drink' && (itemBlob.includes('bbq') || itemBlob.includes('defumad') || itemBlob.includes('brisket') || itemBlob.includes('pulled pork') || itemBlob.includes('pit smoker')));
+      const resolvedCat = item.category === 'drink' ? 'drink' : isBbq ? 'bbq' : 'food';
       const newRecipe = {
         id: `${slugify(item.title)}-${Math.random().toString(36).slice(2, 5)}`,
         title: item.title,
-        category: item.category === 'food' ? 'food' : 'drink',
-        subcategory: item.category === 'food' ? 'Descobertas da Cozinha' : `Descobertas (${item.baseSpirit || 'Bar'})`,
+        category: resolvedCat,
+        subcategory: resolvedCat === 'drink'
+          ? `Descobertas (${item.baseSpirit || 'Bar'})`
+          : resolvedCat === 'bbq'
+          ? 'American Barbecue'
+          : 'Descobertas da Cozinha',
         baseSpirit: item.baseSpirit || '',
         description: item.whySimilar || '',
         prepTime: item.prepTime || '5 min',
-        servings: item.category === 'food' ? 2 : 1,
-        servingLabel: item.category === 'food' ? 'porções' : 'dose',
+        servings: resolvedCat === 'drink' ? 1 : 2,
+        servingLabel: resolvedCat === 'drink' ? 'dose' : 'porções',
         difficulty: 'Fácil',
         tags: [item.baseSpirit, 'Nova Descoberta'].filter(Boolean),
         image: item.image || '',
         cocktailDbQuery: item.cocktailDbQuery || '',
-        visual: item.category === 'drink' ? (item.visual || inferDrinkVisual(item.title, item.ingredients)) : null,
+        visual: resolvedCat === 'drink' ? (item.visual || inferDrinkVisual(item.title, item.ingredients)) : null,
         ingredients: item.ingredients || [],
         steps: item.steps || [],
         tips: item.tips || ''
       };
       state.recipes.unshift(newRecipe);
       persistLocalRecipes();
-      renderCatalog();
+      updateCounts();
+      renderActiveSection();
       addBtn.textContent = 'Salva na lista ✓';
       addBtn.disabled = true;
-      showToast(`"${newRecipe.title}" adicionada às suas receitas!`);
+      showToast(`"${newRecipe.title}" adicionada em ${getCategoryLabel(resolvedCat)}!`);
       return;
     }
 
@@ -1420,7 +1292,7 @@ function bindEvents() {
       const item = results[parseInt(copyBtn.dataset.copyDisc, 10)];
       if (!item) return;
       navigator.clipboard.writeText(formatRecipeForAppleNotes(item))
-        .then(() => showToast('Copiada! Cole direto na sua pasta do Apple Notes.'))
+        .then(() => showToast('Receita copiada!'))
         .catch(() => showToast('Erro ao copiar.'));
     }
   });
@@ -1428,8 +1300,8 @@ function bindEvents() {
   // Footer Share
   $('#btn-footer-share').addEventListener('click', () => {
     shareContent({
-      title: 'Caderno de Receitas — Bebidas & Comidas',
-      text: 'Confira meu caderno interativo de receitas de drinks e comidas!',
+      title: 'Caderno de Receitas — Drinks, Comidas & American Barbecue',
+      text: 'Confira meu caderno interativo de receitas!',
       url: window.location.origin + window.location.pathname
     });
   });
@@ -1476,25 +1348,38 @@ async function hydrateDrinkReferencePhotos() {
     }
   }
   if (updated && state.visualMode === 'photo') {
-    if (state.activeView === 'catalog') renderCatalog();
-    else if (state.activeView === 'pantry') renderPantryView();
+    if (state.activeSection === 'drink' || state.activeSection === 'favorites') {
+      renderCatalog();
+    } else if (state.activeSection === 'pantry') {
+      renderPantryView();
+    }
   }
 }
 
 async function init() {
   await loadInitialData();
   bindEvents();
-  syncSourceUrlUi();
-  updateSyncBanner();
-  renderCatalog();
+  updateCounts();
+
+  // Deep-link handling (#bbq, #comidas, #drinks or #receita=<id>)
+  const hash = window.location.hash || '';
+  if (hash === '#bbq') {
+    switchSection('bbq', { scroll: false });
+  } else if (hash === '#comidas') {
+    switchSection('food', { scroll: false });
+  } else {
+    switchSection('drink', { scroll: false });
+  }
+
   hydrateDrinkReferencePhotos();
 
-  // Deep-link handling (#bbq or #receita=<id>)
-  if (window.location.hash === '#bbq') {
-    switchView('bbq');
-  } else if (window.location.hash.startsWith('#receita=')) {
-    const id = decodeURIComponent(window.location.hash.replace('#receita=', ''));
-    if (state.recipes.some((r) => r.id === id)) {
+  if (hash.startsWith('#receita=')) {
+    const id = decodeURIComponent(hash.replace('#receita=', ''));
+    const target = state.recipes.find((r) => r.id === id);
+    if (target) {
+      if (target.category === 'bbq' || target.category === 'food' || target.category === 'drink') {
+        switchSection(target.category, { scroll: false });
+      }
       openRecipeDetail(id);
     }
   }

@@ -283,8 +283,57 @@ export function renderFoodIllustration(recipe) {
     `;
   }
 
-  // 5. Batata frita, Pastel, Bolinho, Empanada, Pizza (Petiscos & Assados dourados)
-  if (/batata|pastel|bolinho|empanada|pizza/.test(lower)) {
+  // 5. Empanadas douradas
+  if (/empanada/.test(lower)) {
+    return `
+      <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="112" r="76" fill="#D48B36" fill-opacity="0.14"/>
+        <ellipse cx="120" cy="176" rx="68" ry="11" fill="#1E1915" fill-opacity="0.08"/>
+        <path d="M56 144 C56 96, 102 74, 152 96 C172 106, 184 126, 184 144 Z" fill="#E9B863" stroke="#3A312B" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M62 142 C72 126, 168 126, 178 142" fill="none" stroke="#B77526" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+        <path d="M84 108 Q118 96 148 112" fill="none" stroke="#F8D999" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="164" cy="154" r="16" fill="#4C7A4A" stroke="#3A312B" stroke-width="2.2"/>
+        <circle cx="164" cy="154" r="10" fill="#6F9A74"/>
+      </svg>
+    `;
+  }
+
+  // 6. Pizza artesanal
+  if (/pizza/.test(lower)) {
+    return `
+      <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="112" r="76" fill="#C85A32" fill-opacity="0.13"/>
+        <ellipse cx="120" cy="180" rx="60" ry="10" fill="#1E1915" fill-opacity="0.08"/>
+        <circle cx="120" cy="114" r="64" fill="#E7B76B" stroke="#3A312B" stroke-width="2.6"/>
+        <circle cx="120" cy="114" r="52" fill="#C9462C"/>
+        <circle cx="120" cy="114" r="46" fill="#F4D78C" fill-opacity="0.72"/>
+        <circle cx="102" cy="98" r="9" fill="#B53120"/>
+        <circle cx="138" cy="102" r="9" fill="#B53120"/>
+        <circle cx="118" cy="134" r="9" fill="#B53120"/>
+        <path d="M112 110 C110 98, 126 94, 130 106 C122 112, 116 112, 112 110 Z" fill="#3F6347"/>
+        <path d="M96 124 C92 114, 106 110, 110 120 C104 126, 100 126, 96 124 Z" fill="#3F6347"/>
+      </svg>
+    `;
+  }
+
+  // 7. Risoto & Panela (Risoto, Ossobuco)
+  if (/risoto|ossobuco/.test(lower)) {
+    return `
+      <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="112" r="76" fill="#B84A27" fill-opacity="0.12"/>
+        <ellipse cx="120" cy="176" rx="64" ry="10" fill="#1E1915" fill-opacity="0.08"/>
+        <path d="M56 112 H184 M68 112 L74 166 C76 174, 164 174, 166 166 L172 112 Z" fill="#FAF6F0" stroke="#3A312B" stroke-width="2.6" stroke-linejoin="round"/>
+        <ellipse cx="120" cy="112" rx="52" ry="14" fill="#D98A4E" stroke="#3A312B" stroke-width="2.2"/>
+        <circle cx="104" cy="112" r="5" fill="#9E3C1D"/>
+        <circle cx="124" cy="114" r="5" fill="#3F6347"/>
+        <circle cx="138" cy="110" r="4.5" fill="#F2D25B"/>
+        <path d="M100 76 Q106 66 100 56 M120 70 Q126 60 120 50 M140 76 Q146 66 140 56" fill="none" stroke="#887B70" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+
+  // 8. Batata frita, Pastel, Bolinho (Petiscos dourados)
+  if (/batata|pastel|bolinho/.test(lower)) {
     return `
       <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
         <circle cx="120" cy="112" r="76" fill="#C85A32" fill-opacity="0.12"/>
@@ -299,7 +348,7 @@ export function renderFoodIllustration(recipe) {
     `;
   }
 
-  // 5. Carnes, Assados & Pratos quentes (Carne defumada, Rocambole, Legumes recheados)
+  // 9. Carnes, Assados & Pratos quentes (fallback editorial — nunca em branco)
   return `
     <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
       <circle cx="120" cy="112" r="76" fill="#B84A27" fill-opacity="0.11"/>
@@ -314,4 +363,66 @@ export function renderFoodIllustration(recipe) {
       <path d="M140 66 Q146 56 140 46" fill="none" stroke="#887B70" stroke-width="2.2" stroke-linecap="round"/>
     </svg>
   `;
+}
+
+export function renderBbqIllustration(recipe) {
+  const title = recipe.title || 'American BBQ';
+  const lower = `${title} ${(recipe.tags || []).join(' ')}`.toLowerCase();
+
+  // Dry Rub spice jar
+  if (/rub/.test(lower)) {
+    return `
+      <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="112" r="76" fill="#B84A27" fill-opacity="0.14"/>
+        <ellipse cx="120" cy="184" rx="44" ry="8" fill="#1E1915" fill-opacity="0.1"/>
+        <rect x="88" y="64" width="64" height="18" rx="5" fill="#3A312B"/>
+        <rect x="82" y="82" width="76" height="98" rx="14" fill="#FAF6F0" stroke="#3A312B" stroke-width="2.6"/>
+        <rect x="86" y="106" width="68" height="68" rx="8" fill="#B84A27"/>
+        <rect x="92" y="122" width="56" height="32" rx="4" fill="#FAF6F0"/>
+        <line x1="102" y1="134" x2="138" y2="134" stroke="#3A312B" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="108" y1="144" x2="132" y2="144" stroke="#B84A27" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+
+  // Molho Barbecue / Chimichurri
+  if (/molho|barbecue|chimichurri/.test(lower)) {
+    const fill = /chimichurri/.test(lower) ? '#447043' : '#7D2618';
+    return `
+      <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="112" r="76" fill="${fill}" fill-opacity="0.14"/>
+        <ellipse cx="120" cy="176" rx="58" ry="10" fill="#1E1915" fill-opacity="0.09"/>
+        <path d="M62 112 C62 154, 86 172, 120 172 C154 172, 178 154, 178 112 Z" fill="#FAF6F0" stroke="#3A312B" stroke-width="2.6"/>
+        <ellipse cx="120" cy="112" rx="58" ry="18" fill="${fill}" stroke="#3A312B" stroke-width="2.4"/>
+        <ellipse cx="112" cy="110" rx="22" ry="7" fill="#FFFFFF" fill-opacity="0.18"/>
+        <line x1="142" y1="106" x2="174" y2="58" stroke="#8C6D46" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+
+  // Pit Smoker / Carne Defumada / Acompanhamentos BBQ
+  return `
+    <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="120" cy="112" r="76" fill="#B84A27" fill-opacity="0.13"/>
+      <ellipse cx="120" cy="184" rx="68" ry="10" fill="#1E1915" fill-opacity="0.1"/>
+      <!-- Chimney & smoke -->
+      <rect x="68" y="64" width="14" height="44" rx="3" fill="#3A312B"/>
+      <path d="M75 56 Q68 42 78 32 Q88 22 76 14" fill="none" stroke="#887B70" stroke-width="2.8" stroke-linecap="round"/>
+      <!-- Main barrel + firebox -->
+      <rect x="58" y="96" width="96" height="54" rx="24" fill="#2E2723" stroke="#1E1915" stroke-width="2.6"/>
+      <rect x="148" y="114" width="38" height="36" rx="10" fill="#B84A27" stroke="#1E1915" stroke-width="2.6"/>
+      <line x1="76" y1="116" x2="136" y2="116" stroke="#FAF6F0" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+      <!-- Legs & wheel -->
+      <line x1="76" y1="150" x2="70" y2="178" stroke="#3A312B" stroke-width="4" stroke-linecap="round"/>
+      <line x1="138" y1="150" x2="144" y2="178" stroke="#3A312B" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="70" cy="176" r="10" fill="#FAF6F0" stroke="#3A312B" stroke-width="3"/>
+    </svg>
+  `;
+}
+
+export function renderRecipeIllustration(recipe) {
+  if (!recipe) return renderFoodIllustration({});
+  if (recipe.category === 'drink') return renderDrinkIllustration(recipe);
+  if (recipe.category === 'bbq') return renderBbqIllustration(recipe);
+  return renderFoodIllustration(recipe);
 }

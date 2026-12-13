@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Caderno de Receitas — Bebidas &amp; Comidas</title>
-  <meta name="description" content="Caderno interativo de receitas de bebidas e comidas, responsivo para celular e desktop, integrado ao Apple Notes com ilustrações de drinks e descoberta de receitas parecidas com IA." />
+  <title>Caderno de Receitas — Drinks, Comidas &amp; American Barbecue</title>
+  <meta name="description" content="Caderno interativo de receitas dividido em American Barbecue, Drinks e Comidas." />
   <meta name="theme-color" content="#1E1915" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -36,8 +36,13 @@
   </script>
 
   <link rel="manifest" href="./manifest.json" />
+  <!-- iPhone & iPad Home Screen PNG Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./assets/icon-152.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
-  <link rel="apple-touch-icon" href="./assets/icon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,27 +57,30 @@
       <div class="topbar-inner container">
         <a href="#top" class="brand" id="brand-home" aria-label="Início Caderno de Receitas">
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path d="M7 9.5C7 15.2 10.7 18.4 16 18.4C21.3 18.4 25 15.2 25 9.5H7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M9.4 12.2C10.1 15.3 12.6 17 16 17C19.4 17 21.9 15.3 22.6 12.2H9.4Z" fill="var(--accent)"/>
-              <line x1="16" y1="18.4" x2="16" y2="26.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <line x1="11" y1="26.5" x2="21" y2="26.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
+            <img src="./assets/apple-touch-icon.png" alt="" width="36" height="36" />
           </span>
           <span class="brand-text">
             <span class="brand-name">Caderno de Receitas</span>
-            <span class="brand-sub">Bar &amp; Cozinha</span>
+            <span class="brand-sub">Drinks &middot; Comidas &middot; BBQ</span>
           </span>
         </a>
 
-        <nav class="desktop-nav" aria-label="Navegação principal">
-          <button type="button" class="nav-link is-active" data-view="catalog" id="nav-catalog">Receitas</button>
-          <button type="button" class="nav-link" data-view="bbq" id="nav-bbq">American BBQ</button>
-          <button type="button" class="nav-link" data-view="pantry" id="nav-pantry">Tenho em Casa</button>
-          <button type="button" class="nav-link" data-action="open-discover" id="nav-discover">Descobrir Parecidas</button>
+        <nav class="desktop-nav" aria-label="Categorias principais">
+          <button type="button" class="nav-link is-active" data-section="drink" id="nav-drink">Drinks</button>
+          <button type="button" class="nav-link" data-section="food" id="nav-food">Comidas</button>
+          <button type="button" class="nav-link" data-section="bbq" id="nav-bbq">American Barbecue</button>
+          <button type="button" class="nav-link" data-section="favorites" id="nav-favorites">Favoritas</button>
+          <button type="button" class="nav-link" data-section="pantry" id="nav-pantry">Tenho em Casa</button>
         </nav>
 
         <div class="topbar-actions">
+          <button type="button" class="btn btn-sm btn-primary" data-action="open-discover" id="btn-top-discover">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
+            </svg>
+            <span>Parecidas</span>
+          </button>
+
           <button type="button" class="icon-btn" id="btn-toggle-theme" aria-label="Alternar modo claro e escuro" title="Alternar tema">
             <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
@@ -87,61 +95,57 @@
 
     <!-- Main Workspace -->
     <main class="main-content container" id="top">
-      <!-- Compact Editorial Hero -->
-      <section class="hero-band" id="main-hero" aria-labelledby="hero-heading">
-        <div class="hero-copy">
-          <h1 id="hero-heading" class="hero-title">Suas bebidas &amp; comidas, prontas para preparar.</h1>
-          <p class="hero-subtitle">Checklist interativo, ajuste automático de doses, fotos e ilustrações de drinks e sugestões com IA fora da sua lista.</p>
-        </div>
-        <div class="hero-cta-group">
-          <button type="button" class="btn btn-primary" id="btn-hero-discover">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
-            </svg>
-            <span>Pesquisar parecidas fora da lista</span>
+      <!-- Primary 3-Category Switcher Strip -->
+      <section class="category-switcher-bar" aria-label="Divisão de categorias">
+        <div class="pillar-tabs" role="tablist" aria-label="Escolher categoria">
+          <button type="button" class="pillar-tab is-active" role="tab" aria-selected="true" data-section="drink" id="pillar-drink">
+            <span class="pillar-title">Drinks</span>
+            <span class="tab-count" id="count-drink">0</span>
           </button>
-          <button type="button" class="btn btn-outline" data-view="bbq" id="btn-hero-bbq">
-            <span>Sessão American BBQ</span>
+          <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-section="food" id="pillar-food">
+            <span class="pillar-title">Comidas</span>
+            <span class="tab-count" id="count-food">0</span>
+          </button>
+          <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-section="bbq" id="pillar-bbq">
+            <span class="pillar-title">American Barbecue</span>
+            <span class="tab-count" id="count-bbq">0</span>
+          </button>
+        </div>
+
+        <div class="utility-pills">
+          <button type="button" class="util-pill" data-section="favorites" id="pill-favorites">
+            Favoritas <span class="tab-count" id="count-favorites">0</span>
+          </button>
+          <button type="button" class="util-pill" data-section="pantry" id="pill-pantry">
+            Tenho em Casa
           </button>
         </div>
       </section>
 
-      <!-- View 1: Catalog -->
+      <!-- VIEW 1: Drinks / Comidas / Favoritas Catalog (Strictly Isolated per Category) -->
       <section class="view-section" id="view-catalog">
-        <!-- Search & Category Controls -->
+        <div class="section-intro-row">
+          <div>
+            <h1 class="category-heading" id="catalog-heading">Drinks</h1>
+            <p class="category-caption" id="catalog-caption">Coquetéis clássicos, aperitivos, sours e highballs da sua carta.</p>
+          </div>
+          <div class="visual-toggle" id="visual-toggle-wrap" role="group" aria-label="Estilo visual dos drinks">
+            <button type="button" class="vtoggle-btn is-active" data-visual="photo" id="btn-visual-photo" title="Mostrar foto de referência">Foto</button>
+            <button type="button" class="vtoggle-btn" data-visual="illustration" id="btn-visual-illustration" title="Mostrar ilustração de coquetelaria">Ilustração</button>
+          </div>
+        </div>
+
+        <!-- Search & Category-Specific Tags -->
         <div class="controls-bar">
           <div class="search-field">
             <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
-            <input type="search" id="search-input" placeholder="Buscar por nome ou ingrediente (ex.: gin, limão, brisket)..." autocomplete="off" />
+            <input type="search" id="search-input" placeholder="Buscar drinks por nome ou destilado (ex.: gin, bourbon, campari)..." autocomplete="off" />
             <button type="button" class="search-clear" id="search-clear" aria-label="Limpar busca" hidden>&times;</button>
           </div>
 
-          <div class="segmented-row">
-            <div class="category-tabs" role="tablist" aria-label="Filtrar por tipo">
-              <button type="button" class="cat-tab is-active" role="tab" aria-selected="true" data-cat="all" id="tab-all">
-                Todas <span class="tab-count" id="count-all">0</span>
-              </button>
-              <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="drink" id="tab-drink">
-                Bebidas <span class="tab-count" id="count-drink">0</span>
-              </button>
-              <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="food" id="tab-food">
-                Comidas <span class="tab-count" id="count-food">0</span>
-              </button>
-              <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="favorites" id="tab-favorites">
-                Favoritas <span class="tab-count" id="count-favorites">0</span>
-              </button>
-            </div>
-
-            <div class="visual-toggle" role="group" aria-label="Estilo visual dos drinks">
-              <button type="button" class="vtoggle-btn is-active" data-visual="photo" id="btn-visual-photo" title="Mostrar foto de referência">Foto</button>
-              <button type="button" class="vtoggle-btn" data-visual="illustration" id="btn-visual-illustration" title="Mostrar ilustração de coquetelaria">Ilustração</button>
-            </div>
-          </div>
-
-          <!-- Tag Strip -->
-          <div class="tag-strip" id="tag-strip" aria-label="Filtros por característica"></div>
+          <div class="tag-strip" id="tag-strip" aria-label="Filtros da categoria"></div>
         </div>
 
         <!-- Recipe Cards Grid -->
@@ -149,25 +153,25 @@
 
         <!-- Empty Search State -->
         <div class="empty-state" id="empty-state" hidden>
-          <h3>Nenhuma receita encontrada na sua lista</h3>
-          <p>Não encontramos essa combinação nas suas receitas salvas. Que tal buscar sugestões parecidas fora da sua lista?</p>
+          <h3>Nenhuma receita encontrada nesta categoria</h3>
+          <p>Não encontramos essa combinação na sua lista atual. Que tal buscar sugestões parecidas fora da sua lista?</p>
           <div class="empty-actions">
-            <button type="button" class="btn btn-primary" id="btn-empty-discover">Buscar fora da minha lista</button>
+            <button type="button" class="btn btn-primary" id="btn-empty-discover">Pesquisar parecidas fora da lista</button>
             <button type="button" class="btn btn-outline" id="btn-reset-filters">Limpar filtros</button>
           </div>
         </div>
       </section>
 
-      <!-- View 2: Dedicated American BBQ Pitmaster Section -->
+      <!-- VIEW 2: Dedicated American Barbecue Section (Zero Mixing with Drinks or General Food) -->
       <section class="view-section" id="view-bbq" hidden>
         <div class="bbq-hero">
           <div class="bbq-hero-media">
-            <img src="./assets/images/american-bbq.jpg" alt="American BBQ — Brisket e Costela Defumada" />
+            <img src="./assets/images/american-bbq.jpg" alt="American Barbecue — Brisket e Costela Defumada" />
           </div>
           <div class="bbq-hero-content">
             <span class="bbq-kicker">Pit Smoker &middot; Low &amp; Slow</span>
             <h2 class="bbq-title">American Barbecue</h2>
-            <p class="bbq-lead">Painel completo para usar ao lado do pit: controle de temperatura, tabela de 10 cortes, distribuição nas grelhas, calculadora de Spritz e critérios de envelopamento.</p>
+            <p class="bbq-lead">Tudo sobre defumação no pit: temperaturas internas de 10 cortes, distribuição nas grelhas, calculadora de Spritz, regras de envelopamento e suas receitas de BBQ.</p>
             <div class="bbq-kpi-row">
               <div class="bbq-kpi">
                 <span>Temperatura do Pit</span>
@@ -183,7 +187,7 @@
               </div>
             </div>
             <div class="bbq-hero-actions">
-              <button type="button" class="btn btn-primary" id="btn-bbq-discover">Descobrir receitas de BBQ fora da lista</button>
+              <button type="button" class="btn btn-primary" id="btn-bbq-discover">Pesquisar receitas de BBQ fora da lista</button>
               <button type="button" class="btn btn-outline" id="btn-bbq-wakelock">Manter tela ligada no Pit</button>
             </div>
           </div>
@@ -209,7 +213,6 @@
 
         <!-- Panel 2: Pit Layout (Racks + Firebox) & Spritz Calculator -->
         <div class="bbq-two-col">
-          <!-- Pit Distribution Visual -->
           <div class="bbq-panel">
             <div class="bbq-panel-header">
               <div>
@@ -242,7 +245,6 @@
             </div>
           </div>
 
-          <!-- Spritz Calculator -->
           <div class="bbq-panel">
             <div class="bbq-panel-header">
               <div>
@@ -324,12 +326,12 @@
           </div>
         </div>
 
-        <!-- Panel 4: BBQ Recipes from User's Base -->
+        <!-- Panel 4: Exclusively American Barbecue Recipes -->
         <div class="bbq-recipes-block">
           <div class="bbq-panel-header">
             <div>
-              <h3>Receitas &amp; Guias de BBQ</h3>
-              <p>Todas as suas receitas marcadas com American BBQ / Pit Smoker.</p>
+              <h3>Receitas de American Barbecue</h3>
+              <p>Cortes defumados, rubs, molhos e acompanhamentos exclusivos de BBQ.</p>
             </div>
           </div>
           <div class="recipe-grid" id="bbq-recipe-grid"></div>
@@ -340,7 +342,7 @@
           <div class="bbq-panel-header">
             <div>
               <h3>Sites de Referência Salvos</h3>
-              <p>Links originais das suas notas de American BBQ.</p>
+              <p>Links originais das suas notas de American Barbecue.</p>
             </div>
           </div>
           <div class="ref-links-list">
@@ -354,12 +356,12 @@
         </div>
       </section>
 
-      <!-- View 3: Pantry ("Tenho em Casa") -->
+      <!-- VIEW 3: Pantry ("Tenho em Casa") -->
       <section class="view-section" id="view-pantry" hidden>
         <div class="pantry-header">
           <div>
             <h2 class="section-heading">O que você tem em casa?</h2>
-            <p class="section-sub">Toque nos ingredientes disponíveis no seu bar ou cozinha para ver o que dá para preparar agora.</p>
+            <p class="section-sub">Toque nos ingredientes disponíveis para ver quais receitas da sua lista combinam.</p>
           </div>
           <button type="button" class="btn btn-sm btn-outline" id="btn-clear-pantry" hidden>Limpar seleção</button>
         </div>
@@ -373,7 +375,7 @@
     <!-- Footer -->
     <footer class="site-footer container">
       <div class="footer-inner">
-        <span>Caderno de Receitas &middot; Mobile-first PWA</span>
+        <span>Caderno de Receitas</span>
         <div class="footer-links">
           <a href="./legacy.html">Modo Clássico (iPad antigo)</a>
           <button type="button" class="text-link" id="btn-footer-share">Compartilhar site</button>
@@ -381,19 +383,19 @@
       </div>
     </footer>
 
-    <!-- Mobile Bottom Navigation -->
+    <!-- Mobile Bottom Navigation (3 Main Categories + Discover) -->
     <nav class="mobile-bottom-nav" aria-label="Navegação mobile">
-      <button type="button" class="mnav-btn is-active" data-view="catalog" id="mnav-catalog">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span>Receitas</span>
+      <button type="button" class="mnav-btn is-active" data-section="drink" id="mnav-drink">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M12 11v11"/><path d="m19 3-7 8-7-8Z"/></svg>
+        <span>Drinks</span>
       </button>
-      <button type="button" class="mnav-btn" data-view="bbq" id="mnav-bbq">
+      <button type="button" class="mnav-btn" data-section="food" id="mnav-food">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <span>Comidas</span>
+      </button>
+      <button type="button" class="mnav-btn" data-section="bbq" id="mnav-bbq">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
         <span>BBQ</span>
-      </button>
-      <button type="button" class="mnav-btn" data-view="pantry" id="mnav-pantry">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span>Em Casa</span>
       </button>
       <button type="button" class="mnav-btn" data-action="open-discover" id="mnav-discover">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
@@ -402,13 +404,13 @@
     </nav>
   </div>
 
-  <!-- MODAL 1: Recipe Detail (Interactive Kitchen / Bar Mode) -->
+  <!-- MODAL 1: Recipe Detail -->
   <div class="modal-backdrop" id="recipe-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
     <div class="modal-sheet modal-recipe">
       <div class="modal-drag-handle" aria-hidden="true"></div>
       <div class="modal-sticky-bar">
         <div class="modal-sticky-left">
-          <span class="cat-badge" id="detail-category-badge">Bebida</span>
+          <span class="cat-badge" id="detail-category-badge">Drink</span>
           <span class="meta-dot" id="detail-time-badge">3 min</span>
         </div>
         <div class="modal-sticky-actions">
@@ -425,13 +427,11 @@
         </div>
       </div>
 
-      <div class="modal-scroll-body" id="detail-body">
-        <!-- Populated dynamically -->
-      </div>
+      <div class="modal-scroll-body" id="detail-body"></div>
     </div>
   </div>
 
-  <!-- MODAL 2: Discover Similar Recipes Outside User's Lists (AI PT-BR + APIs) -->
+  <!-- MODAL 2: Discover Similar Recipes Outside User's Lists -->
   <div class="modal-backdrop" id="discover-modal" hidden role="dialog" aria-modal="true" aria-labelledby="discover-heading">
     <div class="modal-sheet modal-discover">
       <div class="modal-drag-handle" aria-hidden="true"></div>
@@ -452,7 +452,6 @@
           <p>Todas as sugestões abaixo são <strong>filtradas automaticamente</strong> para excluir receitas que já estão na sua lista.</p>
         </div>
 
-        <!-- Optional Gemini API Key Drawer -->
         <div class="ai-config-panel" id="ai-config-panel" hidden>
           <div class="ai-config-header">
             <strong>IA Generativa em Português (Google Gemini)</strong>
@@ -469,24 +468,22 @@
           <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="small-link">Criar chave gratuita no Google AI Studio &rarr;</a>
         </div>
 
-        <!-- Search Controls inside Discover -->
         <form class="discover-form" id="discover-form">
           <div class="discover-type-pills" role="radiogroup" aria-label="Tipo de descoberta">
-            <button type="button" class="pill-choice is-active" data-dtype="all">Bebidas &amp; Comidas</button>
-            <button type="button" class="pill-choice" data-dtype="drink">Só Bebidas</button>
-            <button type="button" class="pill-choice" data-dtype="food">Só Comidas</button>
+            <button type="button" class="pill-choice is-active" data-dtype="all">Drinks &amp; Comidas</button>
+            <button type="button" class="pill-choice" data-dtype="drink">Só Drinks</button>
+            <button type="button" class="pill-choice" data-dtype="food">Só Comidas &amp; BBQ</button>
           </div>
 
           <div class="discover-input-row">
-            <input type="text" id="discover-query" placeholder="Ex.: parecido com Negroni menos amargo, drink com gin e maracujá, massa cremosa..." />
+            <input type="text" id="discover-query" placeholder="Ex.: parecido com Negroni, drink com bourbon, corte de BBQ..." />
             <button type="submit" class="btn btn-primary" id="btn-run-discover">Pesquisar</button>
           </div>
 
           <div class="discover-quick-prompts" id="discover-quick-prompts">
+            <button type="button" class="quick-chip" data-prompt="Drinks clássicos com bourbon ou whisky">Com bourbon / whisky</button>
             <button type="button" class="quick-chip" data-prompt="Drinks cítricos e refrescantes com gin">Cítricos com gin</button>
-            <button type="button" class="quick-chip" data-prompt="Coquetéis clássicos amargos na linha do Negroni">Na linha do Negroni</button>
-            <button type="button" class="quick-chip" data-prompt="Drinks brasileiros com cachaça ou frutas tropicais">Brasileiros &amp; tropicais</button>
-            <button type="button" class="quick-chip" data-prompt="Jantares rápidos italianos e cremosos">Jantares italianos</button>
+            <button type="button" class="quick-chip" data-prompt="Cortes e acompanhamentos de American BBQ no pit smoker">American BBQ</button>
             <button type="button" class="quick-chip" data-prompt="Entradas frescas para acompanhar drinks">Entradas para drinks</button>
           </div>
         </form>
