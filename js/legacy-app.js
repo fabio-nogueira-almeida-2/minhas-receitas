@@ -46,10 +46,10 @@
   ];
 
   var PANTRY_ITEMS = [
-    'Gin', 'Vodka', 'Cacha\u00E7a', 'Campari', 'Vermute', 'T\u00F4nica',
-    'Lim\u00E3o', 'Laranja', 'Gengibre', 'Caf\u00E9', 'Hortel\u00E3', 'Alecrim',
-    'Carne', 'Frango', 'Porco', 'Gorgonzola', 'Parmes\u00E3o', 'Batata',
-    'Tomate', 'Abobrinha', 'Repolho', 'Milho', 'Farinha', 'Azeite'
+    'Gin', 'Campari', 'Vermute', 'Whisky', 'Bourbon', 'Jack Daniel\u2019s', 'Vodka', 'Cacha\u00E7a', 'Pisco', 'Ouzo', 'T\u00F4nica',
+    'Lim\u00E3o', 'Laranja', 'Maracuj\u00E1', 'Gengibre', 'Caf\u00E9', 'Hortel\u00E3', 'Manjeric\u00E3o', 'Alecrim',
+    'Carne', 'Carne seca', 'Bacon', 'Frango', 'Porco', 'Gorgonzola', 'Parmes\u00E3o', 'Batata',
+    'Tomate', 'Piment\u00E3o', 'Abobrinha', 'Repolho', 'Milho', 'Farinha', 'Azeite'
   ];
 
   var EXTERNAL_CATALOG = [
@@ -268,6 +268,18 @@
           '<path d="M70 92 C74 124 94 140 120 140 C146 140 166 124 170 92 Z" fill="' + color + '"/>' +
           '<line x1="120" y1="148" x2="120" y2="198" stroke="#3A312B" stroke-width="3"/>' +
           '<line x1="86" y1="198" x2="154" y2="198" stroke="#3A312B" stroke-width="3"/>';
+      } else if (glass === 'martini') {
+        bodySvg =
+          '<polygon points="58,74 182,74 120,144" fill="#FFFDF9" stroke="#3A312B" stroke-width="3"/>' +
+          '<polygon points="74,90 166,90 120,140" fill="' + color + '"/>' +
+          '<line x1="120" y1="144" x2="120" y2="198" stroke="#3A312B" stroke-width="3"/>' +
+          '<line x1="86" y1="198" x2="154" y2="198" stroke="#3A312B" stroke-width="3"/>';
+      } else if (glass === 'highball') {
+        bodySvg =
+          '<path d="M84 48 L156 48 L149 196 L91 196 Z" fill="#FFFDF9" stroke="#3A312B" stroke-width="3"/>' +
+          '<path d="M87 74 L153 74 L147 186 L93 186 Z" fill="' + color + '"/>' +
+          '<rect x="98" y="92" width="22" height="22" rx="4" fill="#FFFFFF" fill-opacity="0.4"/>' +
+          '<rect x="116" y="124" width="22" height="22" rx="4" fill="#FFFFFF" fill-opacity="0.35"/>';
       } else if (glass === 'goblet') {
         bodySvg =
           '<path d="M76 66 C64 106 78 148 120 148 C162 148 176 106 164 66 Z" fill="#FFFDF9" stroke="#3A312B" stroke-width="3"/>' +

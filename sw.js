@@ -1,4 +1,4 @@
-const CACHE_NAME = 'receitas-pwa-v6';
+const CACHE_NAME = 'receitas-pwa-v7';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const STATIC_ASSETS = [
   './manifest.json',
   './assets/icon.svg',
   './assets/images/negroni.jpg',
+  './assets/images/old-fashioned.jpg',
   './assets/images/fitzgerald.jpg',
   './assets/images/gin-tonica.jpg',
   './assets/images/espresso-martini.jpg',
@@ -21,7 +22,10 @@ const STATIC_ASSETS = [
   './assets/images/carne-seca-moranga.jpg',
   './assets/images/carpaccio.jpg',
   './assets/images/ratatouille.jpg',
-  './assets/images/american-bbq.jpg'
+  './assets/images/american-bbq.jpg',
+  './assets/images/pork-belly-burnt-ends.jpg',
+  './assets/images/empanadas.jpg',
+  './assets/images/maionese-manjericao.jpg'
 ];
 
 self.addEventListener('install', (event) => {

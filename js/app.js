@@ -304,10 +304,10 @@ function renderCatalog() {
 // ============================================================================
 
 const COMMON_PANTRY_ITEMS = [
-  'Gin', 'Vodka', 'Cachaça', 'Campari', 'Vermute', 'Tônica',
-  'Limão', 'Laranja', 'Gengibre', 'Café', 'Hortelã', 'Alecrim',
-  'Carne', 'Frango', 'Porco', 'Gorgonzola', 'Parmesão', 'Batata',
-  'Tomate', 'Abobrinha', 'Repolho', 'Milho', 'Farinha', 'Azeite'
+  'Gin', 'Campari', 'Vermute', 'Whisky', 'Bourbon', 'Jack Daniel’s', 'Vodka', 'Cachaça', 'Pisco', 'Ouzo', 'Tônica',
+  'Limão', 'Laranja', 'Maracujá', 'Gengibre', 'Café', 'Hortelã', 'Manjericão', 'Alecrim',
+  'Carne', 'Carne seca', 'Bacon', 'Frango', 'Porco', 'Gorgonzola', 'Parmesão', 'Batata',
+  'Tomate', 'Pimentão', 'Abobrinha', 'Repolho', 'Milho', 'Farinha', 'Azeite', 'Vinagre de maçã'
 ];
 
 function renderPantryView() {
@@ -1463,12 +1463,31 @@ function bindEvents() {
 // Bootstrap
 // ============================================================================
 
+async function hydrateDrinkReferencePhotos() {
+  const missing = state.recipes.filter(
+    (r) => r.category === 'drink' && !r.image && r.cocktailDbQuery
+  );
+  let updated = false;
+  for (const recipe of missing) {
+    const photo = await fetchCocktailReferencePhoto(recipe.cocktailDbQuery);
+    if (photo && !recipe.image) {
+      recipe.image = photo;
+      updated = true;
+    }
+  }
+  if (updated && state.visualMode === 'photo') {
+    if (state.activeView === 'catalog') renderCatalog();
+    else if (state.activeView === 'pantry') renderPantryView();
+  }
+}
+
 async function init() {
   await loadInitialData();
   bindEvents();
   syncSourceUrlUi();
   updateSyncBanner();
   renderCatalog();
+  hydrateDrinkReferencePhotos();
 
   // Deep-link handling (#bbq or #receita=<id>)
   if (window.location.hash === '#bbq') {

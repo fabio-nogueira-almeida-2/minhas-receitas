@@ -2,22 +2,33 @@
   "sourceUrl": "https://www.icloud.com/notes/0b0gbmq7WPiv1X6_Y3_APDFXA",
   "sourceName": "Pasta 'Receitas' — Apple Notes & Lembretes",
   "owner": "Fábio Nogueira",
-  "lastSynced": "2026-12-13T13:36:00Z",
+  "lastSynced": "2026-12-13T16:55:31.127Z",
   "isSampleData": false,
   "recipes": [
     {
       "id": "negroni-classico",
-      "title": "Negroni Clássico",
+      "title": "Negroni",
       "category": "drink",
       "subcategory": "Clássicos Italianos",
       "baseSpirit": "Gin",
-      "flavorProfile": ["amargo", "herbáceo", "cítrico", "encorpado"],
+      "flavorProfile": [
+        "amargo",
+        "herbáceo",
+        "cítrico",
+        "encorpado"
+      ],
       "description": "Equilíbrio perfeito em partes iguais entre gin seco, Campari e vermute tinto, finalizado com óleos essenciais de casca de laranja.",
       "prepTime": "3 min",
       "servings": 1,
       "servingLabel": "dose",
       "difficulty": "Fácil",
-      "tags": ["Gin", "Clássico", "Amargo", "Aperitivo"],
+      "tags": [
+        "Gin",
+        "Campari",
+        "Clássico",
+        "Amargo",
+        "Aperitivo"
+      ],
       "image": "./assets/images/negroni.jpg",
       "cocktailDbQuery": "Negroni",
       "visual": {
@@ -29,10 +40,27 @@
         "foam": false
       },
       "ingredients": [
-        { "amount": 30, "unit": "ml", "item": "Gin London Dry" },
-        { "amount": 30, "unit": "ml", "item": "Campari" },
-        { "amount": 30, "unit": "ml", "item": "Vermute tinto doce (Carpano ou Cinzano)" },
-        { "amount": 1, "unit": "un", "item": "Casca de laranja Bahia", "note": "para aromatizar e decorar" }
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Gin"
+        },
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Campari"
+        },
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Vermute tinto (Rosso)"
+        },
+        {
+          "amount": 2,
+          "unit": "rodelas",
+          "item": "Laranja Bahia",
+          "note": "gelo e 2 rodelas para servir"
+        }
       ],
       "steps": [
         "Resfrie previamente um copo baixo (Rocks) e coloque um cubo grande de gelo translúcido.",
@@ -44,18 +72,985 @@
       "tips": "Para um perfil mais seco e aromático, teste 40 ml de gin, 25 ml de Campari e 25 ml de vermute tinto."
     },
     {
+      "id": "campari-tonic",
+      "title": "Campari Tonic",
+      "category": "drink",
+      "subcategory": "Aperitivos & Campari",
+      "baseSpirit": "Campari",
+      "flavorProfile": [
+        "amargo",
+        "refrescante",
+        "cítrico",
+        "borbulhante"
+      ],
+      "description": "Refrescante, vibrante e super fácil: Campari sobre bastante gelo com tônica Schweppes e toque cítrico.",
+      "prepTime": "2 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Campari",
+        "Aperitivo",
+        "Refrescante",
+        "Highball"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Campari",
+      "visual": {
+        "glass": "highball",
+        "liquidColor": "#C8232C",
+        "liquidHighlight": "#F0544F",
+        "ice": "cubes",
+        "garnish": "orange-peel",
+        "foam": false
+      },
+      "ingredients": [
+        {
+          "amount": 50,
+          "unit": "ml",
+          "item": "Campari"
+        },
+        {
+          "amount": 150,
+          "unit": "ml",
+          "item": "Schweppes Tônica bem gelada"
+        },
+        {
+          "amount": 1,
+          "unit": "fatia",
+          "item": "Limão ou laranja",
+          "note": "para decorar"
+        }
+      ],
+      "steps": [
+        "Encha um copo americano longo (Highball) com bastante gelo.",
+        "Adicione os 50 ml de Campari.",
+        "Complete delicadamente com os 150 ml de Schweppes Tônica.",
+        "Decore com uma fatia de limão ou laranja e dê uma mexida suave."
+      ],
+      "tips": "Sirva com bastante gelo para manter o amargor equilibrado e a carbonatação viva."
+    },
+    {
+      "id": "americano",
+      "title": "Americano",
+      "category": "drink",
+      "subcategory": "Aperitivos & Campari",
+      "baseSpirit": "Campari",
+      "flavorProfile": [
+        "amargo",
+        "herbáceo",
+        "leve",
+        "aperitivo"
+      ],
+      "description": "O clássico italiano que deu origem ao Negroni: Campari e Vermute Rosso em partes iguais finalizados com água com gás.",
+      "prepTime": "2 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Campari",
+        "Clássico",
+        "Aperitivo",
+        "Leve"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Americano",
+      "visual": {
+        "glass": "rocks",
+        "liquidColor": "#B12026",
+        "liquidHighlight": "#DF4E3A",
+        "ice": "cubes",
+        "garnish": "orange-peel",
+        "foam": false
+      },
+      "ingredients": [
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Campari"
+        },
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Vermute Rosso (tinto)"
+        },
+        {
+          "amount": 60,
+          "unit": "ml",
+          "item": "Água com gás",
+          "note": "para completar"
+        },
+        {
+          "amount": 1,
+          "unit": "fatia",
+          "item": "Laranja Bahia"
+        }
+      ],
+      "steps": [
+        "Encha um copo baixo (Rocks) com cubos de gelo.",
+        "Adicione o Campari, o Vermute Rosso e complete com água com gás.",
+        "Misture levemente com a colher bailarina para não perder o gás.",
+        "Finalize com uma fatia de laranja Bahia."
+      ],
+      "tips": "Excelente opção de baixo teor alcoólico para abrir a noite antes do jantar."
+    },
+    {
+      "id": "myk",
+      "title": "MYK (Ouzo & Gin)",
+      "category": "drink",
+      "subcategory": "Autorais & Mediterrâneos",
+      "baseSpirit": "Gin",
+      "flavorProfile": [
+        "anisado",
+        "cítrico",
+        "refrescante",
+        "mediterrâneo"
+      ],
+      "description": "Combinação mediterrânea inspirada em Mykonos: o toque anisado do Ouzo equilibrado com gin, limão siciliano e água com gás.",
+      "prepTime": "3 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Gin",
+        "Ouzo",
+        "Refrescante",
+        "Cítrico"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Ouzo",
+      "visual": {
+        "glass": "highball",
+        "liquidColor": "#E8ECEA",
+        "liquidHighlight": "#FFFFFF",
+        "ice": "cubes",
+        "garnish": "lemon-twist",
+        "foam": false
+      },
+      "ingredients": [
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Ouzo"
+        },
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Gin"
+        },
+        {
+          "amount": 20,
+          "unit": "ml",
+          "item": "Suco de limão siciliano fresco"
+        },
+        {
+          "amount": 100,
+          "unit": "ml",
+          "item": "Água com gás bem gelada"
+        }
+      ],
+      "steps": [
+        "Encha um copo alto ou taça com bastante gelo.",
+        "Adicione o Ouzo, o gin e o suco de limão siciliano.",
+        "Complete com água com gás e mexa suavemente (o Ouzo cria o efeito leitoso clássico em contato com água gelada).",
+        "Finalize com uma casca ou rodela de limão siciliano."
+      ],
+      "tips": "Harmoniza perfeitamente com o Greek Pita Bread e a Salada Grega!"
+    },
+    {
+      "id": "dry-martini",
+      "title": "Martini (Dry Martini)",
+      "category": "drink",
+      "subcategory": "Clássicos & Secos",
+      "baseSpirit": "Gin",
+      "flavorProfile": [
+        "seco",
+        "botânico",
+        "intenso",
+        "clássico"
+      ],
+      "description": "Elegância pura na taça gelada: 3 partes de gin para 1 de dry vermouth, toque aromático de Angostura, limão e azeitona.",
+      "prepTime": "3 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Gin",
+        "Clássico",
+        "Seco",
+        "Forte"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Dry Martini",
+      "visual": {
+        "glass": "martini",
+        "liquidColor": "#E8EDE9",
+        "liquidHighlight": "#FFFFFF",
+        "ice": "none",
+        "garnish": "olive",
+        "foam": false
+      },
+      "ingredients": [
+        {
+          "amount": 90,
+          "unit": "ml",
+          "item": "Gin"
+        },
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Dry Vermouth (Martini Extra Dry)"
+        },
+        {
+          "amount": 2,
+          "unit": "dashes",
+          "item": "Angostura Bitter"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Casca de limão e azeitona",
+          "note": "para aromatizar e decorar"
+        }
+      ],
+      "steps": [
+        "Resfrie muito bem a taça Martini no freezer antes de preparar.",
+        "Em um mixing glass com bastante gelo, adicione o gin, o dry vermouth e os 2 lances de Angostura Bitter.",
+        "Mexa delicadamente por 20 segundos até gelar intensamente sem aerar.",
+        "Coe para a taça gelada, perfume com casca de limão e finalize com azeitona."
+      ],
+      "tips": "Quanto mais gelado o gin e a taça, mais sedoso e equilibrado fica o Martini."
+    },
+    {
+      "id": "campari-americano",
+      "title": "Campari Americano (com Gin)",
+      "category": "drink",
+      "subcategory": "Aperitivos & Campari",
+      "baseSpirit": "Gin",
+      "flavorProfile": [
+        "amargo",
+        "seco",
+        "refrescante",
+        "aperitivo"
+      ],
+      "description": "Versão mais seca e leve que o Negroni: partes iguais de Campari e gin com um splash refrescante de água com gás.",
+      "prepTime": "2 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Campari",
+        "Gin",
+        "Aperitivo",
+        "Refrescante"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Negroni",
+      "visual": {
+        "glass": "rocks",
+        "liquidColor": "#C6292B",
+        "liquidHighlight": "#EC5E4E",
+        "ice": "cubes",
+        "garnish": "orange-peel",
+        "foam": false
+      },
+      "ingredients": [
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Campari"
+        },
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Gin"
+        },
+        {
+          "amount": 20,
+          "unit": "ml",
+          "item": "Água com gás"
+        },
+        {
+          "amount": 1,
+          "unit": "fatia",
+          "item": "Laranja"
+        }
+      ],
+      "steps": [
+        "Coloque cubos de gelo em um copo baixo (Rocks).",
+        "Adicione o Campari e o gin e misture brevemente.",
+        "Complete com os 20 ml de água com gás e finalize com uma fatia de laranja."
+      ],
+      "tips": "Ótima opção quando você quer o perfil amargo do Negroni com menos dulçor do vermute."
+    },
+    {
+      "id": "maracujack",
+      "title": "Maracujack",
+      "category": "drink",
+      "subcategory": "Whiskey & Jack Daniel’s",
+      "baseSpirit": "Whisky",
+      "flavorProfile": [
+        "tropical",
+        "cítrico",
+        "refrescante",
+        "equilibrado"
+      ],
+      "description": "O frescor tropical do maracujá e do Citrus equilibrando as notas amadeiradas e adocicadas do Jack Daniel’s.",
+      "prepTime": "3 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Whisky",
+        "Jack Daniel’s",
+        "Tropical",
+        "Refrescante"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Whiskey Sour",
+      "visual": {
+        "glass": "highball",
+        "liquidColor": "#E3A82B",
+        "liquidHighlight": "#F7D36C",
+        "ice": "cubes",
+        "garnish": "lemon-twist",
+        "foam": false
+      },
+      "ingredients": [
+        {
+          "amount": 50,
+          "unit": "ml",
+          "item": "Jack Daniel’s Tennessee Whiskey"
+        },
+        {
+          "amount": 50,
+          "unit": "ml",
+          "item": "Suco de maracujá (polpa fresca ou concentrado)"
+        },
+        {
+          "amount": 100,
+          "unit": "ml",
+          "item": "Schweppes Citrus bem gelado"
+        },
+        {
+          "amount": 6,
+          "unit": "cubos",
+          "item": "Gelo"
+        }
+      ],
+      "steps": [
+        "Encha um copo alto (Highball) com bastante gelo.",
+        "Adicione o Jack Daniel’s e o suco de maracujá.",
+        "Complete suavemente com o Schweppes Citrus.",
+        "Misture delicadamente de baixo para cima e sirva."
+      ],
+      "tips": "Com polpa fresca de maracujá e uma rodela de limão tahiti fica ainda mais aromático."
+    },
+    {
+      "id": "jack-pleasure",
+      "title": "Jack Pleasure",
+      "category": "drink",
+      "subcategory": "Whiskey & Jack Daniel’s",
+      "baseSpirit": "Whisky",
+      "flavorProfile": [
+        "cítrico",
+        "herbáceo",
+        "refrescante",
+        "aromático"
+      ],
+      "description": "Coquetel refrescante com Jack Daniel’s, complexidade do Vermouth Rosso, acidez de limão siciliano e leveza da água com gás.",
+      "prepTime": "3 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Whisky",
+        "Jack Daniel’s",
+        "Cítrico",
+        "Refrescante"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Manhattan",
+      "visual": {
+        "glass": "highball",
+        "liquidColor": "#A64B2A",
+        "liquidHighlight": "#D97F4E",
+        "ice": "cubes",
+        "garnish": "lemon-twist",
+        "foam": false
+      },
+      "ingredients": [
+        {
+          "amount": 45,
+          "unit": "ml",
+          "item": "Jack Daniel’s"
+        },
+        {
+          "amount": 20,
+          "unit": "ml",
+          "item": "Vermouth Rosso"
+        },
+        {
+          "amount": 15,
+          "unit": "ml",
+          "item": "Xarope de açúcar simples"
+        },
+        {
+          "amount": 20,
+          "unit": "ml",
+          "item": "Suco de limão siciliano"
+        },
+        {
+          "amount": 60,
+          "unit": "ml",
+          "item": "Água com gás bem gelada"
+        }
+      ],
+      "steps": [
+        "Em uma coqueteleira (ou direto no copo com gelo), misture o Jack Daniel’s, o Vermouth Rosso, o xarope simples e o suco de limão siciliano.",
+        "Coe para um copo alto com gelo novo.",
+        "Complete com água com gás, mexa levemente e decore com casca de limão siciliano."
+      ],
+      "tips": "Equilibra o estilo de um Manhattan com a refrescância de um Highball cítrico."
+    },
+    {
+      "id": "campari-orange",
+      "title": "Campari Orange (Garibaldi)",
+      "category": "drink",
+      "subcategory": "Aperitivos & Campari",
+      "baseSpirit": "Campari",
+      "flavorProfile": [
+        "cítrico",
+        "frutado",
+        "amargo-doce",
+        "refrescante"
+      ],
+      "description": "Combinação clássica italiana de Campari com suco de laranja fresco em copo longo com bastante gelo.",
+      "prepTime": "2 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Campari",
+        "Aperitivo",
+        "Cítrico",
+        "Fácil"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Garibaldi Negroni",
+      "visual": {
+        "glass": "highball",
+        "liquidColor": "#D94626",
+        "liquidHighlight": "#F58A3D",
+        "ice": "cubes",
+        "garnish": "orange-peel",
+        "foam": false
+      },
+      "ingredients": [
+        {
+          "amount": 50,
+          "unit": "ml",
+          "item": "Campari"
+        },
+        {
+          "amount": 150,
+          "unit": "ml",
+          "item": "Suco de laranja fresco"
+        },
+        {
+          "amount": 1,
+          "unit": "fatia",
+          "item": "Laranja",
+          "note": "e cubos de gelo a gosto"
+        }
+      ],
+      "steps": [
+        "Encha um copo longo com cubos de gelo.",
+        "Despeje os 50 ml de Campari e os 150 ml de suco de laranja.",
+        "Misture suavemente e decore com a fatia de laranja."
+      ],
+      "tips": "Dica de bar (Garibaldi): bater o suco de laranja no liquidificador por 10s cria uma espuma aerada incrível."
+    },
+    {
+      "id": "pisco-sour",
+      "title": "Pisco Sour",
+      "category": "drink",
+      "subcategory": "Sours & Cítricos",
+      "baseSpirit": "Pisco",
+      "flavorProfile": [
+        "cítrico",
+        "aveludado",
+        "refrescante",
+        "clássico"
+      ],
+      "description": "Clássico sul-americano equilibrando pisco aromático, acidez vibrante de limão, dulçor preciso e espuma sedosa opcional com gotas de Angostura.",
+      "prepTime": "4 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Pisco",
+        "Sour",
+        "Cítrico",
+        "Clássico"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Pisco Sour",
+      "visual": {
+        "glass": "coupe",
+        "liquidColor": "#E8D59B",
+        "liquidHighlight": "#F7ECC4",
+        "ice": "none",
+        "garnish": "lime-wedge",
+        "foam": true
+      },
+      "ingredients": [
+        {
+          "amount": 60,
+          "unit": "ml",
+          "item": "Pisco"
+        },
+        {
+          "amount": 20,
+          "unit": "ml",
+          "item": "Suco de limão fresco"
+        },
+        {
+          "amount": 15,
+          "unit": "ml",
+          "item": "Xarope de açúcar simples"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Clara de ovo e gotas de Angostura",
+          "note": "opcional, para espuma clássica"
+        }
+      ],
+      "steps": [
+        "Coloque o pisco, o suco de limão, o xarope de açúcar (e a clara de ovo, se usar) na coqueteleira.",
+        "Se usar clara, faça primeiro um dry shake (bata sem gelo por 10 segundos) para emulsionar.",
+        "Adicione bastante gelo e bata vigorosamente por 15 segundos.",
+        "Faça dupla coagem para uma taça Coupe ou copo baixo gelado e pingue 3 gotas de Angostura sobre a espuma."
+      ],
+      "tips": "Acompanha divinamente entradas cítricas e saladas frescas."
+    },
+    {
+      "id": "jack-honey-lemonade",
+      "title": "Jack Honey & Lemonade",
+      "category": "drink",
+      "subcategory": "Whiskey & Jack Daniel’s",
+      "baseSpirit": "Whisky",
+      "flavorProfile": [
+        "cítrico",
+        "mel",
+        "refrescante",
+        "fácil"
+      ],
+      "description": "Drink leve e delicioso para dias quentes: Jack Daniel’s Tennessee Honey com limão siciliano espremido e Sprite gelado.",
+      "prepTime": "2 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Whisky",
+        "Jack Daniel’s",
+        "Refrescante",
+        "Cítrico"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Lynchburg Lemonade",
+      "visual": {
+        "glass": "highball",
+        "liquidColor": "#E4C46B",
+        "liquidHighlight": "#F7E5A6",
+        "ice": "cubes",
+        "garnish": "lemon-twist",
+        "foam": false
+      },
+      "ingredients": [
+        {
+          "amount": 50,
+          "unit": "ml",
+          "item": "Jack Daniel’s Tennessee Honey"
+        },
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Suco de limão siciliano espremido na hora"
+        },
+        {
+          "amount": 100,
+          "unit": "ml",
+          "item": "Sprite bem gelado"
+        },
+        {
+          "amount": 1,
+          "unit": "rodela",
+          "item": "Limão siciliano",
+          "note": "e bastante gelo"
+        }
+      ],
+      "steps": [
+        "Encha um copo alto com bastante gelo.",
+        "Adicione o Jack Honey e o suco de limão siciliano.",
+        "Complete com os 100 ml de Sprite.",
+        "Mexa levemente com a colher e decore com a rodela de limão."
+      ],
+      "tips": "Um raminho de hortelã fresca por cima deixa o aroma ainda mais refrescante."
+    },
+    {
+      "id": "manhattan",
+      "title": "Manhattan",
+      "category": "drink",
+      "subcategory": "Whiskey & Clássicos",
+      "baseSpirit": "Whisky",
+      "flavorProfile": [
+        "encorpado",
+        "amadeirado",
+        "aromático",
+        "clássico"
+      ],
+      "description": "Um dos maiores clássicos da coquetelaria mundial: Bourbon, vermute tinto e Angostura mexidos no gelo e servidos em taça gelada com cereja.",
+      "prepTime": "3 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Whisky",
+        "Bourbon",
+        "Clássico",
+        "Intenso"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Manhattan",
+      "visual": {
+        "glass": "coupe",
+        "liquidColor": "#7E1F1B",
+        "liquidHighlight": "#B8422E",
+        "ice": "none",
+        "garnish": "cherry",
+        "foam": false
+      },
+      "ingredients": [
+        {
+          "amount": 60,
+          "unit": "ml",
+          "item": "Whiskey Bourbon"
+        },
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Vermute tinto (Martini Rosso)"
+        },
+        {
+          "amount": 2,
+          "unit": "dashes",
+          "item": "Angostura Bitters"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cereja em calda (Amarena ou Maraschino)",
+          "note": "para finalizar"
+        }
+      ],
+      "steps": [
+        "Resfrie uma taça Coupe ou Martini previamente.",
+        "Em um mixing glass com bastante gelo, junte o Bourbon, o vermute tinto e os 2 lances de Angostura bitters.",
+        "Mexa suavemente com colher bailarina por 20 segundos até gelar e atingir a diluição ideal.",
+        "Coe para a taça resfriada e finalize com a cereja."
+      ],
+      "tips": "Com Rye Whiskey no lugar do Bourbon, o Manhattan fica mais seco e especiado."
+    },
+    {
+      "id": "boulevardier",
+      "title": "Boulevardier",
+      "category": "drink",
+      "subcategory": "Whiskey & Clássicos",
+      "baseSpirit": "Whisky",
+      "flavorProfile": [
+        "amargo",
+        "encorpado",
+        "amadeirado",
+        "aperitivo"
+      ],
+      "description": "O primo sofisticado do Negroni com Bourbon no lugar do gin, unindo dulçor amadeirado, vermute tinto e o amargor do Campari.",
+      "prepTime": "3 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Whisky",
+        "Bourbon",
+        "Campari",
+        "Clássico"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Boulevardier",
+      "visual": {
+        "glass": "martini",
+        "liquidColor": "#9A221C",
+        "liquidHighlight": "#CE4D30",
+        "ice": "none",
+        "garnish": "cherry",
+        "foam": false
+      },
+      "ingredients": [
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Whiskey Bourbon"
+        },
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Vermute tinto (Martini Rosso)"
+        },
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Bitter italiano (Campari)"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cereja em calda",
+          "note": "para decorar"
+        }
+      ],
+      "steps": [
+        "Resfrie bem uma taça Martini (ou copo Rocks se preferir com gelo).",
+        "Em um mixing glass com gelo, adicione o Bourbon, o vermute tinto e o Campari.",
+        "Mexa por 20 segundos até ficar bem gelado.",
+        "Coe para a taça Martini refrigerada e finalize com uma cereja em calda."
+      ],
+      "tips": "Harmoniza incrivelmente bem com carnes defumadas do American BBQ!"
+    },
+    {
+      "id": "mark-twain",
+      "title": "Mark Twain",
+      "category": "drink",
+      "subcategory": "Whiskey & Sours",
+      "baseSpirit": "Whisky",
+      "flavorProfile": [
+        "cítrico",
+        "defumado-leve",
+        "aromático",
+        "equilibrado"
+      ],
+      "description": "Coquetel clássico elegante com Johnnie Walker Black Label, limão siciliano, xarope simples e 3 dashes de bitter aromático na taça Coupe.",
+      "prepTime": "4 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Whisky",
+        "Scotch",
+        "Sour",
+        "Cítrico"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Whiskey Sour",
+      "visual": {
+        "glass": "coupe",
+        "liquidColor": "#C88B3A",
+        "liquidHighlight": "#E8B96B",
+        "ice": "none",
+        "garnish": "lemon-twist",
+        "foam": true
+      },
+      "ingredients": [
+        {
+          "amount": 50,
+          "unit": "ml",
+          "item": "Johnnie Walker Black Label"
+        },
+        {
+          "amount": 20,
+          "unit": "ml",
+          "item": "Suco de limão siciliano fresco"
+        },
+        {
+          "amount": 15,
+          "unit": "ml",
+          "item": "Xarope de açúcar (1:1)"
+        },
+        {
+          "amount": 3,
+          "unit": "dashes",
+          "item": "Bitter aromático (Angostura)"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Zest de limão siciliano"
+        }
+      ],
+      "steps": [
+        "Resfrie uma taça Coupe previamente.",
+        "Bata o Johnnie Walker Black Label, o suco de limão siciliano, o xarope simples e os 3 dashes de bitter na coqueteleira com bastante gelo por 15 segundos.",
+        "Faça dupla coagem para a taça Coupe refrigerada.",
+        "Esprema o zest de limão siciliano sobre o drink para perfumar e use na decoração."
+      ],
+      "tips": "As notas sutilmente defumadas do Black Label fazem esse sour brilhar junto a pratos de churrasco."
+    },
+    {
+      "id": "johnnie-highball",
+      "title": "Johnnie Highball (Água de Coco & Tônica)",
+      "category": "drink",
+      "subcategory": "Whiskey & Highballs",
+      "baseSpirit": "Whisky",
+      "flavorProfile": [
+        "refrescante",
+        "leve",
+        "tropical",
+        "elegante"
+      ],
+      "description": "Highball super refrescante unindo a cremosidade do Johnnie Walker Gold Label Reserve com água de coco, água tônica e laranja.",
+      "prepTime": "2 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Whisky",
+        "Scotch",
+        "Highball",
+        "Refrescante"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Scotch Cobbler",
+      "visual": {
+        "glass": "highball",
+        "liquidColor": "#DFB86B",
+        "liquidHighlight": "#F5DC9F",
+        "ice": "cubes",
+        "garnish": "orange-peel",
+        "foam": false
+      },
+      "ingredients": [
+        {
+          "amount": 40,
+          "unit": "ml",
+          "item": "Whisky Johnnie Walker Gold Label Reserve"
+        },
+        {
+          "amount": 40,
+          "unit": "ml",
+          "item": "Água de coco gelada"
+        },
+        {
+          "amount": 100,
+          "unit": "ml",
+          "item": "Água tônica bem gelada",
+          "note": "para completar"
+        },
+        {
+          "amount": 1,
+          "unit": "fatia",
+          "item": "Laranja"
+        }
+      ],
+      "steps": [
+        "Encha um copo alto com cubos de gelo grandes.",
+        "Adicione o Johnnie Walker Gold Label Reserve e a água de coco e misture levemente.",
+        "Complete com água tônica pela lateral do copo para manter as bolhas.",
+        "Finalize com uma fatia de laranja."
+      ],
+      "tips": "Usar água de coco natural bem gelada realça as notas de mel do Gold Label."
+    },
+    {
+      "id": "old-fashioned",
+      "title": "Old Fashioned",
+      "category": "drink",
+      "subcategory": "Whiskey & Clássicos",
+      "baseSpirit": "Whisky",
+      "flavorProfile": [
+        "amadeirado",
+        "aromático",
+        "encorpado",
+        "clássico"
+      ],
+      "description": "O grande clássico atemporal de Bourbon com açúcar macerado, Angostura Bitter, gelo grande e perfume de laranja e cereja.",
+      "prepTime": "4 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Whisky",
+        "Bourbon",
+        "Clássico",
+        "Intenso"
+      ],
+      "image": "./assets/images/old-fashioned.jpg",
+      "cocktailDbQuery": "Old Fashioned",
+      "visual": {
+        "glass": "rocks",
+        "liquidColor": "#A8561F",
+        "liquidHighlight": "#D88940",
+        "ice": "big-cube",
+        "garnish": "orange-peel",
+        "foam": false
+      },
+      "ingredients": [
+        {
+          "amount": 45,
+          "unit": "ml",
+          "item": "Bourbon Whiskey"
+        },
+        {
+          "amount": 10,
+          "unit": "ml",
+          "item": "Xarope simples (ou 1 cubo de açúcar)"
+        },
+        {
+          "amount": 2,
+          "unit": "gotas",
+          "item": "Angostura Bitter"
+        },
+        {
+          "amount": 1,
+          "unit": "lance",
+          "item": "Água mineral",
+          "note": "para dissolver o açúcar"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Fatia/casca de laranja ou cereja fresca"
+        }
+      ],
+      "steps": [
+        "No fundo de um copo Rocks, macere o cubo de açúcar com as 2 gotas de Angostura Bitter e um pequeno lance de água mineral até dissolver (ou misture o xarope simples diretamente).",
+        "Coloque um cubo grande de gelo (ou vários cubos firmes) e despeje o Bourbon.",
+        "Misture levemente com a colher bailarina por 15 a 20 segundos para gelar e equilibrar.",
+        "Torça a casca de laranja sobre o drink e finalize com a fatia de laranja ou cereja fresca."
+      ],
+      "tips": "Acompanhamento imbatível para finalizar a noite depois de um American BBQ."
+    },
+    {
       "id": "fitzgerald",
       "title": "Fitzgerald",
       "category": "drink",
       "subcategory": "Sours & Cítricos",
       "baseSpirit": "Gin",
-      "flavorProfile": ["cítrico", "refrescante", "aromático", "equilibrado"],
+      "flavorProfile": [
+        "cítrico",
+        "refrescante",
+        "aromático",
+        "equilibrado"
+      ],
       "description": "Gin sour elegante e vibrante onde os dashes de Angostura trazem complexidade especiada ao limão siciliano.",
       "prepTime": "4 min",
       "servings": 1,
       "servingLabel": "dose",
       "difficulty": "Fácil",
-      "tags": ["Gin", "Cítrico", "Refrescante", "Sour"],
+      "tags": [
+        "Gin",
+        "Cítrico",
+        "Refrescante",
+        "Sour"
+      ],
       "image": "./assets/images/fitzgerald.jpg",
       "cocktailDbQuery": "Gin Sour",
       "visual": {
@@ -67,11 +1062,32 @@
         "foam": true
       },
       "ingredients": [
-        { "amount": 50, "unit": "ml", "item": "Gin seco" },
-        { "amount": 25, "unit": "ml", "item": "Suco de limão siciliano fresco" },
-        { "amount": 20, "unit": "ml", "item": "Xarope de açúcar simples (1:1)" },
-        { "amount": 2, "unit": "dashes", "item": "Angostura Bitters" },
-        { "amount": 1, "unit": "un", "item": "Twist de limão siciliano", "note": "para decorar" }
+        {
+          "amount": 50,
+          "unit": "ml",
+          "item": "Gin seco"
+        },
+        {
+          "amount": 25,
+          "unit": "ml",
+          "item": "Suco de limão siciliano fresco"
+        },
+        {
+          "amount": 20,
+          "unit": "ml",
+          "item": "Xarope de açúcar simples (1:1)"
+        },
+        {
+          "amount": 2,
+          "unit": "dashes",
+          "item": "Angostura Bitters"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Twist de limão siciliano",
+          "note": "para decorar"
+        }
       ],
       "steps": [
         "Deixe uma taça Coupe no freezer por 5 minutos ou resfrie com gelo e água.",
@@ -88,13 +1104,23 @@
       "category": "drink",
       "subcategory": "Refrescantes & Highballs",
       "baseSpirit": "Gin",
-      "flavorProfile": ["refrescante", "herbáceo", "cítrico", "leve"],
+      "flavorProfile": [
+        "refrescante",
+        "herbáceo",
+        "cítrico",
+        "leve"
+      ],
       "description": "Versão aromática na taça balão com alecrim fresco, bagas de zimbro e limão siciliano para dias quentes.",
       "prepTime": "3 min",
       "servings": 1,
       "servingLabel": "dose",
       "difficulty": "Fácil",
-      "tags": ["Gin", "Refrescante", "Botânico", "Verão"],
+      "tags": [
+        "Gin",
+        "Refrescante",
+        "Botânico",
+        "Verão"
+      ],
       "image": "./assets/images/gin-tonica.jpg",
       "cocktailDbQuery": "Gin and Tonic",
       "visual": {
@@ -106,11 +1132,31 @@
         "foam": false
       },
       "ingredients": [
-        { "amount": 50, "unit": "ml", "item": "Gin London Dry ou Botânico" },
-        { "amount": 150, "unit": "ml", "item": "Água tônica bem gelada" },
-        { "amount": 1, "unit": "ramo", "item": "Alecrim fresco" },
-        { "amount": 4, "unit": "un", "item": "Bagas de zimbro" },
-        { "amount": 1, "unit": "rodela", "item": "Limão siciliano" }
+        {
+          "amount": 50,
+          "unit": "ml",
+          "item": "Gin London Dry ou Botânico"
+        },
+        {
+          "amount": 150,
+          "unit": "ml",
+          "item": "Água tônica bem gelada"
+        },
+        {
+          "amount": 1,
+          "unit": "ramo",
+          "item": "Alecrim fresco"
+        },
+        {
+          "amount": 4,
+          "unit": "un",
+          "item": "Bagas de zimbro"
+        },
+        {
+          "amount": 1,
+          "unit": "rodela",
+          "item": "Limão siciliano"
+        }
       ],
       "steps": [
         "Encha uma taça balão até a borda com cubos grandes de gelo e gire com a colher bailarina para gelar o vidro.",
@@ -127,13 +1173,23 @@
       "category": "drink",
       "subcategory": "Brasileiros & Autorais",
       "baseSpirit": "Vodka",
-      "flavorProfile": ["cítrico", "picante", "cremoso", "refrescante"],
+      "flavorProfile": [
+        "cítrico",
+        "picante",
+        "cremoso",
+        "refrescante"
+      ],
       "description": "Na caneca de cobre, unindo acidez fresca de limão tahiti, toque picante de gengibre e espuma aveludada.",
       "prepTime": "5 min",
       "servings": 1,
       "servingLabel": "dose",
       "difficulty": "Médio",
-      "tags": ["Vodka", "Gengibre", "Refrescante", "Espuma"],
+      "tags": [
+        "Vodka",
+        "Gengibre",
+        "Refrescante",
+        "Espuma"
+      ],
       "image": "./assets/images/moscow-mule.jpg",
       "cocktailDbQuery": "Moscow Mule",
       "visual": {
@@ -145,12 +1201,37 @@
         "foam": true
       },
       "ingredients": [
-        { "amount": 50, "unit": "ml", "item": "Vodka de boa qualidade" },
-        { "amount": 25, "unit": "ml", "item": "Suco de limão tahiti fresco" },
-        { "amount": 25, "unit": "ml", "item": "Xarope de gengibre caseiro" },
-        { "amount": 60, "unit": "ml", "item": "Água com gás ou ginger beer" },
-        { "amount": 2, "unit": "colheres", "item": "Espuma de gengibre", "note": "para finalizar no topo" },
-        { "amount": 1, "unit": "ramo", "item": "Hortelã fresca e gomo de limão" }
+        {
+          "amount": 50,
+          "unit": "ml",
+          "item": "Vodka de boa qualidade"
+        },
+        {
+          "amount": 25,
+          "unit": "ml",
+          "item": "Suco de limão tahiti fresco"
+        },
+        {
+          "amount": 25,
+          "unit": "ml",
+          "item": "Xarope de gengibre caseiro"
+        },
+        {
+          "amount": 60,
+          "unit": "ml",
+          "item": "Água com gás ou ginger beer"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres",
+          "item": "Espuma de gengibre",
+          "note": "para finalizar no topo"
+        },
+        {
+          "amount": 1,
+          "unit": "ramo",
+          "item": "Hortelã fresca e gomo de limão"
+        }
       ],
       "steps": [
         "Resfrie a caneca de cobre com bastante gelo triturado ou cubos pequenos.",
@@ -167,13 +1248,23 @@
       "category": "drink",
       "subcategory": "Café & Digestivos",
       "baseSpirit": "Vodka",
-      "flavorProfile": ["café", "aveludado", "doce-amargo", "intenso"],
+      "flavorProfile": [
+        "café",
+        "aveludado",
+        "doce-amargo",
+        "intenso"
+      ],
       "description": "Coquetel sofisticado para abrir a noite ou acompanhar sobremesas, com crema espessa e aroma intenso de espresso.",
       "prepTime": "4 min",
       "servings": 1,
       "servingLabel": "dose",
       "difficulty": "Fácil",
-      "tags": ["Vodka", "Café", "Digestivo", "Clássico"],
+      "tags": [
+        "Vodka",
+        "Café",
+        "Digestivo",
+        "Clássico"
+      ],
       "image": "./assets/images/espresso-martini.jpg",
       "cocktailDbQuery": "Espresso Martini",
       "visual": {
@@ -185,11 +1276,34 @@
         "foam": true
       },
       "ingredients": [
-        { "amount": 45, "unit": "ml", "item": "Vodka" },
-        { "amount": 30, "unit": "ml", "item": "Café espresso tirado na hora", "note": "deixe amornar 1 min" },
-        { "amount": 20, "unit": "ml", "item": "Licor de café (Kahlúa ou Tia Maria)" },
-        { "amount": 10, "unit": "ml", "item": "Xarope de açúcar simples", "note": "ajuste ao seu gosto" },
-        { "amount": 3, "unit": "un", "item": "Grãos de café torrados", "note": "para decoração" }
+        {
+          "amount": 45,
+          "unit": "ml",
+          "item": "Vodka"
+        },
+        {
+          "amount": 30,
+          "unit": "ml",
+          "item": "Café espresso tirado na hora",
+          "note": "deixe amornar 1 min"
+        },
+        {
+          "amount": 20,
+          "unit": "ml",
+          "item": "Licor de café (Kahlúa ou Tia Maria)"
+        },
+        {
+          "amount": 10,
+          "unit": "ml",
+          "item": "Xarope de açúcar simples",
+          "note": "ajuste ao seu gosto"
+        },
+        {
+          "amount": 3,
+          "unit": "un",
+          "item": "Grãos de café torrados",
+          "note": "para decoração"
+        }
       ],
       "steps": [
         "Extraia o espresso na hora e deixe esfriar por 1 minuto para não derreter gelo em excesso.",
@@ -206,13 +1320,23 @@
       "category": "drink",
       "subcategory": "Brasileiros & Autorais",
       "baseSpirit": "Cachaça",
-      "flavorProfile": ["cítrico", "brasileiro", "doce-equilibrado", "refrescante"],
+      "flavorProfile": [
+        "cítrico",
+        "brasileiro",
+        "doce-equilibrado",
+        "refrescante"
+      ],
       "description": "Clássico brasileiro elevado com cachaça artesanal e xarope de rapadura no lugar do açúcar refinado, trazendo notas carameladas.",
       "prepTime": "4 min",
       "servings": 1,
       "servingLabel": "dose",
       "difficulty": "Fácil",
-      "tags": ["Cachaça", "Brasileiro", "Cítrico", "Refrescante"],
+      "tags": [
+        "Cachaça",
+        "Brasileiro",
+        "Cítrico",
+        "Refrescante"
+      ],
       "image": "",
       "cocktailDbQuery": "Caipirinha",
       "visual": {
@@ -224,10 +1348,27 @@
         "foam": false
       },
       "ingredients": [
-        { "amount": 60, "unit": "ml", "item": "Cachaça artesanal branca (ou envelhecida em amburana)" },
-        { "amount": 1, "unit": "un", "item": "Limão tahiti fresco", "note": "sem o miolo branco" },
-        { "amount": 20, "unit": "ml", "item": "Xarope de rapadura (ou 2 colheres de chá de açúcar demerara)" },
-        { "amount": 6, "unit": "cubos", "item": "Gelo filtrado" }
+        {
+          "amount": 60,
+          "unit": "ml",
+          "item": "Cachaça artesanal branca (ou envelhecida em amburana)"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Limão tahiti fresco",
+          "note": "sem o miolo branco"
+        },
+        {
+          "amount": 20,
+          "unit": "ml",
+          "item": "Xarope de rapadura (ou 2 colheres de chá de açúcar demerara)"
+        },
+        {
+          "amount": 6,
+          "unit": "cubos",
+          "item": "Gelo filtrado"
+        }
       ],
       "steps": [
         "Corte as pontas do limão, parta em 4 gomos e retire a fibra branca central para evitar amargor.",
@@ -237,27 +1378,1161 @@
       ],
       "tips": "Envie suas notas de drinks do Apple Notes para substituir ou somar com este cardápio inicial."
     },
-
+    {
+      "id": "pork-belly-burnt-ends",
+      "title": "Pork Belly Burnt Ends — \"Bolo de Cenoura\"",
+      "category": "food",
+      "subcategory": "Churrasco & BBQ",
+      "flavorProfile": [
+        "defumado",
+        "caramelizado",
+        "agridoce",
+        "bbq"
+      ],
+      "description": "Cubos de barriga suína (60/40) defumados low & slow no Pit Smoker a 110–120 °C e glaceados 4x no Molho Barbecue de Chá de Pêssego.",
+      "prepTime": "5–6 h",
+      "pitTemp": "110 °C a 120 °C",
+      "servings": 8,
+      "servingLabel": "porções",
+      "difficulty": "Pitmaster",
+      "tags": [
+        "BBQ",
+        "Churrasco",
+        "Suíno",
+        "Pit Smoker"
+      ],
+      "image": "./assets/images/pork-belly-burnt-ends.jpg",
+      "referenceTables": [
+        {
+          "title": "Parâmetros do Pit Smoker",
+          "subtitle": "A textura é mais importante que a temperatura",
+          "rows": [
+            {
+              "label": "Temperatura do Pit",
+              "value": "110 °C – 120 °C"
+            },
+            {
+              "label": "Defumação aberta",
+              "value": "~3h (até ~70 °C)"
+            },
+            {
+              "label": "Tempo embrulhado",
+              "value": "2h – 3h"
+            },
+            {
+              "label": "Ponto alvo (maciez)",
+              "value": "95 °C – 97 °C"
+            },
+            {
+              "label": "Regeneração em cubos",
+              "value": "até 70 °C (4x molho)"
+            }
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "amount": 2.5,
+          "unit": "kg",
+          "item": "Barriga de porco sem pele",
+          "note": "proporção 60/40 carne e gordura"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Mostarda (sem amido)",
+          "note": "binder"
+        },
+        {
+          "amount": 3,
+          "unit": "colheres de sopa",
+          "item": "Dry Rub Texas-BR (Ferro Fogo / San’s Temperos)",
+          "note": "camada leve"
+        },
+        {
+          "amount": 1,
+          "unit": "lata",
+          "item": "Pêssego em calda",
+          "note": "Molho BBQ de Chá de Pêssego"
+        },
+        {
+          "amount": 150,
+          "unit": "g",
+          "item": "Açúcar refinado"
+        },
+        {
+          "amount": 150,
+          "unit": "g",
+          "item": "Açúcar mascavo"
+        },
+        {
+          "amount": 150,
+          "unit": "g",
+          "item": "Melaço de cana"
+        },
+        {
+          "amount": 250,
+          "unit": "ml",
+          "item": "Chá mate de pêssego"
+        },
+        {
+          "amount": 100,
+          "unit": "ml",
+          "item": "Molho inglês"
+        },
+        {
+          "amount": 150,
+          "unit": "ml",
+          "item": "Vinagre de maçã"
+        },
+        {
+          "amount": 20,
+          "unit": "g",
+          "item": "Sal"
+        },
+        {
+          "amount": 10,
+          "unit": "g",
+          "item": "Pimenta-do-reino"
+        }
+      ],
+      "steps": [
+        "Passe a mostarda (sem amido) em toda a barriga e aplique uma camada leve do dry rub — não exagere, pois a barriga vai encolher durante o cozimento e pode ficar muito forte.",
+        "Leve ao Pit Smoker pré-aquecido a 110–120 °C e defume por cerca de 3 h até atingir aproximadamente 70 °C internos.",
+        "Embrulhe firmemente no papel-alumínio adicionando 1/4 de copo de água junto e volte ao pit (ou forno) por 2 a 3 h até ficar bem macia (95 °C a 97 °C internos — a textura é mais importante que a temperatura).",
+        "Deixe descansar e depois leve à geladeira para resfriar completamente sem abrir o pacote (isso firma a gordura para cortar cubos perfeitos).",
+        "Molho Barbecue de Chá de Pêssego: triture o pêssego em calda com toda a calda no mixer ou liquidificador, leve à panela com todos os ingredientes do molho e cozinhe até dar ponto de calda.",
+        "Com a barriga já fria, corte em cubos generosos, mergulhe no molho de pêssego e leve ao pit ou forno para regenerar até 70 °C internos, pincelando o molho de barbecue e pêssego cerca de 4x durante o processo."
+      ],
+      "tips": "A etapa de resfriar completamente fechada antes de cubar é o segredo para cubos firmes que não desmancham ao glacear."
+    },
+    {
+      "id": "molho-barbecue-pitmaster",
+      "title": "Molho Barbecue do Pitmaster",
+      "category": "food",
+      "subcategory": "Churrasco & BBQ",
+      "flavorProfile": [
+        "agridoce",
+        "picante",
+        "defumado",
+        "bbq"
+      ],
+      "description": "Fórmula completa de molho barbecue caseiro com equilíbrio entre dulçor (Coca-Cola e mascavo), acidez (vinagre de maçã e limão), umami (shoyu e inglês) e especiarias.",
+      "prepTime": "15 min",
+      "servings": 1,
+      "servingLabel": "lote (~1,8 kg)",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Molhos",
+        "Churrasco",
+        "Pit Smoker"
+      ],
+      "image": "",
+      "referenceTables": [
+        {
+          "title": "Pilares de Sabor do Pitmaster",
+          "subtitle": "Guia para ajustar ou criar variações",
+          "rows": [
+            {
+              "label": "Bases",
+              "value": "Ketchup, tomate, mostarda"
+            },
+            {
+              "label": "Dulçor",
+              "value": "Mascavo, Coca-Cola, mel/melaço"
+            },
+            {
+              "label": "Acidez",
+              "value": "Vinagre de maçã, limão"
+            },
+            {
+              "label": "Umami & Pungência",
+              "value": "Inglês, shoyu, pimenta"
+            },
+            {
+              "label": "Aromáticos",
+              "value": "Mostarda moída, alho, cebola"
+            },
+            {
+              "label": "Cocção",
+              "value": "Ferver 5 min e desligar"
+            }
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "amount": 900,
+          "unit": "g",
+          "item": "Ketchup"
+        },
+        {
+          "amount": 225,
+          "unit": "ml",
+          "item": "Coca-Cola"
+        },
+        {
+          "amount": 200,
+          "unit": "ml",
+          "item": "Vinagre de maçã"
+        },
+        {
+          "amount": 110,
+          "unit": "g",
+          "item": "Açúcar mascavo"
+        },
+        {
+          "amount": 65,
+          "unit": "g",
+          "item": "Mostarda amarela"
+        },
+        {
+          "amount": 60,
+          "unit": "g",
+          "item": "Suco de limão"
+        },
+        {
+          "amount": 60,
+          "unit": "g",
+          "item": "Molho inglês"
+        },
+        {
+          "amount": 60,
+          "unit": "g",
+          "item": "Molho shoyu"
+        },
+        {
+          "amount": 15,
+          "unit": "g",
+          "item": "Sal"
+        },
+        {
+          "amount": 6,
+          "unit": "g",
+          "item": "Pimenta preta moída"
+        },
+        {
+          "amount": 6,
+          "unit": "g",
+          "item": "Mostarda moída (em pó)"
+        }
+      ],
+      "steps": [
+        "Reúna todos os ingredientes em uma panela funda e misture bem com um fouet antes de ligar o fogo.",
+        "Leve ao fogo médio mexendo sempre para dissolver completamente o açúcar mascavo e integrar os temperos.",
+        "Assim que levantar fervura, mantenha fervendo por exatamente 5 min mexendo para não grudar no fundo.",
+        "Desligue o fogo, deixe esfriar e armazene em vidros esterilizados na geladeira."
+      ],
+      "tips": "Use o multiplicador ½x acima para fazer meio lote (~900 g) quando preparar menos carnes."
+    },
+    {
+      "id": "dry-rub-bbq",
+      "title": "Dry Rub para BBQ",
+      "category": "food",
+      "subcategory": "Churrasco & BBQ",
+      "flavorProfile": [
+        "especiado",
+        "defumado",
+        "equilibrado",
+        "bbq"
+      ],
+      "description": "Mistura seca artesanal de especiarias para criar crosta (bark) saborosa em brisket, costela, cupim, pulled pork e frango.",
+      "prepTime": "5 min",
+      "servings": 1,
+      "servingLabel": "pote (~150 g)",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Temperos",
+        "Churrasco",
+        "Pit Smoker"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 4,
+          "unit": "colheres de sopa",
+          "item": "Sal (fino ou de parrilha triturado)"
+        },
+        {
+          "amount": 3,
+          "unit": "colheres de sopa",
+          "item": "Pimenta-do-reino moída grossa"
+        },
+        {
+          "amount": 3,
+          "unit": "colheres de sopa",
+          "item": "Açúcar demerara"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Cebola em pó"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de sopa",
+          "item": "Mostarda em pó"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Cominho moído"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Coentro em pó (semente moída)"
+        }
+      ],
+      "steps": [
+        "Misture todos os ingredientes secos em uma tigela ou pote com tampa, desfazendo qualquer grumo de açúcar ou cebola em pó.",
+        "Aplique uniformemente sobre a carne (com leve camada de mostarda ou azeite como binder) antes de levar ao pit smoker.",
+        "Guarde o excedente em pote hermético longe da umidade."
+      ],
+      "tips": "Para cortes bovinos longos (Brisket), aumente a proporção de sal e pimenta grossa; para porco e frango, o açúcar demerara ajuda a caramelizar a crosta."
+    },
+    {
+      "id": "chimichurri",
+      "title": "Chimichurri",
+      "category": "food",
+      "subcategory": "Churrasco & BBQ",
+      "flavorProfile": [
+        "herbáceo",
+        "ácido",
+        "aromático",
+        "churrasco"
+      ],
+      "description": "Clássico molho argentino de salsinha fresca, orégano, alho, pimenta calabresa, páprica, vinagre de vinho tinto e azeite extravirgem.",
+      "prepTime": "35 min",
+      "servings": 1,
+      "servingLabel": "pote (~200 ml)",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Molhos",
+        "Churrasco",
+        "Argentino"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 3,
+          "unit": "colheres de sopa",
+          "item": "Salsinha fresca picada fina"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Orégano seco"
+        },
+        {
+          "amount": 3,
+          "unit": "dentes",
+          "item": "Alho picados bem fininhos"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Pimenta calabresa"
+        },
+        {
+          "amount": 0.5,
+          "unit": "colher de chá",
+          "item": "Páprica"
+        },
+        {
+          "amount": 0.5,
+          "unit": "xícara",
+          "item": "Azeite de oliva extravirgem"
+        },
+        {
+          "amount": 0.25,
+          "unit": "xícara",
+          "item": "Vinagre de vinho tinto"
+        },
+        {
+          "amount": 1,
+          "unit": "pitada",
+          "item": "Sal e pimenta-do-reino a gosto"
+        }
+      ],
+      "steps": [
+        "Misture o orégano seco, a pimenta calabresa, a páprica, o alho picado e a salsinha em um recipiente.",
+        "Hidrate a mistura adicionando o vinagre de vinho tinto e mexa bem.",
+        "Incorpore o azeite de oliva extravirgem aos poucos e tempere com sal e pimenta-do-reino.",
+        "Deixe descansar por pelo menos 30 min antes de servir para os aromas se fundirem."
+      ],
+      "tips": "No dia seguinte na geladeira fica ainda mais gostoso — ótimo para carnes defumadas, empanadas e pão de pita."
+    },
+    {
+      "id": "acompanhamentos-bbq",
+      "title": "Acompanhamentos para American BBQ",
+      "category": "food",
+      "subcategory": "Churrasco & BBQ",
+      "flavorProfile": [
+        "bbq",
+        "conforto",
+        "variado",
+        "churrasco"
+      ],
+      "description": "Cardápio curado com seus 12 acompanhamentos favoritos para montar uma mesa completa de American BBQ.",
+      "prepTime": "Guia",
+      "servings": 1,
+      "servingLabel": "mesa completa",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Acompanhamento",
+        "Churrasco",
+        "Entradinhas"
+      ],
+      "image": "",
+      "ingredientsHeading": "Base da Maionese Temperada da Casa",
+      "stepsHeading": "Ideias de Montagem da Mesa",
+      "referenceTables": [
+        {
+          "title": "12 Acompanhamentos Clássicos do seu BBQ",
+          "subtitle": "Escolha 3 a 4 por churrasco",
+          "rows": [
+            {
+              "label": "Milho",
+              "value": "Sweet Corn"
+            },
+            {
+              "label": "Massa",
+              "value": "Mac & Cheese"
+            },
+            {
+              "label": "Petisco",
+              "value": "Bolinho de Mac & Cheese"
+            },
+            {
+              "label": "Grão BBQ",
+              "value": "Feijão Adocicado"
+            },
+            {
+              "label": "Arroz 1",
+              "value": "Arroz Amarelo"
+            },
+            {
+              "label": "Arroz 2",
+              "value": "Mexican Rice"
+            },
+            {
+              "label": "Salada fresca",
+              "value": "Coleslaw"
+            },
+            {
+              "label": "Acidez 1",
+              "value": "Pickles"
+            },
+            {
+              "label": "Acidez 2",
+              "value": "Cebola Roxa em Conserva"
+            },
+            {
+              "label": "Assado",
+              "value": "Abóbora-Moranga Assada"
+            },
+            {
+              "label": "Molho",
+              "value": "Maionese Temperada"
+            },
+            {
+              "label": "Vegetal",
+              "value": "Beterraba com Molho Pesto"
+            }
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "amount": 200,
+          "unit": "g",
+          "item": "Maionese (Hellmann’s ou Heinz)"
+        },
+        {
+          "amount": 100,
+          "unit": "g",
+          "item": "Creme de leite"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Mix de especiarias (páprica, alho em pó, limão e ervas)"
+        }
+      ],
+      "steps": [
+        "Equilibre a gordura das carnes defumadas escolhendo sempre 1 item ácido (Pickles, Cebola roxa em conserva ou Coleslaw).",
+        "Combine com 1 acompanhamento cremoso/conforto (Mac & Cheese, Bolinho de Mac & Cheese ou Feijão Adocicado).",
+        "Complete com 1 vegetal ou milho (Sweet Corn, Abóbora-moranga assada ou Beterraba com molho pesto) e a Maionese temperada (Hellmann’s/Heinz + creme de leite + especiarias)."
+      ],
+      "tips": "Veja também as receitas completas de Coleslaw, Molho Pesto, Maionese de Manjericão e Milho Grelhado no seu caderno."
+    },
+    {
+      "id": "maionese-manjericao",
+      "title": "Maionese de Manjericão",
+      "category": "food",
+      "subcategory": "Molhos & Entradinhas",
+      "flavorProfile": [
+        "cremoso",
+        "herbáceo",
+        "cítrico",
+        "fresco"
+      ],
+      "description": "Maionese verde super cremosa e refrescante batida no liquidificador com creme de leite, manjericão fresco e limão siciliano.",
+      "prepTime": "5 min",
+      "servings": 1,
+      "servingLabel": "lote (~1,2 kg)",
+      "difficulty": "Fácil",
+      "tags": [
+        "Molhos",
+        "Entradinhas",
+        "BBQ",
+        "Rápido"
+      ],
+      "image": "./assets/images/maionese-manjericao.jpg",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "kg",
+          "item": "Maionese (Hellmann’s ou Hummer)"
+        },
+        {
+          "amount": 200,
+          "unit": "g",
+          "item": "Creme de leite (1 caixa)"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Limão siciliano (suco e raspas da casca)"
+        },
+        {
+          "amount": 1,
+          "unit": "maço",
+          "item": "Manjericão fresco (folhas)"
+        },
+        {
+          "amount": 1,
+          "unit": "pitada",
+          "item": "Sal e pimenta-do-reino a gosto"
+        }
+      ],
+      "steps": [
+        "No liquidificador, coloque a maionese, o creme de leite e as folhas de manjericão fresco.",
+        "Adicione o suco e as raspas da casca do limão siciliano.",
+        "Bata até ficar um creme verde liso e homogêneo.",
+        "Prove, tempere com sal e pimenta-do-reino a gosto e mantenha refrigerada."
+      ],
+      "tips": "Use o multiplicador ½x para preparar meio lote no dia a dia. Incrível com batata frita, lanches e churrasco."
+    },
+    {
+      "id": "molho-pesto",
+      "title": "Molho Pesto",
+      "category": "food",
+      "subcategory": "Molhos & Entradinhas",
+      "flavorProfile": [
+        "herbáceo",
+        "aromático",
+        "italiano",
+        "fresco"
+      ],
+      "description": "Pesto clássico de manjericão fresco, parmesão, nozes (ou pinoli/castanha-do-pará), alho e azeite extravirgem em fio.",
+      "prepTime": "10 min",
+      "servings": 4,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": [
+        "Molhos",
+        "Italiano",
+        "Vegetariano",
+        "Rápido"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "xícaras",
+          "item": "Folhas de manjericão fresco"
+        },
+        {
+          "amount": 0.5,
+          "unit": "xícara",
+          "item": "Azeite de oliva extravirgem"
+        },
+        {
+          "amount": 0.33,
+          "unit": "xícara",
+          "item": "Queijo parmesão ralado"
+        },
+        {
+          "amount": 0.25,
+          "unit": "xícara",
+          "item": "Nozes, pinoli ou castanha-do-pará"
+        },
+        {
+          "amount": 2,
+          "unit": "dentes",
+          "item": "Alho"
+        },
+        {
+          "amount": 0.5,
+          "unit": "un",
+          "item": "Limão (suco, opcional)"
+        },
+        {
+          "amount": 1,
+          "unit": "pitada",
+          "item": "Sal e pimenta-do-reino a gosto"
+        }
+      ],
+      "steps": [
+        "Processe as folhas de manjericão, o alho e as nozes (ou pinoli/castanha-do-pará) até virar uma pasta grossa.",
+        "Adicione o queijo parmesão ralado e bata rapidamente para incorporar.",
+        "Com o processador ligado (ou mexendo), despeje o azeite extravirgem em fio até ficar cremoso.",
+        "Tempere com sal, pimenta-do-reino e o suco de limão (ajuda a manter o verde bem vivo)."
+      ],
+      "tips": "Excelente em massas, torradinhas, pão de pita e na Beterraba com molho pesto do seu BBQ."
+    },
+    {
+      "id": "empanada-carne",
+      "title": "Empanada de Carne",
+      "category": "food",
+      "subcategory": "Entradinhas",
+      "flavorProfile": [
+        "suculento",
+        "especiado",
+        "argentino",
+        "forno"
+      ],
+      "description": "Empanada argentina clássica com massa artesanal (1 kg farinha, manteiga e água) e recheio suculento de carne, vinho tinto, azeitonas e ovos cozidos.",
+      "prepTime": "1 h 15 min",
+      "servings": 20,
+      "servingLabel": "empanadas",
+      "difficulty": "Médio",
+      "tags": [
+        "Entradinhas",
+        "Carnes",
+        "Argentino",
+        "Forno"
+      ],
+      "image": "./assets/images/empanadas.jpg",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "kg",
+          "item": "Farinha de trigo (Massa)"
+        },
+        {
+          "amount": 150,
+          "unit": "ml",
+          "item": "Manteiga ou gordura derretida (Massa)"
+        },
+        {
+          "amount": 700,
+          "unit": "ml",
+          "item": "Água morna (Massa)"
+        },
+        {
+          "amount": 30,
+          "unit": "g",
+          "item": "Sal (Massa)"
+        },
+        {
+          "amount": 700,
+          "unit": "g",
+          "item": "Carne picada na ponta da faca ou moída grossa (Recheio)"
+        },
+        {
+          "amount": 2,
+          "unit": "un",
+          "item": "Cebolas + 1 maço de cebolinha (verdeo) + 1 pimentão verde + 2 tomates"
+        },
+        {
+          "amount": 3,
+          "unit": "un",
+          "item": "Ovos cozidos (10 min) picados + azeitonas picadas"
+        },
+        {
+          "amount": 100,
+          "unit": "ml",
+          "item": "Vinho tinto seco (para deglacear) + cominho, páprica, pimenta e gordura/manteiga"
+        }
+      ],
+      "steps": [
+        "Recheio: pique a cebola e a cebolinha (verdeo); cozinhe os ovos por 10 min e pique.",
+        "Sele a carne em panela bem quente com azeite, retire e reserve. Na mesma panela, salteie os vegetais (cebola, pimentão verde e tomate).",
+        "Volte a carne à panela com sal e pimenta, deglaceie com vinho tinto e adicione cominho e páprica.",
+        "Junte um pouco de água e manteiga/gordura, cozinhe por 3 min e deixe esfriar completamente antes de misturar os ovos picados e as azeitonas.",
+        "Massa: misture água, manteiga/gordura, sal e farinha; sove até ficar lisa, abra e corte círculos (porções de 35 g a 45 g).",
+        "Recheie com o recheio bem frio, feche fazendo a dobra (repulgue), pincele gema de ovo e asse em forno bem quente a 220 °C até dourar."
+      ],
+      "tips": "Rechear com o preparo frio (ou de um dia para o outro) evita que a gordura derreta a massa antes de assar."
+    },
+    {
+      "id": "empanada-milho",
+      "title": "Empanada de Milho (Humita)",
+      "category": "food",
+      "subcategory": "Entradinhas",
+      "flavorProfile": [
+        "cremoso",
+        "queijo",
+        "suave",
+        "argentino"
+      ],
+      "description": "Empanada cremosa estilo humita argentina com recheio aveludado de milho, cebola refogada, molho branco com noz-moscada e muçarela.",
+      "prepTime": "45 min",
+      "servings": 12,
+      "servingLabel": "empanadas",
+      "difficulty": "Fácil",
+      "tags": [
+        "Entradinhas",
+        "Vegetariano",
+        "Argentino",
+        "Forno"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 300,
+          "unit": "g",
+          "item": "Milho verde (grãos cozidos ou em lata escorridos)"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cebola picada fina"
+        },
+        {
+          "amount": 200,
+          "unit": "g",
+          "item": "Queijo muçarela em cubinhos ou ralado"
+        },
+        {
+          "amount": 250,
+          "unit": "ml",
+          "item": "Leite"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Farinha de trigo + 1 colher de manteiga"
+        },
+        {
+          "amount": 1,
+          "unit": "pitada",
+          "item": "Noz-moscada ralada na hora, sal e pimenta"
+        },
+        {
+          "amount": 12,
+          "unit": "un",
+          "item": "Discos de massa de empanada (use a receita da Empanada de Carne)"
+        }
+      ],
+      "steps": [
+        "Refogue a cebola na manteiga até ficar translúcida e junte o milho verde.",
+        "Polvilhe a farinha de trigo, mexa por 1 min e adicione o leite aos poucos mexendo até engrossar em um creme encorpado.",
+        "Tempere com noz-moscada, sal e pimenta-do-reino e deixe o recheio esfriar.",
+        "Misture a muçarela ao creme frio, recheie os discos de empanada, feche bem, pincele gema e asse a 220 °C até dourar."
+      ],
+      "tips": "Bater metade do milho no liquidificador com o leite deixa o recheio ainda mais cremoso."
+    },
+    {
+      "id": "empanada-frango",
+      "title": "Empanada de Frango",
+      "category": "food",
+      "subcategory": "Entradinhas",
+      "flavorProfile": [
+        "cremoso",
+        "especiado",
+        "argentino",
+        "forno"
+      ],
+      "description": "Recheio suculento de frango em cubos envolvido em molho encorpado com caldo quente, páprica, cominho e toque picante de ají molido/calabresa.",
+      "prepTime": "45 min",
+      "servings": 12,
+      "servingLabel": "empanadas",
+      "difficulty": "Fácil",
+      "tags": [
+        "Entradinhas",
+        "Frango",
+        "Argentino",
+        "Forno"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 500,
+          "unit": "g",
+          "item": "Frango em cubinhos pequenos"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Manteiga"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cebola grande picada + cebolinha (verdeo)"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Farinha de trigo"
+        },
+        {
+          "amount": 250,
+          "unit": "ml",
+          "item": "Caldo de frango quente"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Páprica, cominho e ají molido (ou pimenta calabresa)"
+        },
+        {
+          "amount": 12,
+          "unit": "un",
+          "item": "Discos de massa de empanada"
+        }
+      ],
+      "steps": [
+        "Refogue a cebola e a cebolinha na manteiga em fogo médio até murcharem bem.",
+        "Adicione as 2 colheres de farinha de trigo e toste rapidamente mexendo sempre.",
+        "Despeje o caldo de frango quente aos poucos junto com a páprica, o cominho, o ají molido/calabresa e sal, cozinhando por 3 min até encorpar.",
+        "Adicione o frango em cubos, misture bem até cozinhar/integrar e deixe o recheio esfriar completamente.",
+        "Recheie os discos, feche, pincele ovo e asse a 220 °C até ficarem bem douradas."
+      ],
+      "tips": "Sirva quentinhas com o seu Chimichurri da casa."
+    },
+    {
+      "id": "ossobuco",
+      "title": "Ossobuco Cozido Lentamente",
+      "category": "food",
+      "subcategory": "Pratos",
+      "flavorProfile": [
+        "encorpado",
+        "aromático",
+        "caseiro",
+        "conforto"
+      ],
+      "description": "Ossobuco marinado e cozido lentamente com especiarias, extrato de tomate, molho inglês, pimentão amarelo e coentro até desmanchar no osso.",
+      "prepTime": "1 h 30 min",
+      "servings": 4,
+      "servingLabel": "porções",
+      "difficulty": "Médio",
+      "tags": [
+        "Pratos",
+        "Carnes",
+        "Panela",
+        "Conforto"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 1.2,
+          "unit": "kg",
+          "item": "Ossobuco em rodelas grossas"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cebola grande picada + 1 pimentão amarelo + 2 tomates + 3 dentes de alho"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Extrato de tomate"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Molho inglês + 1 colher de sopa de vinagre de álcool + suco de ½ limão"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Cominho, colorau, sal, pimenta-do-reino, tempero pronto e 2 folhas de louro"
+        },
+        {
+          "amount": 1,
+          "unit": "punhado",
+          "item": "Coentro fresco picado para finalizar"
+        }
+      ],
+      "steps": [
+        "Tempere o ossobuco com sal, pimenta-do-reino, cominho, colorau, suco de limão, vinagre de álcool, molho inglês, louro e tempero pronto; deixe pegar sabor por 20 min.",
+        "Em panela de pressão bem quente com um fio de óleo, sele bem os dois lados do ossobuco e reserve.",
+        "Refogue na mesma panela a cebola grande, o alho, o pimentão amarelo e o tomate picado; junte o extrato de tomate.",
+        "Volte o ossobuco com toda a marinada, cubra parcialmente com água quente e cozinhe na pressão por 40 min até a carne ficar bem macia.",
+        "Abra a panela, deixe o molho reduzir levemente se necessário e finalize com coentro fresco."
+      ],
+      "tips": "Fica sensacional acompanhado de polenta cremosa, purê de batatas ou arroz branco."
+    },
+    {
+      "id": "risoto-carne-seca-pimentoes",
+      "title": "Risoto de Carne Seca e Pimentões",
+      "category": "food",
+      "subcategory": "Pratos",
+      "flavorProfile": [
+        "cremoso",
+        "brasileiro",
+        "defumado",
+        "conforto"
+      ],
+      "description": "Risoto encorpado brasileiro com carne seca cozida na pressão, bacon crocante, trio de pimentões coloridos, vinho branco seco e parmesão.",
+      "prepTime": "1 h 10 min",
+      "servings": 4,
+      "servingLabel": "porções",
+      "difficulty": "Médio",
+      "tags": [
+        "Pratos",
+        "Brasileiro",
+        "Carnes",
+        "Risoto"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 500,
+          "unit": "g",
+          "item": "Carne seca em cubos"
+        },
+        {
+          "amount": 150,
+          "unit": "g",
+          "item": "Bacon em cubinhos (100 a 200 g)"
+        },
+        {
+          "amount": 1.5,
+          "unit": "xícara",
+          "item": "Arroz para risoto (arbóreo ou carnaroli)"
+        },
+        {
+          "amount": 0.5,
+          "unit": "un",
+          "item": "Pimentão vermelho + ½ verde + ½ amarelo picados"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cebola picada + 2 dentes de alho"
+        },
+        {
+          "amount": 120,
+          "unit": "ml",
+          "item": "Vinho branco seco (100 a 150 ml)"
+        },
+        {
+          "amount": 1,
+          "unit": "l",
+          "item": "Caldo de legumes ou carne bem quente"
+        },
+        {
+          "amount": 150,
+          "unit": "g",
+          "item": "Queijo parmesão ralado (100 a 200 g) + pimenta-do-reino"
+        }
+      ],
+      "steps": [
+        "Dessalgue e cozinhe a carne seca em cubos na panela de pressão por 20 min; escorra a água, troque por água limpa e cozinhe mais 20 min na pressão. Escorra e desfie/pique.",
+        "Na panela do risoto, frite o bacon até dourar; refogue a cebola, o trio de pimentões (vermelho, verde e amarelo) e o alho.",
+        "Adicione o arroz de risoto e frite por 1 a 2 min; jogue o vinho branco seco e mexa até evaporar/secar.",
+        "Vá adicionando conchas do caldo quente mexendo com frequência até secar, repetindo até o arroz chegar perto do ponto al dente.",
+        "Junte a carne seca e a pimenta-do-reino nos minutos finais; desligue o fogo e misture o parmesão ralado para finalizar cremoso."
+      ],
+      "tips": "Como a carne seca, o bacon e o parmesão já são salgados, só acerte o sal no final após provar."
+    },
+    {
+      "id": "pao-enrolado-vovo-marilia",
+      "title": "Pão Enrolado da Vovó Marília",
+      "category": "food",
+      "subcategory": "Pratos",
+      "flavorProfile": [
+        "caseiro",
+        "macio",
+        "queijo",
+        "forno"
+      ],
+      "description": "Receita afetiva de família: massa fofinha aberta no rolo e enrolada como rocambole com presunto, muçarela, tomate, cebola, orégano e manteiga.",
+      "prepTime": "1 h 10 min",
+      "servings": 8,
+      "servingLabel": "fatias",
+      "difficulty": "Médio",
+      "tags": [
+        "Pratos",
+        "Pães",
+        "Caseiro",
+        "Forno"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 500,
+          "unit": "g",
+          "item": "Farinha de trigo (½ kg)"
+        },
+        {
+          "amount": 50,
+          "unit": "g",
+          "item": "Fermento biológico fresco (de padaria)"
+        },
+        {
+          "amount": 0.5,
+          "unit": "xícara",
+          "item": "Óleo"
+        },
+        {
+          "amount": 1,
+          "unit": "xícara",
+          "item": "Leite morno"
+        },
+        {
+          "amount": 2,
+          "unit": "un",
+          "item": "Ovos (para massa) + 1 gema com fio de óleo para pincelar"
+        },
+        {
+          "amount": 3,
+          "unit": "colheres de café",
+          "item": "Açúcar + 1 colherzinha de sal"
+        },
+        {
+          "amount": 300,
+          "unit": "g",
+          "item": "Recheio: muçarela, presunto, tomate, cebola, orégano e manteiga"
+        }
+      ],
+      "steps": [
+        "Dissolva o fermento de padaria no leite morno com o açúcar; junte o óleo, os 2 ovos, o sal e vá incorporando a farinha de trigo até formar uma massa macia que solta das mãos.",
+        "Deixe a massa descansar coberta por ~25 min e abra em um retângulo grande usando o rolo.",
+        "Passe uma fina camada de manteiga sobre a massa e distribua o presunto, a muçarela, tomate, cebola e orégano.",
+        "Enrole firme como um rocambole, acomode em assadeira untada, pincele gema misturada com um fio de óleo e leve ao forno preaquecido a 180 °C por ~30–35 min até dourar bem."
+      ],
+      "tips": "Retire as sementes do tomate para manter a massa bem sequinha e fofinha por dentro."
+    },
+    {
+      "id": "pizza-massa-artesanal",
+      "title": "Massa de Pizza Artesanal",
+      "category": "food",
+      "subcategory": "Pratos",
+      "flavorProfile": [
+        "artesanal",
+        "crocante",
+        "italiano",
+        "forno"
+      ],
+      "description": "Fórmula equilibrada (~70% de hidratação) com água gelada e azeite de oliva para bordas leves, aeradas e crocantes.",
+      "prepTime": "1 h 30 min",
+      "servings": 2,
+      "servingLabel": "pizzas individuais",
+      "difficulty": "Médio",
+      "tags": [
+        "Pratos",
+        "Pães",
+        "Italiano",
+        "Forno"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 240,
+          "unit": "g",
+          "item": "Farinha de trigo para pão/pizza"
+        },
+        {
+          "amount": 170,
+          "unit": "g",
+          "item": "Água gelada"
+        },
+        {
+          "amount": 7.5,
+          "unit": "g",
+          "item": "Fermento fresco (ou 1 colher de chá de fermento biológico seco)"
+        },
+        {
+          "amount": 15,
+          "unit": "ml",
+          "item": "Azeite de oliva"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Sal"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Açúcar"
+        }
+      ],
+      "steps": [
+        "Dissolva o fermento e o açúcar em parte da água gelada.",
+        "Misture a farinha de trigo com o sal, junte a água com fermento, o restante da água gelada e o azeite de oliva.",
+        "Sove bem por 8 a 10 min até ficar lisa e elástica (ou faça dobras a cada 15 min).",
+        "Deixe fermentar coberta até dobrar de volume (ou maturar na geladeira por 12–24 h para ainda mais sabor).",
+        "Abra com as mãos empurrando o ar para as bordas, cubra com seu molho e recheio favoritos e asse na temperatura máxima do forno."
+      ],
+      "tips": "Use o multiplicador 2x ou 3x para fazer mais discos para receber amigos!"
+    },
     {
       "id": "phillysteak-gorgonzola",
       "title": "Phillysteak Gorgonzola (Lanche)",
       "category": "food",
       "subcategory": "Pratos",
-      "flavorProfile": ["suculento", "cremoso", "queijo", "conforto"],
+      "flavorProfile": [
+        "suculento",
+        "cremoso",
+        "queijo",
+        "conforto"
+      ],
       "description": "Lanche generoso na baguete crocante com tiras finas de carne seladas em fogo alto, cebola caramelizada e creme de gorgonzola derretido.",
       "prepTime": "25 min",
       "servings": 2,
       "servingLabel": "lanches",
       "difficulty": "Fácil",
-      "tags": ["Pratos", "Lanche", "Carnes", "Lembretes"],
+      "tags": [
+        "Pratos",
+        "Lanche",
+        "Carnes",
+        "Lembretes"
+      ],
       "image": "./assets/images/phillysteak-gorgonzola.jpg",
       "ingredients": [
-        { "amount": 350, "unit": "g", "item": "Contrafilé, ancho ou alcatra fatiada bem fina" },
-        { "amount": 2, "unit": "un", "item": "Baguetes ou pães ciabatta" },
-        { "amount": 1, "unit": "un", "item": "Cebola grande fatiada em meias-luas" },
-        { "amount": 100, "unit": "g", "item": "Queijo gorgonzola picado" },
-        { "amount": 80, "unit": "ml", "item": "Creme de leite fresco" },
-        { "amount": 1, "unit": "colher de sopa", "item": "Manteiga, molho inglês, sal e pimenta-do-reino" }
+        {
+          "amount": 350,
+          "unit": "g",
+          "item": "Contrafilé, ancho ou alcatra fatiada bem fina"
+        },
+        {
+          "amount": 2,
+          "unit": "un",
+          "item": "Baguetes ou pães ciabatta"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cebola grande fatiada em meias-luas"
+        },
+        {
+          "amount": 100,
+          "unit": "g",
+          "item": "Queijo gorgonzola picado"
+        },
+        {
+          "amount": 80,
+          "unit": "ml",
+          "item": "Creme de leite fresco"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de sopa",
+          "item": "Manteiga, molho inglês, sal e pimenta-do-reino"
+        }
       ],
       "steps": [
         "Refogue a cebola na manteiga em fogo médio-baixo por 12 min até ficar macia e caramelizada; reserve.",
@@ -272,21 +2547,55 @@
       "title": "Carne Seca na Moranga",
       "category": "food",
       "subcategory": "Pratos",
-      "flavorProfile": ["cremoso", "brasileiro", "conforto", "gratinado"],
+      "flavorProfile": [
+        "cremoso",
+        "brasileiro",
+        "conforto",
+        "gratinado"
+      ],
       "description": "Clássico brasileiro: abóbora moranga assada macia recheada com carne seca desfiada refogada, requeijão cremoso e topo gratinado.",
       "prepTime": "1 h 20 min",
       "servings": 6,
       "servingLabel": "porções",
       "difficulty": "Médio",
-      "tags": ["Pratos", "Brasileiro", "Carnes", "Lembretes"],
+      "tags": [
+        "Pratos",
+        "Brasileiro",
+        "Carnes",
+        "Lembretes"
+      ],
       "image": "./assets/images/carne-seca-moranga.jpg",
       "ingredients": [
-        { "amount": 1, "unit": "un", "item": "Abóbora moranga média (cerca de 2 kg)" },
-        { "amount": 600, "unit": "g", "item": "Carne seca dessalgada, cozida na pressão e desfiada" },
-        { "amount": 250, "unit": "g", "item": "Requeijão cremoso tipo Catupiry" },
-        { "amount": 1, "unit": "un", "item": "Cebola grande picada + 3 dentes de alho" },
-        { "amount": 2, "unit": "un", "item": "Tomates sem sementes picados" },
-        { "amount": 100, "unit": "ml", "item": "Creme de leite fresco + cheiro-verde e queijo ralado" }
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Abóbora moranga média (cerca de 2 kg)"
+        },
+        {
+          "amount": 600,
+          "unit": "g",
+          "item": "Carne seca dessalgada, cozida na pressão e desfiada"
+        },
+        {
+          "amount": 250,
+          "unit": "g",
+          "item": "Requeijão cremoso tipo Catupiry"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cebola grande picada + 3 dentes de alho"
+        },
+        {
+          "amount": 2,
+          "unit": "un",
+          "item": "Tomates sem sementes picados"
+        },
+        {
+          "amount": 100,
+          "unit": "ml",
+          "item": "Creme de leite fresco + cheiro-verde e queijo ralado"
+        }
       ],
       "steps": [
         "Abra uma tampa no topo da moranga, retire todas as sementes, tempere por dentro com sal e azeite, envolva em papel-alumínio e asse a 200 °C por 45 min até ficar macia sem desmanchar.",
@@ -301,20 +2610,50 @@
       "title": "Ratatouille",
       "category": "food",
       "subcategory": "Pratos",
-      "flavorProfile": ["aromático", "vegetariano", "mediterrâneo", "ervas"],
+      "flavorProfile": [
+        "aromático",
+        "vegetariano",
+        "mediterrâneo",
+        "ervas"
+      ],
       "description": "Legumes fatiados em espiral assados lentamente sobre molho rústico de tomate com ervas frescas, alho e azeite extravirgem.",
       "prepTime": "55 min",
       "servings": 4,
       "servingLabel": "porções",
       "difficulty": "Médio",
-      "tags": ["Pratos", "Vegetariano", "Forno", "Lembretes"],
+      "tags": [
+        "Pratos",
+        "Vegetariano",
+        "Forno",
+        "Lembretes"
+      ],
       "image": "./assets/images/ratatouille.jpg",
       "ingredients": [
-        { "amount": 1, "unit": "un", "item": "Abobrinha italiana fatiada em rodelas finas" },
-        { "amount": 1, "unit": "un", "item": "Berinjela média fatiada em rodelas finas" },
-        { "amount": 3, "unit": "un", "item": "Tomates firmes em rodelas + 1 pimentão amarelo (opcional)" },
-        { "amount": 300, "unit": "g", "item": "Molho de tomate pelado temperado com alho e cebola" },
-        { "amount": 3, "unit": "colheres de sopa", "item": "Azeite extravirgem, tomilho, alecrim, sal e pimenta" }
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Abobrinha italiana fatiada em rodelas finas"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Berinjela média fatiada em rodelas finas"
+        },
+        {
+          "amount": 3,
+          "unit": "un",
+          "item": "Tomates firmes em rodelas + 1 pimentão amarelo (opcional)"
+        },
+        {
+          "amount": 300,
+          "unit": "g",
+          "item": "Molho de tomate pelado temperado com alho e cebola"
+        },
+        {
+          "amount": 3,
+          "unit": "colheres de sopa",
+          "item": "Azeite extravirgem, tomilho, alecrim, sal e pimenta"
+        }
       ],
       "steps": [
         "Espalhe o molho de tomate bem temperado no fundo de um refratário redondo.",
@@ -329,14 +2668,24 @@
       "title": "American BBQ — Guia do Pit Smoker",
       "category": "food",
       "subcategory": "Churrasco & BBQ",
-      "flavorProfile": ["defumado", "bbq", "churrasco", "técnica"],
+      "flavorProfile": [
+        "defumado",
+        "bbq",
+        "churrasco",
+        "técnica"
+      ],
       "description": "Guia completo do seu Pit Smoker: temperatura ideal (110 °C a 130 °C), fórmulas de Spritz, ponto de Stall e envelopamento, ordem nas grelhas e tabela de temperaturas internas de 10 cortes.",
       "prepTime": "Low & Slow",
       "pitTemp": "110 °C a 130 °C",
       "servings": 1,
       "servingLabel": "borrifador (300 ml)",
       "difficulty": "Guia Técnico",
-      "tags": ["BBQ", "Churrasco", "Carnes", "Pit Smoker"],
+      "tags": [
+        "BBQ",
+        "Churrasco",
+        "Carnes",
+        "Pit Smoker"
+      ],
       "image": "./assets/images/american-bbq.jpg",
       "ingredientsHeading": "Fórmulas de Spritz (Borrifador)",
       "stepsHeading": "Regras do Pit & Fluxo de Defumação",
@@ -345,37 +2694,108 @@
           "title": "Temperatura Interna — Carnes Prontas",
           "subtitle": "Ponto alvo no termômetro",
           "rows": [
-            { "label": "Brisket", "value": "96 °C" },
-            { "label": "Costela de Porco", "value": "96 °C" },
-            { "label": "Costela Bovina", "value": "94 °C" },
-            { "label": "Cupim (para corte)", "value": "92 °C" },
-            { "label": "Cupim (para desfiar)", "value": "97 °C" },
-            { "label": "Pulled Pork", "value": "96 °C a 98 °C" },
-            { "label": "Frango (peito)", "value": "76 °C" },
-            { "label": "Frango (coxa)", "value": "82 °C" },
-            { "label": "Maminha", "value": "96 °C a 98 °C" },
-            { "label": "Hambúrguer", "value": "máx. 70 °C" }
+            {
+              "label": "Brisket",
+              "value": "96 °C"
+            },
+            {
+              "label": "Costela de Porco",
+              "value": "96 °C"
+            },
+            {
+              "label": "Costela Bovina",
+              "value": "94 °C"
+            },
+            {
+              "label": "Cupim (para corte)",
+              "value": "92 °C"
+            },
+            {
+              "label": "Cupim (para desfiar)",
+              "value": "97 °C"
+            },
+            {
+              "label": "Pulled Pork",
+              "value": "96 °C a 98 °C"
+            },
+            {
+              "label": "Frango (peito)",
+              "value": "76 °C"
+            },
+            {
+              "label": "Frango (coxa)",
+              "value": "82 °C"
+            },
+            {
+              "label": "Maminha",
+              "value": "96 °C a 98 °C"
+            },
+            {
+              "label": "Hambúrguer",
+              "value": "máx. 70 °C"
+            }
           ]
         },
         {
           "title": "Distribuição no Pit & Marcos",
           "subtitle": "Grelhas, Firebox e Stall",
           "rows": [
-            { "label": "Temperatura do Pit", "value": "110 °C a 130 °C" },
-            { "label": "Início do Envelopamento (Stall)", "value": "~72 °C internos" },
-            { "label": "Saída do Envelopamento", "value": "96 °C a 98 °C" },
-            { "label": "Costela (início)", "value": "Perto da Firebox, embaixo" },
-            { "label": "Grelha de baixo", "value": "Frango" },
-            { "label": "Grelha do meio", "value": "Porco" },
-            { "label": "Grelha de cima", "value": "Carne bovina" }
+            {
+              "label": "Temperatura do Pit",
+              "value": "110 °C a 130 °C"
+            },
+            {
+              "label": "Início do Envelopamento (Stall)",
+              "value": "~72 °C internos"
+            },
+            {
+              "label": "Saída do Envelopamento",
+              "value": "96 °C a 98 °C"
+            },
+            {
+              "label": "Costela (início)",
+              "value": "Perto da Firebox, embaixo"
+            },
+            {
+              "label": "Grelha de baixo",
+              "value": "Frango"
+            },
+            {
+              "label": "Grelha do meio",
+              "value": "Porco"
+            },
+            {
+              "label": "Grelha de cima",
+              "value": "Carne bovina"
+            }
           ]
         }
       ],
       "ingredients": [
-        { "amount": 100, "unit": "ml", "item": "Vinagre de maçã", "note": "Spritz Clássico — 1/3 da mistura" },
-        { "amount": 200, "unit": "ml", "item": "Suco de maçã", "note": "Spritz Clássico — 2/3 da mistura" },
-        { "amount": 150, "unit": "ml", "item": "Coca-Cola", "note": "Spritz Alternativo — 50%" },
-        { "amount": 150, "unit": "ml", "item": "Água filtrada", "note": "Spritz Alternativo — 50% (diluição)" }
+        {
+          "amount": 100,
+          "unit": "ml",
+          "item": "Vinagre de maçã",
+          "note": "Spritz Clássico — 1/3 da mistura"
+        },
+        {
+          "amount": 200,
+          "unit": "ml",
+          "item": "Suco de maçã",
+          "note": "Spritz Clássico — 2/3 da mistura"
+        },
+        {
+          "amount": 150,
+          "unit": "ml",
+          "item": "Coca-Cola",
+          "note": "Spritz Alternativo — 50%"
+        },
+        {
+          "amount": 150,
+          "unit": "ml",
+          "item": "Água filtrada",
+          "note": "Spritz Alternativo — 50% (diluição)"
+        }
       ],
       "steps": [
         "Estabilize a temperatura do pit smoker entre 110 °C e 130 °C com fumaça limpa antes de colocar as carnes.",
@@ -401,22 +2821,57 @@
       "title": "Carne Defumada",
       "category": "food",
       "subcategory": "Churrasco & BBQ",
-      "flavorProfile": ["defumado", "suculento", "intenso", "churrasco"],
+      "flavorProfile": [
+        "defumado",
+        "suculento",
+        "intenso",
+        "churrasco"
+      ],
       "description": "Corte bovino preparado no pit smoker entre 110 °C e 130 °C com dry rub, borrifadas de Spritz na carne e envelopamento no Stall até ficar desmanchando.",
       "prepTime": "Low & Slow",
       "pitTemp": "110 °C a 130 °C",
       "servings": 6,
       "servingLabel": "porções",
       "difficulty": "Médio",
-      "tags": ["Pratos", "BBQ", "Carnes", "Churrasco"],
+      "tags": [
+        "Pratos",
+        "BBQ",
+        "Carnes",
+        "Churrasco"
+      ],
       "image": "",
       "ingredients": [
-        { "amount": 1.5, "unit": "kg", "item": "Brisket (96 °C), Costela bovina (94 °C), Cupim (92–97 °C) ou Maminha (96–98 °C)" },
-        { "amount": 2, "unit": "colheres de sopa", "item": "Sal de parrilha + pimenta-do-reino moída grossa" },
-        { "amount": 1, "unit": "colher de sopa", "item": "Páprica defumada" },
-        { "amount": 1, "unit": "colher de chá", "item": "Alho em pó, cebola em pó e açúcar mascavo" },
-        { "amount": 1, "unit": "colher de sopa", "item": "Mostarda amarela (para aderir o dry rub)" },
-        { "amount": 300, "unit": "ml", "item": "Spritz (1/3 vinagre de maçã + 2/3 suco de maçã)", "note": "borrifar na carne, nunca na gordura" }
+        {
+          "amount": 1.5,
+          "unit": "kg",
+          "item": "Brisket (96 °C), Costela bovina (94 °C), Cupim (92–97 °C) ou Maminha (96–98 °C)"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Sal de parrilha + pimenta-do-reino moída grossa"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de sopa",
+          "item": "Páprica defumada"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Alho em pó, cebola em pó e açúcar mascavo"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de sopa",
+          "item": "Mostarda amarela (para aderir o dry rub)"
+        },
+        {
+          "amount": 300,
+          "unit": "ml",
+          "item": "Spritz (1/3 vinagre de maçã + 2/3 suco de maçã)",
+          "note": "borrifar na carne, nunca na gordura"
+        }
       ],
       "steps": [
         "Pincele uma camada fina de mostarda na peça e cubra uniformemente com o dry rub de sal, pimenta, páprica e especiarias.",
@@ -433,20 +2888,50 @@
       "title": "Legumes Recheados",
       "category": "food",
       "subcategory": "Pratos",
-      "flavorProfile": ["gratinado", "aromático", "caseiro", "conforto"],
+      "flavorProfile": [
+        "gratinado",
+        "aromático",
+        "caseiro",
+        "conforto"
+      ],
       "description": "Abobrinha, berinjela ou pimentão assados com recheio bem temperado de carne moída (ou cogumelos e ricota) e crosta de parmesão.",
       "prepTime": "45 min",
       "servings": 4,
       "servingLabel": "porções",
       "difficulty": "Fácil",
-      "tags": ["Pratos", "Forno", "Versátil", "Lembretes"],
+      "tags": [
+        "Pratos",
+        "Forno",
+        "Versátil",
+        "Lembretes"
+      ],
       "image": "",
       "ingredients": [
-        { "amount": 4, "unit": "un", "item": "Legumes à escolha (abobrinhas, pimentões ou berinjelas)" },
-        { "amount": 400, "unit": "g", "item": "Carne moída (patinho) ou mix de cogumelos picados" },
-        { "amount": 1, "unit": "un", "item": "Cebola picada + 2 dentes de alho" },
-        { "amount": 150, "unit": "g", "item": "Molho de tomate rústico" },
-        { "amount": 100, "unit": "g", "item": "Queijo muçarela e parmesão ralado + ervas frescas" }
+        {
+          "amount": 4,
+          "unit": "un",
+          "item": "Legumes à escolha (abobrinhas, pimentões ou berinjelas)"
+        },
+        {
+          "amount": 400,
+          "unit": "g",
+          "item": "Carne moída (patinho) ou mix de cogumelos picados"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cebola picada + 2 dentes de alho"
+        },
+        {
+          "amount": 150,
+          "unit": "g",
+          "item": "Molho de tomate rústico"
+        },
+        {
+          "amount": 100,
+          "unit": "g",
+          "item": "Queijo muçarela e parmesão ralado + ervas frescas"
+        }
       ],
       "steps": [
         "Corte os legumes ao meio no comprimento (ou retire a tampa dos pimentões) e cave o miolo com uma colher; pique a polpa retirada.",
@@ -461,21 +2946,55 @@
       "title": "Rocambole de Carne",
       "category": "food",
       "subcategory": "Pratos",
-      "flavorProfile": ["suculento", "caseiro", "queijo", "forno"],
+      "flavorProfile": [
+        "suculento",
+        "caseiro",
+        "queijo",
+        "forno"
+      ],
       "description": "Carne moída bem temperada enrolada com presunto, queijo derretido e fatias de bacon douradas por fora.",
       "prepTime": "55 min",
       "servings": 6,
       "servingLabel": "porções",
       "difficulty": "Médio",
-      "tags": ["Pratos", "Carnes", "Forno", "Lembretes"],
+      "tags": [
+        "Pratos",
+        "Carnes",
+        "Forno",
+        "Lembretes"
+      ],
       "image": "",
       "ingredients": [
-        { "amount": 800, "unit": "g", "item": "Carne moída (acém ou patinho com leve gordura)" },
-        { "amount": 1, "unit": "un", "item": "Ovo + 3 colheres de sopa de farinha de rosca ou aveia" },
-        { "amount": 150, "unit": "g", "item": "Queijo muçarela ou provolone fatiado" },
-        { "amount": 150, "unit": "g", "item": "Presunto ou peito de peru fatiado" },
-        { "amount": 150, "unit": "g", "item": "Bacon em fatias finas (para envolver)" },
-        { "amount": 1, "unit": "un", "item": "Cebola ralada, alho, cheiro-verde, sal e páprica" }
+        {
+          "amount": 800,
+          "unit": "g",
+          "item": "Carne moída (acém ou patinho com leve gordura)"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Ovo + 3 colheres de sopa de farinha de rosca ou aveia"
+        },
+        {
+          "amount": 150,
+          "unit": "g",
+          "item": "Queijo muçarela ou provolone fatiado"
+        },
+        {
+          "amount": 150,
+          "unit": "g",
+          "item": "Presunto ou peito de peru fatiado"
+        },
+        {
+          "amount": 150,
+          "unit": "g",
+          "item": "Bacon em fatias finas (para envolver)"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cebola ralada, alho, cheiro-verde, sal e páprica"
+        }
       ],
       "steps": [
         "Misture bem a carne moída com o ovo, farinha de rosca, cebola, alho, cheiro-verde e temperos até dar liga.",
@@ -490,22 +3009,60 @@
       "title": "Salpicão",
       "category": "food",
       "subcategory": "Pratos",
-      "flavorProfile": ["cremoso", "crocante", "fresco", "brasileiro"],
+      "flavorProfile": [
+        "cremoso",
+        "crocante",
+        "fresco",
+        "brasileiro"
+      ],
       "description": "Frango desfiado temperado misturado com legumes crocantes, maçã verde, molho cremoso de maionese com toque cítrico e batata palha.",
       "prepTime": "25 min",
       "servings": 6,
       "servingLabel": "porções",
       "difficulty": "Fácil",
-      "tags": ["Pratos", "Frango", "Fresco", "Lembretes"],
+      "tags": [
+        "Pratos",
+        "Frango",
+        "Fresco",
+        "Lembretes"
+      ],
       "image": "",
       "ingredients": [
-        { "amount": 500, "unit": "g", "item": "Peito de frango cozido e desfiado" },
-        { "amount": 1, "unit": "un", "item": "Cenoura ralada grossa" },
-        { "amount": 2, "unit": "talos", "item": "Salsão (aipo) picado bem fininho" },
-        { "amount": 1, "unit": "un", "item": "Maçã verde em cubinhos (com gotas de limão)" },
-        { "amount": 1, "unit": "lata", "item": "Milho verde escorrido + uvas-passas a gosto" },
-        { "amount": 180, "unit": "g", "item": "Maionese + 2 colheres de creme de leite ou iogurte natural" },
-        { "amount": 150, "unit": "g", "item": "Batata palha extrafina (colocar só na hora de servir)" }
+        {
+          "amount": 500,
+          "unit": "g",
+          "item": "Peito de frango cozido e desfiado"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cenoura ralada grossa"
+        },
+        {
+          "amount": 2,
+          "unit": "talos",
+          "item": "Salsão (aipo) picado bem fininho"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Maçã verde em cubinhos (com gotas de limão)"
+        },
+        {
+          "amount": 1,
+          "unit": "lata",
+          "item": "Milho verde escorrido + uvas-passas a gosto"
+        },
+        {
+          "amount": 180,
+          "unit": "g",
+          "item": "Maionese + 2 colheres de creme de leite ou iogurte natural"
+        },
+        {
+          "amount": 150,
+          "unit": "g",
+          "item": "Batata palha extrafina (colocar só na hora de servir)"
+        }
       ],
       "steps": [
         "Tempere o frango desfiado com um fio de azeite, sal, pimenta-do-reino e cheiro-verde picado.",
@@ -515,27 +3072,60 @@
       ],
       "tips": "Usar metade maionese e metade iogurte natural ou creme de leite deixa o salpicão mais leve e equilibrado."
     },
-
     {
       "id": "carpaccio",
       "title": "Carpaccio",
       "category": "food",
       "subcategory": "Entradinhas",
-      "flavorProfile": ["fresco", "elegante", "cítrico", "petisco"],
+      "flavorProfile": [
+        "fresco",
+        "elegante",
+        "cítrico",
+        "petisco"
+      ],
       "description": "Lâminas finíssimas de carne com molho clássico de mostarda, limão e azeite, finalizadas com rúcula baby, alcaparras e lascas de parmesão.",
       "prepTime": "12 min",
       "servings": 2,
       "servingLabel": "porções",
       "difficulty": "Fácil",
-      "tags": ["Entradinhas", "Italiano", "Rápido", "Lembretes"],
+      "tags": [
+        "Entradinhas",
+        "Italiano",
+        "Rápido",
+        "Lembretes"
+      ],
       "image": "./assets/images/carpaccio.jpg",
       "ingredients": [
-        { "amount": 200, "unit": "g", "item": "Lâminas de carpaccio bovino (lagarto ou filé mignon)" },
-        { "amount": 3, "unit": "colheres de sopa", "item": "Azeite extravirgem" },
-        { "amount": 1, "unit": "colher de sopa", "item": "Suco de limão siciliano" },
-        { "amount": 1, "unit": "colher de chá", "item": "Mostarda Dijon + molho inglês" },
-        { "amount": 40, "unit": "g", "item": "Lascas de queijo parmesão" },
-        { "amount": 1, "unit": "punhado", "item": "Rúcula baby, alcaparras, sal e pimenta-do-reino" }
+        {
+          "amount": 200,
+          "unit": "g",
+          "item": "Lâminas de carpaccio bovino (lagarto ou filé mignon)"
+        },
+        {
+          "amount": 3,
+          "unit": "colheres de sopa",
+          "item": "Azeite extravirgem"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de sopa",
+          "item": "Suco de limão siciliano"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Mostarda Dijon + molho inglês"
+        },
+        {
+          "amount": 40,
+          "unit": "g",
+          "item": "Lascas de queijo parmesão"
+        },
+        {
+          "amount": 1,
+          "unit": "punhado",
+          "item": "Rúcula baby, alcaparras, sal e pimenta-do-reino"
+        }
       ],
       "steps": [
         "Arrume as lâminas de carpaccio bem geladas em um prato grande sem sobrepor demais.",
@@ -547,49 +3137,121 @@
     },
     {
       "id": "pao-de-pita",
-      "title": "Pão de Pita",
+      "title": "Greek Pita Bread (Pão de Pita)",
       "category": "food",
       "subcategory": "Entradinhas",
-      "flavorProfile": ["macio", "artesanal", "pão", "petisco"],
-      "description": "Pão sírio/pita caseiro fofinho feito na frigideira bem quente (ou forno), inflando perfeitamente para abrir e rechear ou servir com pastas.",
-      "prepTime": "45 min",
+      "flavorProfile": [
+        "macio",
+        "artesanal",
+        "pão",
+        "petisco"
+      ],
+      "description": "Pão de pita grego macio e aromático com tomilho fresco e azeite, feito na frigideira em minutos.",
+      "prepTime": "55 min",
       "servings": 6,
-      "servingLabel": "pães",
+      "servingLabel": "discos (~20 cm)",
       "difficulty": "Médio",
-      "tags": ["Entradinhas", "Pães", "Caseiro", "Lembretes"],
+      "tags": [
+        "Entradinhas",
+        "Pães",
+        "Grego",
+        "Caseiro"
+      ],
       "image": "",
       "ingredients": [
-        { "amount": 300, "unit": "g", "item": "Farinha de trigo" },
-        { "amount": 180, "unit": "ml", "item": "Água morna" },
-        { "amount": 5, "unit": "g", "item": "Fermento biológico seco (½ sachê)" },
-        { "amount": 1, "unit": "colher de sopa", "item": "Azeite de oliva" },
-        { "amount": 1, "unit": "colher de chá", "item": "Sal + ½ colher de chá de açúcar" }
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Açúcar"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de chá",
+          "item": "Fermento biológico seco"
+        },
+        {
+          "amount": 160,
+          "unit": "ml",
+          "item": "Leite em temperatura ambiente"
+        },
+        {
+          "amount": 80,
+          "unit": "ml",
+          "item": "Água em temperatura ambiente"
+        },
+        {
+          "amount": 320,
+          "unit": "g",
+          "item": "Farinha de trigo de alta força"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Sal"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Folhas de tomilho fresco picadas"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de sopa",
+          "item": "Azeite de oliva",
+          "note": "mais um pouco para untar e cozinhar"
+        }
       ],
       "steps": [
-        "Misture a água morna, o fermento e o açúcar e aguarde 5 min até espumar.",
-        "Junte a farinha, o sal e o azeite e sove por 6 min até obter massa lisa e macia; deixe descansar coberta por 30 min.",
-        "Divida em 6 bolinhas e abra cada uma com rolo em discos finos (cerca de 3 mm).",
-        "Aqueça bem uma frigideira antiaderente ou de ferro (sem óleo) e asse cada disco por ~1 min de cada lado até inflar e dourar em pontinhos."
+        "Ativar o fermento: misture o açúcar, o fermento, o leite e a água. Deixe descansar por 5 min até espumar.",
+        "Misture os ingredientes secos: farinha, sal e tomilho fresco picado.",
+        "Incorporar: adicione 1 colher de sopa de azeite e a mistura de fermento à farinha, mexendo até formar a massa.",
+        "Sove em bancada levemente enfarinhada por 4 a 5 min até ficar lisa e elástica.",
+        "Primeiro descanso: coloque em uma tigela pincelada com azeite, cubra e descanse por ~40 min.",
+        "Retire o excesso de ar da massa e divida em 6 porções iguais.",
+        "Abra cada porção com rolo em discos de aproximadamente 20 cm de diâmetro.",
+        "Aqueça uma frigideira em fogo médio com gotas de azeite e doure cada disco por 1 a 2 min de cada lado."
       ],
-      "tips": "Mantenha os pães prontos embrulhados em um pano limpo para ficarem macios. Ótimo com homus, coalhada seca ou carpaccio."
+      "tips": "Mantenha os pães prontos embrulhados em um pano limpo para conservar o vapor e a maciez."
     },
     {
       "id": "batata-frita",
       "title": "Batata Frita Crocante",
       "category": "food",
       "subcategory": "Entradinhas",
-      "flavorProfile": ["crocante", "dourado", "petisco", "clássico"],
+      "flavorProfile": [
+        "crocante",
+        "dourado",
+        "petisco",
+        "clássico"
+      ],
       "description": "Batata frita sequinha e crocante por fora, macia por dentro, usando a técnica da dupla fritura (ou airfryer) com sal e alecrim.",
       "prepTime": "30 min",
       "servings": 3,
       "servingLabel": "porções",
       "difficulty": "Fácil",
-      "tags": ["Entradinhas", "Petisco", "Clássico", "Lembretes"],
+      "tags": [
+        "Entradinhas",
+        "Petisco",
+        "Clássico",
+        "Lembretes"
+      ],
       "image": "",
       "ingredients": [
-        { "amount": 600, "unit": "g", "item": "Batata Asterix (casca rosada, ideal para fritar)" },
-        { "amount": 1, "unit": "l", "item": "Óleo vegetal para imersão" },
-        { "amount": 1, "unit": "colher de chá", "item": "Sal fino + páprica ou alecrim fresco (opcional)" }
+        {
+          "amount": 600,
+          "unit": "g",
+          "item": "Batata Asterix (casca rosada, ideal para fritar)"
+        },
+        {
+          "amount": 1,
+          "unit": "l",
+          "item": "Óleo vegetal para imersão"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Sal fino + páprica ou alecrim fresco (opcional)"
+        }
       ],
       "steps": [
         "Corte as batatas em palitos uniformes, lave em água fria para retirar o excesso de amido e deixe de molho por 15 min; seque muito bem em pano limpo.",
@@ -604,20 +3266,50 @@
       "title": "Bolinho de Carne de Porco Agridoce",
       "category": "food",
       "subcategory": "Entradinhas",
-      "flavorProfile": ["agridoce", "crocante", "aromático", "petisco"],
+      "flavorProfile": [
+        "agridoce",
+        "crocante",
+        "aromático",
+        "petisco"
+      ],
       "description": "Bolinhos suculentos de lombo ou pernil suíno com gengibre e cebolinha, glaceados em molho agridoce brilhante de shoyu, mel e limão.",
       "prepTime": "30 min",
       "servings": 4,
       "servingLabel": "porções",
       "difficulty": "Médio",
-      "tags": ["Entradinhas", "Suíno", "Agridoce", "Lembretes"],
+      "tags": [
+        "Entradinhas",
+        "Suíno",
+        "Agridoce",
+        "Lembretes"
+      ],
       "image": "",
       "ingredients": [
-        { "amount": 400, "unit": "g", "item": "Carne suína moída (pernil ou copa-lombo)" },
-        { "amount": 1, "unit": "colher de chá", "item": "Gengibre fresco ralado + 2 dentes de alho" },
-        { "amount": 3, "unit": "colheres de sopa", "item": "Cebolinha picada + 1 ovo + 3 colheres de farinha panko" },
-        { "amount": 3, "unit": "colheres de sopa", "item": "Molho shoyu + 2 colheres de mel (ou açúcar mascavo)" },
-        { "amount": 2, "unit": "colheres de sopa", "item": "Vinagre de arroz ou suco de limão + gergelim torrado" }
+        {
+          "amount": 400,
+          "unit": "g",
+          "item": "Carne suína moída (pernil ou copa-lombo)"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Gengibre fresco ralado + 2 dentes de alho"
+        },
+        {
+          "amount": 3,
+          "unit": "colheres de sopa",
+          "item": "Cebolinha picada + 1 ovo + 3 colheres de farinha panko"
+        },
+        {
+          "amount": 3,
+          "unit": "colheres de sopa",
+          "item": "Molho shoyu + 2 colheres de mel (ou açúcar mascavo)"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Vinagre de arroz ou suco de limão + gergelim torrado"
+        }
       ],
       "steps": [
         "Misture a carne suína, gengibre, alho, cebolinha, ovo, panko, sal e pimenta; modele bolinhos do tamanho de uma noz.",
@@ -632,25 +3324,65 @@
       "title": "Coleslaw",
       "category": "food",
       "subcategory": "Entradinhas",
-      "flavorProfile": ["crocante", "cremoso", "refrescante", "agridoce"],
-      "description": "Salada americana super crocante de repolho verde, roxo e cenoura envolvidos em molho cremoso levemente ácido.",
+      "flavorProfile": [
+        "crocante",
+        "cremoso",
+        "refrescante",
+        "agridoce"
+      ],
+      "description": "Salada crocante de repolho verde e roxo, cenoura, cebola roxa, maçã verde, cheiro-verde e maionese — mistura rápida que acompanha perfeitamente o BBQ.",
       "prepTime": "15 min",
       "servings": 4,
       "servingLabel": "porções",
       "difficulty": "Fácil",
-      "tags": ["Entradinhas", "Salada", "Rápido", "Lembretes"],
+      "tags": [
+        "Entradinhas",
+        "BBQ",
+        "Salada",
+        "Acompanhamento"
+      ],
       "image": "",
       "ingredients": [
-        { "amount": 250, "unit": "g", "item": "Repolho verde fatiado bem fininho" },
-        { "amount": 150, "unit": "g", "item": "Repolho roxo fatiado bem fininho" },
-        { "amount": 1, "unit": "un", "item": "Cenoura ralada" },
-        { "amount": 4, "unit": "colheres de sopa", "item": "Maionese + 2 colheres de iogurte natural ou creme de leite" },
-        { "amount": 1, "unit": "colher de sopa", "item": "Vinagre de maçã + 1 colher de chá de mostarda + 1 colher de chá de mel" }
+        {
+          "amount": 200,
+          "unit": "g",
+          "item": "Repolho verde fatiado fino"
+        },
+        {
+          "amount": 150,
+          "unit": "g",
+          "item": "Repolho roxo fatiado fino"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cenoura ralada"
+        },
+        {
+          "amount": 0.5,
+          "unit": "un",
+          "item": "Cebola roxa fatiada bem fina"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Maçã verde em tirinhas ou cubinhos"
+        },
+        {
+          "amount": 3,
+          "unit": "colheres de sopa",
+          "item": "Cheiro-verde picado"
+        },
+        {
+          "amount": 5,
+          "unit": "colheres de sopa",
+          "item": "Maionese e temperos a gosto"
+        }
       ],
       "steps": [
-        "Misture em uma tigelinha a maionese, o iogurte, o vinagre de maçã, a mostarda, o mel, sal e pimenta-do-reino.",
-        "Em uma saladeira, junte os repolhos fatiados finos e a cenoura ralada.",
-        "Envolva com o molho e leve à geladeira por pelo menos 20 min antes de servir para apurar o sabor."
+        "Fatie bem fininho o repolho verde, o repolho roxo e a cebola roxa; rale a cenoura e corte a maçã verde.",
+        "Junte tudo em uma saladeira grande com o cheiro-verde, a maionese e os temperos.",
+        "Misture bem até envolver todos os ingredientes e leve à geladeira por 20 min antes de servir."
       ],
       "tips": "Acompanhamento clássico para o Phillysteak Gorgonzola e a Carne Defumada."
     },
@@ -659,19 +3391,45 @@
       "title": "Milho Grelhado na Manteiga Temperada",
       "category": "food",
       "subcategory": "Entradinhas",
-      "flavorProfile": ["amanteigado", "tostado", "defumado", "petisco"],
+      "flavorProfile": [
+        "amanteigado",
+        "tostado",
+        "defumado",
+        "petisco"
+      ],
       "description": "Espigas de milho douradas na grelha ou frigideira, pinceladas com manteiga de páprica defumada, limão e parmesão.",
       "prepTime": "18 min",
       "servings": 4,
       "servingLabel": "porções",
       "difficulty": "Fácil",
-      "tags": ["Entradinhas", "Rápido", "Vegetariano", "Lembretes"],
+      "tags": [
+        "Entradinhas",
+        "Rápido",
+        "Vegetariano",
+        "Lembretes"
+      ],
       "image": "",
       "ingredients": [
-        { "amount": 4, "unit": "un", "item": "Espigas de milho verde limpas (ou cortadas em rodelas grossas)" },
-        { "amount": 50, "unit": "g", "item": "Manteiga em ponto de pomada" },
-        { "amount": 1, "unit": "colher de chá", "item": "Páprica defumada + sal marinho" },
-        { "amount": 30, "unit": "g", "item": "Queijo parmesão ralado fino + suco de ½ limão" }
+        {
+          "amount": 4,
+          "unit": "un",
+          "item": "Espigas de milho verde limpas (ou cortadas em rodelas grossas)"
+        },
+        {
+          "amount": 50,
+          "unit": "g",
+          "item": "Manteiga em ponto de pomada"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Páprica defumada + sal marinho"
+        },
+        {
+          "amount": 30,
+          "unit": "g",
+          "item": "Queijo parmesão ralado fino + suco de ½ limão"
+        }
       ],
       "steps": [
         "Cozinhe as espigas em água fervente por 8 min e escorra bem.",
@@ -686,18 +3444,40 @@
       "title": "Pastel Sequinho de Feira",
       "category": "food",
       "subcategory": "Entradinhas",
-      "flavorProfile": ["crocante", "brasileiro", "petisco", "clássico"],
+      "flavorProfile": [
+        "crocante",
+        "brasileiro",
+        "petisco",
+        "clássico"
+      ],
       "description": "Pastéis crocantes e cheios de bolhinhas com recheios clássicos de queijo, carne bem temperada ou carne seca com catupiry.",
       "prepTime": "20 min",
       "servings": 10,
       "servingLabel": "pastéis",
       "difficulty": "Fácil",
-      "tags": ["Entradinhas", "Brasileiro", "Petisco", "Lembretes"],
+      "tags": [
+        "Entradinhas",
+        "Brasileiro",
+        "Petisco",
+        "Lembretes"
+      ],
       "image": "",
       "ingredients": [
-        { "amount": 1, "unit": "rolo", "item": "Massa fresca para pastel (500g)" },
-        { "amount": 300, "unit": "g", "item": "Recheio à escolha (queijo muçarela + orégano, ou carne moída seca refogada)" },
-        { "amount": 1, "unit": "l", "item": "Óleo vegetal para fritura em imersão" }
+        {
+          "amount": 1,
+          "unit": "rolo",
+          "item": "Massa fresca para pastel (500g)"
+        },
+        {
+          "amount": 300,
+          "unit": "g",
+          "item": "Recheio à escolha (queijo muçarela + orégano, ou carne moída seca refogada)"
+        },
+        {
+          "amount": 1,
+          "unit": "l",
+          "item": "Óleo vegetal para fritura em imersão"
+        }
       ],
       "steps": [
         "Corte a massa no tamanho desejado (médio ou mini para entradinha) e coloque o recheio frio no centro sem exagerar na umidade.",
@@ -712,21 +3492,55 @@
       "title": "Salada Grega",
       "category": "food",
       "subcategory": "Entradinhas",
-      "flavorProfile": ["fresco", "mediterrâneo", "cítrico", "leve"],
+      "flavorProfile": [
+        "fresco",
+        "mediterrâneo",
+        "cítrico",
+        "leve"
+      ],
       "description": "Combinação clássica mediterrânea de tomates maduros, pepino crocante, cebola roxa, azeitonas pretas, queijo feta e orégano no azeite.",
       "prepTime": "10 min",
       "servings": 3,
       "servingLabel": "porções",
       "difficulty": "Fácil",
-      "tags": ["Entradinhas", "Salada", "Vegetariano", "Lembretes"],
+      "tags": [
+        "Entradinhas",
+        "Salada",
+        "Vegetariano",
+        "Lembretes"
+      ],
       "image": "",
       "ingredients": [
-        { "amount": 250, "unit": "g", "item": "Tomate-cereja ou tomate italiano em cubos grandes" },
-        { "amount": 1, "unit": "un", "item": "Pepino japonês em meias-luas" },
-        { "amount": 0.5, "unit": "un", "item": "Cebola roxa fatiada bem fina" },
-        { "amount": 120, "unit": "g", "item": "Queijo feta em cubos (ou queijo minas padrão temperado)" },
-        { "amount": 60, "unit": "g", "item": "Azeitonas pretas (Kalamata ou Azapa)" },
-        { "amount": 3, "unit": "colheres de sopa", "item": "Azeite extravirgem, suco de ½ limão, orégano seco e sal" }
+        {
+          "amount": 250,
+          "unit": "g",
+          "item": "Tomate-cereja ou tomate italiano em cubos grandes"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Pepino japonês em meias-luas"
+        },
+        {
+          "amount": 0.5,
+          "unit": "un",
+          "item": "Cebola roxa fatiada bem fina"
+        },
+        {
+          "amount": 120,
+          "unit": "g",
+          "item": "Queijo feta em cubos (ou queijo minas padrão temperado)"
+        },
+        {
+          "amount": 60,
+          "unit": "g",
+          "item": "Azeitonas pretas (Kalamata ou Azapa)"
+        },
+        {
+          "amount": 3,
+          "unit": "colheres de sopa",
+          "item": "Azeite extravirgem, suco de ½ limão, orégano seco e sal"
+        }
       ],
       "steps": [
         "Combine em uma travessa o tomate, o pepino, a cebola roxa e as azeitonas pretas.",
@@ -740,19 +3554,45 @@
       "title": "Torradinha de Alho & Ervas",
       "category": "food",
       "subcategory": "Entradinhas",
-      "flavorProfile": ["crocante", "aromático", "rápido", "petisco"],
+      "flavorProfile": [
+        "crocante",
+        "aromático",
+        "rápido",
+        "petisco"
+      ],
       "description": "Fatias finas de pão italiano ou baguete assadas no azeite perfumado com alho, orégano e alecrim — base perfeita para pastas e carpaccio.",
       "prepTime": "12 min",
       "servings": 4,
       "servingLabel": "porções",
       "difficulty": "Fácil",
-      "tags": ["Entradinhas", "Rápido", "Petisco", "Lembretes"],
+      "tags": [
+        "Entradinhas",
+        "Rápido",
+        "Petisco",
+        "Lembretes"
+      ],
       "image": "",
       "ingredients": [
-        { "amount": 1, "unit": "un", "item": "Baguete ou pão italiano amanhecido fatiado fino" },
-        { "amount": 4, "unit": "colheres de sopa", "item": "Azeite extravirgem" },
-        { "amount": 1, "unit": "dente", "item": "Alho amassado (ou alho em pó)" },
-        { "amount": 1, "unit": "colher de chá", "item": "Orégano, alecrim picado e flor de sal" }
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Baguete ou pão italiano amanhecido fatiado fino"
+        },
+        {
+          "amount": 4,
+          "unit": "colheres de sopa",
+          "item": "Azeite extravirgem"
+        },
+        {
+          "amount": 1,
+          "unit": "dente",
+          "item": "Alho amassado (ou alho em pó)"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Orégano, alecrim picado e flor de sal"
+        }
       ],
       "steps": [
         "Misture o azeite com o alho amassado e as ervas.",
@@ -766,19 +3606,45 @@
       "title": "Tortilha Caseira (Tacos & Wraps)",
       "category": "food",
       "subcategory": "Entradinhas",
-      "flavorProfile": ["versátil", "caseiro", "macio", "petisco"],
+      "flavorProfile": [
+        "versátil",
+        "caseiro",
+        "macio",
+        "petisco"
+      ],
       "description": "Discos finos e maleáveis feitos em minutos na frigideira — perfeitos para tacos, quesadillas, wraps ou cortados em triângulos crocantes (nachos).",
       "prepTime": "25 min",
       "servings": 8,
       "servingLabel": "tortilhas",
       "difficulty": "Fácil",
-      "tags": ["Entradinhas", "Pães", "Versátil", "Lembretes"],
+      "tags": [
+        "Entradinhas",
+        "Pães",
+        "Versátil",
+        "Lembretes"
+      ],
       "image": "",
       "ingredients": [
-        { "amount": 250, "unit": "g", "item": "Farinha de trigo" },
-        { "amount": 120, "unit": "ml", "item": "Água morna" },
-        { "amount": 3, "unit": "colheres de sopa", "item": "Azeite ou manteiga derretida" },
-        { "amount": 1, "unit": "colher de chá", "item": "Sal + ½ colher de chá de fermento químico" }
+        {
+          "amount": 250,
+          "unit": "g",
+          "item": "Farinha de trigo"
+        },
+        {
+          "amount": 120,
+          "unit": "ml",
+          "item": "Água morna"
+        },
+        {
+          "amount": 3,
+          "unit": "colheres de sopa",
+          "item": "Azeite ou manteiga derretida"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Sal + ½ colher de chá de fermento químico"
+        }
       ],
       "steps": [
         "Misture a farinha, o sal e o fermento; adicione o azeite e a água morna aos poucos até formar uma massa lisa e macia.",

@@ -268,8 +268,23 @@ export function renderFoodIllustration(recipe) {
     `;
   }
 
-  // 4. Batata frita, Pastel, Bolinho (Petiscos dourados)
-  if (/batata|pastel|bolinho/.test(lower)) {
+  // 4. Molhos, Pesto, Chimichurri, Barbecue, Dry Rub
+  if (/molho|pesto|chimichurri|barbecue|dry rub|maionese/.test(lower)) {
+    const bowlFill = /barbecue|rub/.test(lower) ? '#8B2E1B' : '#4C7A4A';
+    return `
+      <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="112" r="76" fill="${bowlFill}" fill-opacity="0.12"/>
+        <ellipse cx="120" cy="172" rx="58" ry="10" fill="#1E1915" fill-opacity="0.08"/>
+        <path d="M64 114 C64 154, 88 170, 120 170 C152 170, 176 154, 176 114 Z" fill="#FAF6F0" stroke="#3A312B" stroke-width="2.6"/>
+        <ellipse cx="120" cy="114" rx="56" ry="18" fill="${bowlFill}" stroke="#3A312B" stroke-width="2.4"/>
+        <ellipse cx="114" cy="112" rx="22" ry="7" fill="#FFFFFF" fill-opacity="0.18"/>
+        <line x1="142" y1="108" x2="174" y2="62" stroke="#8C6D46" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+
+  // 5. Batata frita, Pastel, Bolinho, Empanada, Pizza (Petiscos & Assados dourados)
+  if (/batata|pastel|bolinho|empanada|pizza/.test(lower)) {
     return `
       <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
         <circle cx="120" cy="112" r="76" fill="#C85A32" fill-opacity="0.12"/>
