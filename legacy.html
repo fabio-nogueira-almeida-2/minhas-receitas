@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>Caderno de Receitas — Modo Clássico (iPad &amp; Navegadores Antigos)</title>
+  <meta name="description" content="Caderno de Receitas de Bebidas, Comidas e American BBQ otimizado para iPad mini 1 (iOS 9) e navegadores antigos." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Receitas" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./css/legacy.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="clearfix">
+        <a href="#top" class="brand" id="brand-home">
+          <span class="brand-title">Caderno de Receitas</span>
+          <span class="brand-sub">Bar, Cozinha &amp; BBQ &middot; Modo Clássico</span>
+        </a>
+        <div class="topbar-right">
+          <button type="button" class="theme-btn" id="btn-theme">Claro / Escuro</button>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="Navegação principal">
+        <button type="button" class="nav-btn is-active" id="nav-catalog">Receitas</button>
+        <button type="button" class="nav-btn" id="nav-bbq">American BBQ</button>
+        <button type="button" class="nav-btn" id="nav-pantry">Tenho em Casa</button>
+        <button type="button" class="nav-btn nav-btn-accent" id="nav-discover">Descobrir Parecidas</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main" id="top">
+    <!-- VIEW 1: Catalog -->
+    <section id="view-catalog">
+      <div class="hero-box">
+        <h1 class="hero-title">Suas bebidas &amp; comidas, prontas para preparar.</h1>
+        <p class="hero-sub">Versão leve compatível com iPad mini 1 (iOS 9) — com checklist, multiplicador de doses, ilustrações e sessão American BBQ.</p>
+        <div>
+          <button type="button" class="btn btn-primary" id="btn-hero-discover">Pesquisar parecidas fora da lista</button>
+          <button type="button" class="btn btn-outline" id="btn-hero-bbq">Sessão American BBQ</button>
+        </div>
+      </div>
+
+      <div class="controls-box">
+        <div class="search-wrap">
+          <input type="search" class="search-input" id="search-input" placeholder="Buscar por nome ou ingrediente (ex.: gin, limão, brisket)..." autocomplete="off" />
+          <button type="button" class="search-clear is-hidden" id="search-clear" aria-label="Limpar busca">&times;</button>
+        </div>
+
+        <div class="filter-row">
+          <button type="button" class="cat-pill is-active" id="tab-all">Todas <span class="pill-count" id="count-all">0</span></button>
+          <button type="button" class="cat-pill" id="tab-drink">Bebidas <span class="pill-count" id="count-drink">0</span></button>
+          <button type="button" class="cat-pill" id="tab-food">Comidas <span class="pill-count" id="count-food">0</span></button>
+          <button type="button" class="cat-pill" id="tab-favorites">Favoritas <span class="pill-count" id="count-favorites">0</span></button>
+
+          <div class="visual-switch">
+            <button type="button" class="vbtn is-active" id="vbtn-photo">Foto</button>
+            <button type="button" class="vbtn" id="vbtn-illus">Ilustração</button>
+          </div>
+        </div>
+
+        <div class="tag-row" id="tag-row"></div>
+      </div>
+
+      <div class="cards-grid" id="cards-grid">
+        <div class="section-card">Carregando receitas...</div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Recipe Detail -->
+    <section id="view-detail" class="is-hidden">
+      <div id="detail-container"></div>
+    </section>
+
+    <!-- VIEW 3: Dedicated American BBQ Section -->
+    <section id="view-bbq" class="is-hidden">
+      <div class="bbq-banner">
+        <div class="bbq-banner-img">
+          <img src="./assets/images/american-bbq.jpg" alt="American BBQ — Brisket e Costela Defumada" />
+        </div>
+        <div class="bbq-banner-body">
+          <span class="bbq-kicker">Pit Smoker &middot; Low &amp; Slow</span>
+          <h2 class="detail-title">American Barbecue</h2>
+          <p class="detail-desc">Painel rápido para consultar ao lado do pit: temperaturas dos 10 cortes, distribuição nas grelhas, calculadora de Spritz e regras de envelopamento.</p>
+          <div class="kpi-grid">
+            <div class="kpi-col"><div class="kpi-box"><span>Temperatura do Pit</span><strong>110 °C – 130 °C</strong></div></div>
+            <div class="kpi-col"><div class="kpi-box"><span>Stall (Embalar)</span><strong>~72 °C internos</strong></div></div>
+            <div class="kpi-col"><div class="kpi-box"><span>Tirar do Envelopamento</span><strong>96 °C – 98 °C</strong></div></div>
+          </div>
+          <div style="margin-top:8px;">
+            <button type="button" class="btn btn-primary" id="btn-bbq-discover">Descobrir receitas de BBQ fora da lista</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 Cuts Temperature Table -->
+      <div class="section-card">
+        <h3>Temperatura das Carnes Prontas</h3>
+        <div class="filter-row">
+          <button type="button" class="cat-pill is-active" id="bbq-g-all">Todos (10)</button>
+          <button type="button" class="cat-pill" id="bbq-g-bovino">Bovino</button>
+          <button type="button" class="cat-pill" id="bbq-g-suino">Suíno</button>
+          <button type="button" class="cat-pill" id="bbq-g-aves">Frango</button>
+          <button type="button" class="cat-pill" id="bbq-g-burger">Burger</button>
+        </div>
+        <div class="temp-grid" id="bbq-temp-grid"></div>
+      </div>
+
+      <!-- Pit Distribution -->
+      <div class="section-card">
+        <h3>Ordem de Distribuição no Pit</h3>
+        <div class="rack-box">
+          <span class="temp-group">Grelha de Cima</span>
+          <strong>Carne bovina</strong>
+          <span class="temp-note">Brisket, cupim, maminha, costela bovina</span>
+        </div>
+        <div class="rack-box rack-mid">
+          <span class="temp-group">Grelha do Meio</span>
+          <strong>Porco</strong>
+          <span class="temp-note">Pulled pork, costela suína</span>
+        </div>
+        <div class="rack-box rack-low">
+          <span class="temp-group">Grelha de Baixo</span>
+          <strong>Frango</strong>
+          <span class="temp-note">Sempre abaixo das demais carnes</span>
+        </div>
+        <div class="firebox-box">
+          <span class="bbq-kicker" style="margin-bottom:2px;">Zona mais quente &middot; Firebox (embaixo)</span>
+          <strong>Costela no início do cozimento</strong>
+          <span class="temp-note">Posicione a costela perto da Firebox embaixo para arrancar calor e cor.</span>
+        </div>
+      </div>
+
+      <!-- Spritz Calculator -->
+      <div class="section-card">
+        <h3>Fórmulas de Spritz (Borrifador)</h3>
+        <div class="scaler-row">
+          <button type="button" class="scale-btn is-active" id="spritz-v-300">300 ml</button>
+          <button type="button" class="scale-btn" id="spritz-v-600">600 ml</button>
+          <button type="button" class="scale-btn" id="spritz-v-1000">1 L</button>
+        </div>
+        <div class="spritz-alert">
+          <strong>Regra de ouro:</strong> borrifar sempre <u>na carne</u> — <strong>nunca na gordura</strong>.
+        </div>
+        <div id="bbq-spritz-out"></div>
+      </div>
+
+      <!-- Wrap & Unwrap Criteria -->
+      <div class="section-card">
+        <h3>Quando começar a embalar?</h3>
+        <ol class="step-list">
+          <li class="step-item"><span class="step-num">1</span><strong>Qualidade da crosta (bark):</strong> firme e bem assentada ao toque.</li>
+          <li class="step-item"><span class="step-num">2</span><strong>Aparência &amp; cor:</strong> cor mogno/dourada formada antes de fechar.</li>
+          <li class="step-item"><span class="step-num">3</span><strong>Stall (~72 °C internos):</strong> quando a temperatura interna estaciona e para de subir.</li>
+        </ol>
+      </div>
+
+      <div class="section-card">
+        <h3>Quando tirar do envelopamento?</h3>
+        <ol class="step-list">
+          <li class="step-item"><span class="step-num">1</span><strong>Temperatura interna 96 °C / 98 °C</strong> (ou o ponto alvo do corte na tabela acima).</li>
+          <li class="step-item"><span class="step-num">2</span><strong>Facilidade do termômetro de ponta:</strong> a sonda deve entrar na carne sem resistência.</li>
+        </ol>
+      </div>
+
+      <!-- BBQ Recipes -->
+      <div style="margin-bottom:14px;">
+        <h3 style="font-family:Georgia,serif;font-size:21px;margin:0 0 10px 0;">Receitas &amp; Guias de BBQ</h3>
+        <div class="cards-grid" id="bbq-cards"></div>
+      </div>
+
+      <!-- Reference Sites -->
+      <div class="section-card">
+        <h3>Sites de Referência Salvos</h3>
+        <div>
+          <a class="btn btn-outline" target="_blank" href="https://barbecuebible.com/2020/05/01/10-beginner-barbecue-recipes/">Barbecue Bible — 10 Beginner BBQ Recipes &#8599;</a>
+          <a class="btn btn-outline" target="_blank" href="https://bbqpitboys.com/blogs/recipes">BBQ Pit Boys — Receitas &#8599;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Pantry -->
+    <section id="view-pantry" class="is-hidden">
+      <div class="section-card">
+        <div class="clearfix" style="margin-bottom:10px;">
+          <h2 class="detail-title" style="float:left;margin:0;">O que você tem em casa?</h2>
+          <button type="button" class="btn btn-sm btn-outline" style="float:right;" id="btn-pantry-clear">Limpar</button>
+        </div>
+        <div id="pantry-chips" style="margin-bottom:12px;"></div>
+        <div id="pantry-status" style="font-weight:bold;color:#5C5148;"></div>
+      </div>
+      <div class="cards-grid" id="pantry-grid"></div>
+    </section>
+
+    <!-- VIEW 5: Discover Similar Outside User's List -->
+    <section id="view-discover" class="is-hidden">
+      <div class="section-card">
+        <h2 class="detail-title">Descobrir parecidas fora da sua lista</h2>
+        <p class="detail-desc">Todas as sugestões excluem automaticamente receitas que já estão na sua lista.</p>
+        <div class="filter-row">
+          <button type="button" class="cat-pill is-active" id="dtype-all">Bebidas &amp; Comidas</button>
+          <button type="button" class="cat-pill" id="dtype-drink">Só Bebidas</button>
+          <button type="button" class="cat-pill" id="dtype-food">Só Comidas</button>
+        </div>
+        <form id="discover-form" style="margin-top:8px;">
+          <input type="text" class="search-input" id="discover-input" placeholder="Ex.: parecido com Negroni, gin cítrico, BBQ defumado..." style="margin-bottom:10px;" />
+          <button type="submit" class="btn btn-primary">Pesquisar parecidas</button>
+        </form>
+      </div>
+      <div id="discover-list"></div>
+    </section>
+  </main>
+
+  <!-- Active Timer Bar -->
+  <div class="timer-bar is-hidden" id="timer-bar">
+    <span id="timer-lbl">Timer</span>
+    <span class="timer-clock" id="timer-clock">00:00</span>
+    <button type="button" id="btn-timer-pause">Pausar</button>
+    <button type="button" id="btn-timer-stop">&times;</button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container clearfix">
+      <span>Caderno de Receitas &middot; Modo Clássico (iOS 9 / iPad mini 1)</span>
+      <span class="footer-right">
+        <a href="./index.html?mode=modern">Tentar Modo Moderno</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="./js/legacy-app.js"></script>
+</body>
+</html>

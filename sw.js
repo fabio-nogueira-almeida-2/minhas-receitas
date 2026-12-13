@@ -1,9 +1,12 @@
-const CACHE_NAME = 'receitas-pwa-v5';
+const CACHE_NAME = 'receitas-pwa-v6';
 const STATIC_ASSETS = [
   './',
   './index.html',
+  './legacy.html',
   './css/styles.css',
+  './css/legacy.css',
   './js/app.js',
+  './js/legacy-app.js',
   './js/illustrations.js',
   './js/notes-parser.js',
   './js/discovery.js',

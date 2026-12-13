@@ -10,6 +10,31 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Receitas" />
 
+  <!-- Automatic Feature Detection for Legacy Browsers (e.g., iPad mini 1 / iOS 9 / Safari 9) -->
+  <script>
+    (function () {
+      var search = window.location.search || '';
+      if (search.indexOf('mode=modern') !== -1) return;
+      var forceLegacy = search.indexOf('mode=legacy') !== -1;
+      var supported = true;
+      try {
+        if (!('noModule' in document.createElement('script'))) supported = false;
+        if (typeof window.fetch !== 'function' || typeof window.Promise !== 'function') supported = false;
+        if (typeof window.CSS === 'undefined' || typeof window.CSS.supports !== 'function') supported = false;
+        else if (!window.CSS.supports('display', 'grid') || !window.CSS.supports('aspect-ratio', '4 / 3')) supported = false;
+        if (supported) {
+          var testModern = new Function('var o={a:1}; return (o?.a ?? 0) === 1;');
+          if (!testModern()) supported = false;
+        }
+      } catch (e) {
+        supported = false;
+      }
+      if (forceLegacy || !supported) {
+        window.location.replace('./legacy.html' + (window.location.hash || ''));
+      }
+    })();
+  </script>
+
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon.svg" />
@@ -350,6 +375,7 @@
       <div class="footer-inner">
         <span>Caderno de Receitas &middot; Mobile-first PWA</span>
         <div class="footer-links">
+          <a href="./legacy.html">Modo Clássico (iPad antigo)</a>
           <button type="button" class="text-link" id="btn-footer-share">Compartilhar site</button>
         </div>
       </div>
