@@ -38,16 +38,17 @@ export function slugify(text) {
 }
 
 export function parseIngredientLine(rawLine) {
-  const cleaned = rawLine.replace(/^[-•*▪︎✓□\[\]\d.)\s]+/, '').trim();
+  const cleaned = rawLine
+    .trim()
+    .replace(/^(?:[-•*▪︎✓□]+|\[\s?[xX]?\s?\]|\d+[.)])\s+/, '')
+    .replace(/^[-•*]\s*/, '')
+    .trim();
   if (!cleaned) return null;
 
-  // Match leading fraction or decimal number + optional unit
-  const match = cleaned.match(
-    /^(\d+(?:[.,]\d+)?|\d+\s*\/\s*\d+|½|¼|¾)\s*(ml|l|g|kg|cl|oz|dashes?|gotas?|colheres?(?:\s+de\s+(?:sopa|ch[áa]|caf[ée]))?|x[íi]caras?(?:\s+de\s+ch[áa])?|dentes?|ramos?|fatias?|rodelas?|gomos?|cubos?|pitadas?|latas?|un(?:idades?)?)?\s*(?:de\s+)?(.+)$/i
-  );
-
-  if (match) {
-    let rawNum = match[1].trim();
+  // Match leading fraction or decimal number, then optional unit with word boundary
+  const numMatch = cleaned.match(/^(\d+(?:[.,]\d+)?|\d+\s*\/\s*\d+|½|¼|¾)\s*(.+)$/);
+  if (numMatch) {
+    let rawNum = numMatch[1].trim();
     let amount = null;
     if (rawNum === '½') amount = 0.5;
     else if (rawNum === '¼') amount = 0.25;
@@ -59,10 +60,20 @@ export function parseIngredientLine(rawLine) {
       amount = parseFloat(rawNum.replace(',', '.'));
     }
 
-    const unit = (match[2] || '').trim();
-    const item = (match[3] || '').trim();
-    if (item && Number.isFinite(amount)) {
-      return { amount, unit: unit || 'un', item };
+    let rest = numMatch[2].trim();
+    let unit = 'un';
+    const unitMatch = rest.match(
+      /^(ml|cl|oz|kg|l|g|dashes?|gotas?|colheres?(?:\s+de\s+(?:sopa|ch[áa]|caf[ée]))?|x[íi]caras?(?:\s+de\s+ch[áa])?|dentes?|ramos?|fatias?|rodelas?|gomos?|cubos?|pitadas?|latas?|un(?:idades?)?)\b\s*(?:de\s+)?(.+)$/i
+    );
+    if (unitMatch) {
+      unit = unitMatch[1].trim();
+      rest = unitMatch[2].trim();
+    } else {
+      rest = rest.replace(/^de\s+/i, '').trim();
+    }
+
+    if (rest && Number.isFinite(amount)) {
+      return { amount, unit, item: rest };
     }
   }
 
