@@ -656,11 +656,86 @@ async function runDiscoverySearch() {
 // Apple Notes Hub, Importer & GitHub Publisher
 // ============================================================================
 
+function syncSourceUrlUi() {
+  const url = state.sourceUrl || ICLOUD_SOURCE_URL;
+  const input = $('#notes-link-input');
+  if (input) input.value = url;
+  const modalLink = $('#btn-modal-open-icloud');
+  if (modalLink) modalLink.href = url;
+  const heroLink = $('#btn-hero-icloud');
+  if (heroLink) heroLink.href = url;
+}
+
 function openNotesModal(defaultTab = 'paste') {
+  syncSourceUrlUi();
   const modal = $('#notes-modal');
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
   switchNotesTab(defaultTab);
+}
+
+async function importFromLink(rawUrl) {
+  const url = (rawUrl || '').trim();
+  const feedback = $('#link-import-feedback');
+  if (!url) return;
+
+  // Save as the active source URL across the app
+  state.sourceUrl = url;
+  syncSourceUrlUi();
+  persistLocalRecipes();
+
+  feedback.hidden = false;
+  feedback.classList.remove('is-error');
+
+  // iCloud Notes links always require Apple Account authentication & block cross-origin browser reads
+  if (/icloud\.com\/notes\//i.test(url)) {
+    feedback.innerHTML =
+      'Link do Apple Notes salvo como fonte oficial! Como o iCloud exige login da sua Conta Apple e bloqueia leitura direta por outros sites, clique em <strong>Abrir no iCloud</strong> acima, copie suas notas e toque em <strong>Colar da Área de Transferência</strong> logo abaixo (ou use o Atalho iOS na aba ao lado).';
+    showToast('Link do Apple Notes salvo! Use "Abrir no iCloud" + "Colar".');
+    return;
+  }
+
+  feedback.textContent = 'Buscando receitas no link informado...';
+  try {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    const parsed = parseAppleNotesText(text);
+    if (!parsed.length) {
+      feedback.classList.add('is-error');
+      feedback.textContent = 'O link respondeu, mas não encontrei receitas em texto/JSON estruturado. Tente copiar o texto e colar abaixo.';
+      return;
+    }
+    importNotesContent(text);
+    feedback.textContent = `Importado direto do link! ${parsed.length} receita(s) carregada(s).`;
+  } catch {
+    feedback.classList.add('is-error');
+    feedback.textContent = 'Este link bloqueia leitura direta pelo navegador (login ou CORS). Abra o link, copie o conteúdo e toque em "Colar da Área de Transferência" abaixo.';
+  }
+}
+
+async function pasteFromClipboardAndImport() {
+  const feedback = $('#import-feedback');
+  if (!navigator.clipboard?.readText) {
+    feedback.hidden = false;
+    feedback.classList.add('is-error');
+    feedback.textContent = 'Seu navegador bloqueou a leitura automática. Cole manualmente (Cmd+V / Ctrl+V) na caixa acima e clique em "Importar receitas agora".';
+    return;
+  }
+
+  try {
+    const text = await navigator.clipboard.readText();
+    if (!text.trim()) {
+      showToast('A área de transferência está vazia.');
+      return;
+    }
+    $('#notes-paste-area').value = text;
+    importNotesContent(text);
+  } catch {
+    feedback.hidden = false;
+    feedback.classList.add('is-error');
+    feedback.textContent = 'Permissão de leitura negada. Cole manualmente na caixa acima e clique em "Importar receitas agora".';
+  }
 }
 
 function switchNotesTab(tabName) {
@@ -1210,9 +1285,16 @@ function bindEvents() {
     tab.addEventListener('click', () => switchNotesTab(tab.dataset.ntab));
   });
 
+  $('#notes-link-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    importFromLink($('#notes-link-input').value);
+  });
+
   $('#btn-parse-notes').addEventListener('click', () => {
     importNotesContent($('#notes-paste-area').value);
   });
+
+  $('#btn-paste-clipboard').addEventListener('click', pasteFromClipboardAndImport);
 
   $('#notes-file-input').addEventListener('change', (e) => {
     const file = e.target.files?.[0];
@@ -1276,6 +1358,7 @@ function bindEvents() {
 async function init() {
   await loadInitialData();
   bindEvents();
+  syncSourceUrlUi();
   updateSyncBanner();
   renderCatalog();
 

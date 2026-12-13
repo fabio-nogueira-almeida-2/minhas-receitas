@@ -314,16 +314,22 @@
       </div>
 
       <div class="modal-scroll-body">
-        <!-- Official Linked Folder Card -->
+        <!-- Official Linked Source & Import by Link Card -->
         <div class="notes-source-card">
-          <div class="notes-source-meta">
-            <span class="notes-label">Fonte oficial conectada</span>
-            <h3>Pasta "Receitas" — Apple Notes</h3>
-            <code class="notes-url-text">https://www.icloud.com/notes/0b0gbmq7WPiv1X6_Y3_APDFXA</code>
+          <div class="notes-source-header">
+            <div>
+              <span class="notes-label">Link base para importação</span>
+              <h3>Pasta "Receitas" — Apple Notes</h3>
+            </div>
+            <a href="https://www.icloud.com/notes/0b0gbmq7WPiv1X6_Y3_APDFXA" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" id="btn-modal-open-icloud">
+              Abrir no iCloud &nearr;
+            </a>
           </div>
-          <a href="https://www.icloud.com/notes/0b0gbmq7WPiv1X6_Y3_APDFXA" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="btn-modal-open-icloud">
-            Abrir pasta no Apple Notes
-          </a>
+          <form class="notes-link-form" id="notes-link-form">
+            <input type="url" id="notes-link-input" value="https://www.icloud.com/notes/0b0gbmq7WPiv1X6_Y3_APDFXA" placeholder="https://www.icloud.com/notes/..." required />
+            <button type="submit" class="btn btn-sm btn-primary" id="btn-import-from-link">Importar do link</button>
+          </form>
+          <div class="import-feedback" id="link-import-feedback" hidden></div>
         </div>
 
         <!-- Tabs inside Apple Notes Modal -->
@@ -336,9 +342,9 @@
         <!-- Panel 1: Quick Paste / Import -->
         <div class="ntab-panel" id="ntab-paste">
           <p class="panel-help">
-            Copie uma ou várias notas da sua pasta <strong>Receitas</strong> no Apple Notes e cole abaixo. Para importar várias receitas de uma vez, separe cada receita com <code>---</code> em uma linha. O sistema detecta automaticamente se é <strong>Bebida</strong> ou <strong>Comida</strong>, ingredientes, medidas e copo.
+            Abra seu link do Apple Notes acima, copie uma ou várias receitas (separando com <code>---</code> se forem várias) e toque em <strong>Colar da Área de Transferência</strong> ou cole abaixo. O sistema identifica automaticamente <strong>Bebida</strong> ou <strong>Comida</strong>, medidas e copo.
           </p>
-          <textarea id="notes-paste-area" rows="8" placeholder="Exemplo:&#10;Rabo de Galo da Casa&#10;Ingredientes:&#10;- 50 ml cachaça envelhecida&#10;- 25 ml vermute tinto&#10;- 10 ml Cynar&#10;Modo de preparo:&#10;1. Misture tudo em copo baixo com gelo grande.&#10;2. Finalize com casca de limão tahiti.&#10;---&#10;Bruschetta de Tomate e Manjericão&#10;..."></textarea>
+          <textarea id="notes-paste-area" rows="7" placeholder="Exemplo:&#10;Rabo de Galo da Casa&#10;Ingredientes:&#10;- 50 ml cachaça envelhecida&#10;- 25 ml vermute tinto&#10;- 10 ml Cynar&#10;Modo de preparo:&#10;1. Misture tudo em copo baixo com gelo grande.&#10;2. Finalize com casca de limão tahiti.&#10;---&#10;Bruschetta de Tomate e Manjericão&#10;..."></textarea>
 
           <div class="import-mode-row">
             <label class="radio-inline">
@@ -353,6 +359,7 @@
 
           <div class="panel-actions">
             <button type="button" class="btn btn-primary" id="btn-parse-notes">Importar receitas agora</button>
+            <button type="button" class="btn btn-secondary" id="btn-paste-clipboard">Colar da Área de Transferência</button>
             <label class="btn btn-outline file-upload-btn">
               <span>Carregar .txt / .json</span>
               <input type="file" id="notes-file-input" accept=".txt,.md,.json" hidden />

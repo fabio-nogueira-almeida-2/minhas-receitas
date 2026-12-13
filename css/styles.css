@@ -1535,15 +1535,50 @@ a {
 
 .notes-source-card {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
+  flex-direction: column;
+  gap: 12px;
   padding: 16px;
   border-radius: var(--radius-md);
   background: var(--surface);
   border: 1px solid var(--border-strong);
   margin-bottom: 18px;
+}
+
+.notes-source-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.notes-source-header h3 {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+}
+
+.notes-link-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.notes-link-form input {
+  flex: 1;
+  min-width: 210px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.notes-link-form input:focus {
+  outline: none;
+  border-color: var(--accent);
 }
 
 .notes-label {
@@ -1552,20 +1587,6 @@ a {
   letter-spacing: 0.1em;
   color: var(--accent);
   font-weight: 700;
-}
-
-.notes-source-meta h3 {
-  margin: 2px 0 4px;
-  font-family: var(--font-display);
-  font-size: 1.12rem;
-}
-
-.notes-url-text {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink-muted);
-  word-break: break-all;
 }
 
 .sub-tabs {
