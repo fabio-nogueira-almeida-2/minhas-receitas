@@ -43,13 +43,21 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Network-first for recipes.json so Apple Notes sync updates arrive immediately
-  if (url.pathname.endsWith('recipes.json')) {
+  // Network-first for app shell & recipes so updates appear on first reload (offline fallback via cache)
+  if (
+    request.mode === 'navigate' ||
+    url.pathname.endsWith('.json') ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.js')
+  ) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
           return response;
         })
         .catch(() => caches.match(request))
@@ -57,10 +65,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Skip caching external API calls (Gemini, CocktailDB, MealDB, GitHub API)
+  // Skip caching external API calls (Gemini, CocktailDB, MealDB)
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first with background refresh for static assets
+  // Cache-first for static images & icons
   event.respondWith(
     caches.match(request).then((cached) => {
       const networkFetch = fetch(request)
