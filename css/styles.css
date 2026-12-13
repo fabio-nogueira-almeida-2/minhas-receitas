@@ -225,9 +225,22 @@ a {
   color: var(--ink);
   font-size: 0.84rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
   transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+@media (max-width: 440px) {
+  .brand-name {
+    font-size: 0.98rem;
+    white-space: nowrap;
+  }
+  .btn-notes-pill {
+    padding: 8px 11px;
+    font-size: 0.78rem;
+  }
 }
 
 .btn-notes-pill:hover {

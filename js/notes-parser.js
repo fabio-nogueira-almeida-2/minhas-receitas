@@ -46,7 +46,7 @@ export function parseIngredientLine(rawLine) {
   if (!cleaned) return null;
 
   // Match leading fraction or decimal number, then optional unit with word boundary
-  const numMatch = cleaned.match(/^(\d+(?:[.,]\d+)?|\d+\s*\/\s*\d+|½|¼|¾)\s*(.+)$/);
+  const numMatch = cleaned.match(/^(\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?|½|¼|¾)\s*(.+)$/);
   if (numMatch) {
     let rawNum = numMatch[1].trim();
     let amount = null;
