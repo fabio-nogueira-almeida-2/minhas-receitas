@@ -84,12 +84,12 @@
             </svg>
             <span>Pesquisar parecidas fora da lista</span>
           </button>
-          <a href="https://www.icloud.com/notes/0b0gbmq7WPiv1X6_Y3_APDFXA" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="btn-hero-icloud">
-            <span>Abrir Apple Notes</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+          <button type="button" class="btn btn-outline" id="btn-hero-icloud">
+            <span>Importar do Apple Notes</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
             </svg>
-          </a>
+          </button>
         </div>
       </section>
 
@@ -178,7 +178,7 @@
       <div class="footer-inner">
         <span>Caderno de Receitas &middot; Mobile-first PWA</span>
         <div class="footer-links">
-          <a href="https://www.icloud.com/notes/0b0gbmq7WPiv1X6_Y3_APDFXA" target="_blank" rel="noopener noreferrer">Pasta original no Apple Notes</a>
+          <button type="button" class="text-link" id="btn-footer-notes">Pasta original no Apple Notes</button>
           <button type="button" class="text-link" id="btn-footer-share">Compartilhar site</button>
         </div>
       </div>
@@ -321,9 +321,13 @@
               <span class="notes-label">Link base para importação</span>
               <h3>Pasta "Receitas" — Apple Notes</h3>
             </div>
-            <a href="https://www.icloud.com/notes/0b0gbmq7WPiv1X6_Y3_APDFXA" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" id="btn-modal-open-icloud">
-              Abrir no iCloud &nearr;
-            </a>
+            <div class="notes-source-btns">
+              <button type="button" class="btn btn-sm btn-outline" id="btn-copy-icloud-link">Copiar link</button>
+              <a href="mobilenotes://" class="btn btn-sm btn-outline" id="btn-open-native-notes">Abrir app Notas</a>
+              <a href="https://www.icloud.com/notes/0b0gbmq7WPiv1X6_Y3_APDFXA" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn btn-sm btn-outline" id="btn-modal-open-icloud">
+                iCloud Web &nearr;
+              </a>
+            </div>
           </div>
           <form class="notes-link-form" id="notes-link-form">
             <input type="url" id="notes-link-input" value="https://www.icloud.com/notes/0b0gbmq7WPiv1X6_Y3_APDFXA" placeholder="https://www.icloud.com/notes/..." required />

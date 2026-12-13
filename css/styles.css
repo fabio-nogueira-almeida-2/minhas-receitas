@@ -1558,6 +1558,12 @@ a {
   font-size: 1.12rem;
 }
 
+.notes-source-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .notes-link-form {
   display: flex;
   flex-wrap: wrap;

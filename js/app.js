@@ -662,8 +662,6 @@ function syncSourceUrlUi() {
   if (input) input.value = url;
   const modalLink = $('#btn-modal-open-icloud');
   if (modalLink) modalLink.href = url;
-  const heroLink = $('#btn-hero-icloud');
-  if (heroLink) heroLink.href = url;
 }
 
 function openNotesModal(defaultTab = 'paste') {
@@ -1281,6 +1279,34 @@ function bindEvents() {
   });
 
   // Apple Notes Modal Controls
+  $('#btn-hero-icloud').addEventListener('click', () => openNotesModal('paste'));
+  const footerNotesBtn = $('#btn-footer-notes');
+  if (footerNotesBtn) footerNotesBtn.addEventListener('click', () => openNotesModal('paste'));
+
+  $('#btn-copy-icloud-link').addEventListener('click', () => {
+    const url = ($('#notes-link-input')?.value || state.sourceUrl || ICLOUD_SOURCE_URL).trim();
+    navigator.clipboard?.writeText(url)
+      .then(() => showToast('Link do Apple Notes copiado! Cole em uma nova aba do Safari.'))
+      .catch(() => showToast('Selecione e copie o link no campo abaixo.'));
+  });
+
+  $('#btn-modal-open-icloud').addEventListener('click', (e) => {
+    const url = ($('#notes-link-input')?.value || state.sourceUrl || ICLOUD_SOURCE_URL).trim();
+    const isEmbedded = window.self !== window.top;
+    if (isEmbedded && /icloud\.com/i.test(url)) {
+      e.preventDefault();
+      navigator.clipboard?.writeText(url).catch(() => {});
+      const feedback = $('#link-import-feedback');
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.classList.remove('is-error');
+        feedback.innerHTML =
+          'No painel de preview, o Safari bloqueia abrir o iCloud por política de segurança (COOP). <strong>O link já foi copiado!</strong> Cole em uma aba normal do Safari ou toque em <strong>Abrir app Notas</strong> acima. No site publicado no GitHub Pages o botão abre direto.';
+      }
+      showToast('Link copiado! Abra em uma nova aba do Safari ou no app Notas.');
+    }
+  });
+
   $$('.sub-tab').forEach((tab) => {
     tab.addEventListener('click', () => switchNotesTab(tab.dataset.ntab));
   });
