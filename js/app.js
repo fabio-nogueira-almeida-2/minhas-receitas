@@ -110,21 +110,7 @@ async function loadInitialData() {
   const savedRepo = localStorage.getItem(STORAGE_KEYS.GH_REPO);
   if (savedRepo && $('#gh-repo-input')) $('#gh-repo-input').value = savedRepo;
 
-  // Check local custom recipes first (imported by user from Apple Notes)
-  const localCustom = localStorage.getItem(STORAGE_KEYS.CUSTOM_RECIPES);
-  if (localCustom) {
-    try {
-      const parsed = JSON.parse(localCustom);
-      if (Array.isArray(parsed.recipes) && parsed.recipes.length > 0) {
-        state.recipes = parsed.recipes;
-        state.isSampleData = Boolean(parsed.isSampleData);
-        state.sourceUrl = parsed.sourceUrl || ICLOUD_SOURCE_URL;
-        return;
-      }
-    } catch { /* fallback to network */ }
-  }
-
-  // Fetch canonical data/recipes.json
+  // Always fetch canonical data/recipes.json as the authoritative base
   try {
     const res = await fetch('./data/recipes.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('Falha ao carregar recipes.json');
@@ -489,6 +475,45 @@ function renderRecipeDetailBody(recipe) {
       </div>`
     : '';
 
+  const refTablesHtml = (recipe.referenceTables || [])
+    .map((tbl) => `
+      <div class="detail-section">
+        <div class="detail-section-header">
+          <h3>${escapeHtml(tbl.title)}</h3>
+          ${tbl.subtitle ? `<span class="meta-dot">${escapeHtml(tbl.subtitle)}</span>` : ''}
+        </div>
+        <div class="ref-table-grid">
+          ${(tbl.rows || []).map((row) => `
+            <div class="ref-cell">
+              <span class="ref-cell-label">${escapeHtml(row.label)}</span>
+              <span class="ref-cell-value">${escapeHtml(row.value)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `)
+    .join('');
+
+  const referencesHtml = (recipe.references || []).length
+    ? `
+      <div class="detail-section">
+        <div class="detail-section-header">
+          <h3>Referências Salvas</h3>
+        </div>
+        <div class="ref-links-list">
+          ${recipe.references.map((ref) => `
+            <a href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+              ${escapeHtml(ref.label)} &nearr;
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    `
+    : '';
+
+  const ingredientsHeading = recipe.ingredientsHeading || 'Ingredientes';
+  const stepsHeading = recipe.stepsHeading || 'Modo de Preparo';
+
   $('#detail-body').innerHTML = `
     <div class="detail-hero">
       ${renderMediaBlock(recipe, effectiveVisual)}
@@ -502,12 +527,15 @@ function renderRecipeDetailBody(recipe) {
       <div class="meta-box"><span>Preparo</span><strong>${escapeHtml(recipe.prepTime || 'Rápido')}</strong></div>
       <div class="meta-box"><span>Rendimento</span><strong>${escapeHtml(servingsScaled)} ${escapeHtml(servingLabel)}</strong></div>
       ${recipe.baseSpirit ? `<div class="meta-box"><span>Base</span><strong>${escapeHtml(recipe.baseSpirit)}</strong></div>` : ''}
+      ${recipe.pitTemp ? `<div class="meta-box"><span>Temperatura do Pit</span><strong>${escapeHtml(recipe.pitTemp)}</strong></div>` : ''}
       ${recipe.difficulty ? `<div class="meta-box"><span>Nível</span><strong>${escapeHtml(recipe.difficulty)}</strong></div>` : ''}
     </div>
 
+    ${refTablesHtml}
+
     <div class="detail-section">
       <div class="detail-section-header">
-        <h3>Ingredientes</h3>
+        <h3>${escapeHtml(ingredientsHeading)}</h3>
         <div class="scaler-bar" aria-label="Multiplicador de porções">${scaleOptions}</div>
       </div>
       <ul class="ingredient-list">${ingredientsHtml}</ul>
@@ -515,7 +543,7 @@ function renderRecipeDetailBody(recipe) {
 
     <div class="detail-section">
       <div class="detail-section-header">
-        <h3>Modo de Preparo</h3>
+        <h3>${escapeHtml(stepsHeading)}</h3>
         <span class="meta-dot">Toque no passo para concluir</span>
       </div>
       <ol class="steps-list">${stepsHtml}</ol>
@@ -523,12 +551,14 @@ function renderRecipeDetailBody(recipe) {
 
     ${recipe.tips ? `<div class="detail-tip"><strong>Dica:</strong> ${escapeHtml(recipe.tips)}</div>` : ''}
 
+    ${referencesHtml}
+
     <div class="detail-footer-cta">
       <button type="button" class="btn btn-primary" id="btn-detail-find-similar">
         Pesquisar parecidas fora da minha lista
       </button>
       <button type="button" class="btn btn-outline" id="btn-detail-copy-notes">
-        Copiar para Apple Notes
+        Copiar receita
       </button>
     </div>
   `;
@@ -984,17 +1014,6 @@ function bindEvents() {
     btn.addEventListener('click', () => openDiscoverModal({ typeFilter: 'all' }));
   });
 
-  $$('[data-action="open-notes"]').forEach((btn) => {
-    btn.addEventListener('click', () => openNotesModal('paste'));
-  });
-
-  $('#btn-open-notes-hub').addEventListener('click', () => openNotesModal('paste'));
-  $('#btn-banner-sync').addEventListener('click', () => openNotesModal('paste'));
-  $('#btn-dismiss-banner').addEventListener('click', () => {
-    sessionStorage.setItem(STORAGE_KEYS.BANNER_DISMISSED, '1');
-    updateSyncBanner();
-  });
-
   $('#btn-hero-discover').addEventListener('click', () => openDiscoverModal({ typeFilter: 'all' }));
   $('#btn-empty-discover').addEventListener('click', () => openDiscoverModal({ query: state.searchQuery, typeFilter: state.activeCategory === 'drink' || state.activeCategory === 'food' ? state.activeCategory : 'all' }));
   $('#btn-reset-filters').addEventListener('click', () => {
@@ -1276,71 +1295,6 @@ function bindEvents() {
         .then(() => showToast('Copiada! Cole direto na sua pasta do Apple Notes.'))
         .catch(() => showToast('Erro ao copiar.'));
     }
-  });
-
-  // Apple Notes Modal Controls
-  $('#btn-hero-icloud').addEventListener('click', () => openNotesModal('paste'));
-  const footerNotesBtn = $('#btn-footer-notes');
-  if (footerNotesBtn) footerNotesBtn.addEventListener('click', () => openNotesModal('paste'));
-
-  $('#btn-copy-icloud-link').addEventListener('click', () => {
-    const url = ($('#notes-link-input')?.value || state.sourceUrl || ICLOUD_SOURCE_URL).trim();
-    navigator.clipboard?.writeText(url)
-      .then(() => showToast('Link do Apple Notes copiado! Cole em uma nova aba do Safari.'))
-      .catch(() => showToast('Selecione e copie o link no campo abaixo.'));
-  });
-
-  $('#btn-modal-open-icloud').addEventListener('click', (e) => {
-    const url = ($('#notes-link-input')?.value || state.sourceUrl || ICLOUD_SOURCE_URL).trim();
-    const isEmbedded = window.self !== window.top;
-    if (isEmbedded && /icloud\.com/i.test(url)) {
-      e.preventDefault();
-      navigator.clipboard?.writeText(url).catch(() => {});
-      const feedback = $('#link-import-feedback');
-      if (feedback) {
-        feedback.hidden = false;
-        feedback.classList.remove('is-error');
-        feedback.innerHTML =
-          'No painel de preview, o Safari bloqueia abrir o iCloud por política de segurança (COOP). <strong>O link já foi copiado!</strong> Cole em uma aba normal do Safari ou toque em <strong>Abrir app Notas</strong> acima. No site publicado no GitHub Pages o botão abre direto.';
-      }
-      showToast('Link copiado! Abra em uma nova aba do Safari ou no app Notas.');
-    }
-  });
-
-  $$('.sub-tab').forEach((tab) => {
-    tab.addEventListener('click', () => switchNotesTab(tab.dataset.ntab));
-  });
-
-  $('#notes-link-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    importFromLink($('#notes-link-input').value);
-  });
-
-  $('#btn-parse-notes').addEventListener('click', () => {
-    importNotesContent($('#notes-paste-area').value);
-  });
-
-  $('#btn-paste-clipboard').addEventListener('click', pasteFromClipboardAndImport);
-
-  $('#notes-file-input').addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      $('#notes-paste-area').value = String(reader.result || '');
-      importNotesContent(String(reader.result || ''));
-    };
-    reader.readAsText(file);
-  });
-
-  $('#btn-download-json').addEventListener('click', downloadRecipesJson);
-  $('#btn-push-github').addEventListener('click', pushRecipesToGitHub);
-  $('#btn-reset-sample').addEventListener('click', async () => {
-    localStorage.removeItem(STORAGE_KEYS.CUSTOM_RECIPES);
-    await loadInitialData();
-    updateSyncBanner();
-    renderCatalog();
-    showToast('Receitas iniciais restauradas.');
   });
 
   // Footer Share
