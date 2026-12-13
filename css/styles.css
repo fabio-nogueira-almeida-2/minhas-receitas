@@ -111,6 +111,7 @@ a {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 /* ==========================================================================
@@ -1802,6 +1803,13 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.ref-links-list .btn,
+.bbq-hero-actions .btn {
+  white-space: normal;
+  text-align: center;
+  max-width: 100%;
 }
 
 /* ==========================================================================
