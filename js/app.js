@@ -961,15 +961,107 @@ function closeModal(id, restoreScroll = true) {
   }
 }
 
+// ============================================================================
+// Dedicated American BBQ Pitmaster Section
+// ============================================================================
+
+const BBQ_TEMPERATURES = [
+  { cut: 'Brisket', temp: '96 °C', group: 'bovino', groupLabel: 'Bovino', note: 'Grelha de cima · sonda entrando macia' },
+  { cut: 'Costela Bovina', temp: '94 °C', group: 'bovino', groupLabel: 'Bovino', note: 'Início perto da Firebox embaixo' },
+  { cut: 'Cupim (corte)', temp: '92 °C', group: 'bovino', groupLabel: 'Bovino', note: 'Ponto firme para fatiar' },
+  { cut: 'Cupim (desfiar)', temp: '97 °C', group: 'bovino', groupLabel: 'Bovino', note: 'Desmanchando para puxar' },
+  { cut: 'Maminha', temp: '96 °C a 98 °C', group: 'bovino', groupLabel: 'Bovino', note: 'Low & slow até ficar amanteigada' },
+  { cut: 'Costela de Porco', temp: '96 °C', group: 'suino', groupLabel: 'Suíno', note: 'Grelha do meio · início perto da Firebox' },
+  { cut: 'Pulled Pork', temp: '96 °C a 98 °C', group: 'suino', groupLabel: 'Suíno', note: 'Grelha do meio · ponto de desfiar' },
+  { cut: 'Frango (peito)', temp: '76 °C', group: 'aves', groupLabel: 'Frango', note: 'Sempre na grelha de baixo' },
+  { cut: 'Frango (coxa)', temp: '82 °C', group: 'aves', groupLabel: 'Frango', note: 'Sempre na grelha de baixo' },
+  { cut: 'Hambúrguer', temp: 'máx. 70 °C', group: 'burger', groupLabel: 'Burger', note: 'Não ultrapassar para manter suculência' }
+];
+
+let bbqTempGroup = 'all';
+let bbqSpritzVol = 300;
+
+function renderBbqTemps() {
+  const grid = $('#bbq-temp-grid');
+  if (!grid) return;
+  const list = bbqTempGroup === 'all'
+    ? BBQ_TEMPERATURES
+    : BBQ_TEMPERATURES.filter((t) => t.group === bbqTempGroup);
+
+  grid.innerHTML = list
+    .map((item) => `
+      <div class="bbq-temp-card">
+        <span class="bbq-temp-group">${escapeHtml(item.groupLabel)}</span>
+        <span class="bbq-temp-cut">${escapeHtml(item.cut)}</span>
+        <span class="bbq-temp-val">${escapeHtml(item.temp)}</span>
+        <span class="bbq-temp-note">${escapeHtml(item.note)}</span>
+      </div>
+    `)
+    .join('');
+}
+
+function renderBbqSpritz() {
+  const container = $('#bbq-spritz-cards');
+  if (!container) return;
+  const vol = bbqSpritzVol;
+  const vinegar = Math.round(vol / 3);
+  const appleJuice = vol - vinegar;
+  const half = Math.round(vol / 2);
+
+  container.innerHTML = `
+    <div class="spritz-card">
+      <h4>Opção 1 — Spritz Clássico de Maçã (1/3 + 2/3)</h4>
+      <div class="spritz-formula-row">
+        <span>Vinagre de maçã (1/3)</span>
+        <strong>${vinegar} ml</strong>
+      </div>
+      <div class="spritz-formula-row">
+        <span>Suco de maçã (2/3)</span>
+        <strong>${appleJuice} ml</strong>
+      </div>
+    </div>
+    <div class="spritz-card">
+      <h4>Opção 2 — Coca-Cola Diluída (50% + 50%)</h4>
+      <div class="spritz-formula-row">
+        <span>Coca-Cola</span>
+        <strong>${half} ml</strong>
+      </div>
+      <div class="spritz-formula-row">
+        <span>Água filtrada</span>
+        <strong>${vol - half} ml</strong>
+      </div>
+    </div>
+  `;
+}
+
+function renderBbqView() {
+  renderBbqTemps();
+  renderBbqSpritz();
+
+  const bbqGrid = $('#bbq-recipe-grid');
+  if (!bbqGrid) return;
+  const bbqRecipes = state.recipes.filter((r) => {
+    const blob = norm([r.title, r.subcategory, ...(r.tags || [])].join(' '));
+    return blob.includes('bbq') || blob.includes('churrasco') || blob.includes('defumad') || blob.includes('pit smoker');
+  });
+
+  bbqGrid.innerHTML = bbqRecipes.map((r) => buildRecipeCardHtml(r)).join('');
+}
+
 function switchView(viewName) {
   state.activeView = viewName;
+  const mainHero = $('#main-hero');
+  if (mainHero) mainHero.hidden = viewName === 'bbq';
+
   $('#view-catalog').hidden = viewName !== 'catalog';
+  $('#view-bbq').hidden = viewName !== 'bbq';
   $('#view-pantry').hidden = viewName !== 'pantry';
 
   $$('.desktop-nav .nav-link[data-view]').forEach((b) => b.classList.toggle('is-active', b.dataset.view === viewName));
   $$('.mobile-bottom-nav .mnav-btn[data-view]').forEach((b) => b.classList.toggle('is-active', b.dataset.view === viewName));
 
   if (viewName === 'pantry') renderPantryView();
+  if (viewName === 'bbq') renderBbqView();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1111,6 +1203,42 @@ function bindEvents() {
 
   $('#recipe-grid').addEventListener('click', handleGridClick);
   $('#pantry-grid').addEventListener('click', handleGridClick);
+  $('#bbq-recipe-grid').addEventListener('click', handleGridClick);
+
+  $('#brand-home').addEventListener('click', (e) => {
+    e.preventDefault();
+    switchView('catalog');
+  });
+
+  // Dedicated American BBQ Controls
+  $('#bbq-temp-filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-bbq-group]');
+    if (!btn) return;
+    bbqTempGroup = btn.dataset.bbqGroup;
+    $$('#bbq-temp-filters .pill-choice').forEach((p) => p.classList.toggle('is-active', p === btn));
+    renderBbqTemps();
+  });
+
+  $('#bbq-spritz-volumes').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-spritz-vol]');
+    if (!btn) return;
+    bbqSpritzVol = parseInt(btn.dataset.spritzVol, 10);
+    $$('#bbq-spritz-volumes .scale-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+    renderBbqSpritz();
+  });
+
+  $('#btn-bbq-discover').addEventListener('click', () => {
+    openDiscoverModal({
+      query: 'Receitas de American BBQ no pit smoker (cortes defumados, rubs, molhos e acompanhamentos)',
+      typeFilter: 'food'
+    });
+  });
+
+  $('#btn-bbq-wakelock').addEventListener('click', async () => {
+    await toggleWakeLock();
+    const btn = $('#btn-bbq-wakelock');
+    btn.textContent = state.wakeLockSentinel ? 'Tela ligada no Pit ✓' : 'Manter tela ligada no Pit';
+  });
 
   // Pantry Chips
   $('#pantry-chips').addEventListener('click', (e) => {
@@ -1342,13 +1470,10 @@ async function init() {
   updateSyncBanner();
   renderCatalog();
 
-  // Deep-link handling (?import=1 from Apple Shortcuts, or #receita=<id>)
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('import') === '1') {
-    openNotesModal('paste');
-  }
-
-  if (window.location.hash.startsWith('#receita=')) {
+  // Deep-link handling (#bbq or #receita=<id>)
+  if (window.location.hash === '#bbq') {
+    switchView('bbq');
+  } else if (window.location.hash.startsWith('#receita=')) {
     const id = decodeURIComponent(window.location.hash.replace('#receita=', ''));
     if (state.recipes.some((r) => r.id === id)) {
       openRecipeDetail(id);
