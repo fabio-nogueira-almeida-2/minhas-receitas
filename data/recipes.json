@@ -1,8 +1,8 @@
 {
   "sourceUrl": "https://www.icloud.com/notes/0b0gbmq7WPiv1X6_Y3_APDFXA",
-  "sourceName": "Pasta 'Receitas' — Apple Notes",
+  "sourceName": "Pasta 'Receitas' — Apple Notes & Lembretes",
   "owner": "Fábio Nogueira",
-  "lastSynced": "2026-12-13T12:00:00Z",
+  "lastSynced": "2026-12-13T13:17:00Z",
   "isSampleData": true,
   "recipes": [
     {
@@ -50,7 +50,7 @@
       "subcategory": "Sours & Cítricos",
       "baseSpirit": "Gin",
       "flavorProfile": ["cítrico", "refrescante", "aromático", "equilibrado"],
-      "description": "Um gin sour elegante e vibrante criado por Dale DeGroff, onde os dashes de Angostura trazem complexidade especiada ao limão siciliano.",
+      "description": "Gin sour elegante e vibrante onde os dashes de Angostura trazem complexidade especiada ao limão siciliano.",
       "prepTime": "4 min",
       "servings": 1,
       "servingLabel": "dose",
@@ -116,7 +116,7 @@
         "Encha uma taça balão até a borda com cubos grandes de gelo e gire com a colher bailarina para gelar o vidro.",
         "Descarte o excesso de água derretida do fundo da taça.",
         "Adicione o gin e as bagas de zimbro levemente pressionadas.",
-        "Despeje a água tônica lentamente pela lateral inclinada da taça (ou pela haste da colher) para preservar o gás.",
+        "Despeje a água tônica lentamente pela lateral inclinada da taça para preservar o gás.",
         "Bata suavemente o ramo de alecrim entre as mãos para despertar o aroma e finalize com a rodela de limão siciliano."
       ],
       "tips": "Quanto mais gelo na taça, menos ele derrete e mais tempo o drink permanece borbulhante."
@@ -128,7 +128,7 @@
       "subcategory": "Brasileiros & Autorais",
       "baseSpirit": "Vodka",
       "flavorProfile": ["cítrico", "picante", "cremoso", "refrescante"],
-      "description": "O queridinho brasileiro na caneca de cobre, unindo acidez fresca de limão tahiti, toque picante de gengibre e espuma aveludada.",
+      "description": "Na caneca de cobre, unindo acidez fresca de limão tahiti, toque picante de gengibre e espuma aveludada.",
       "prepTime": "5 min",
       "servings": 1,
       "servingLabel": "dose",
@@ -159,7 +159,7 @@
         "Cubra generosamente com a espuma de gengibre usando sifão ou colher.",
         "Decore com um gomo de limão tahiti e um raminho de hortelã fresca."
       ],
-      "tips": "Sem sifão em casa? Bata 100 ml de xarope de gengibre, 40 ml de suco de limão e 1 clara pasteurizada (ou 2 colheres de emulsificante) com mixer até formar espuma firme."
+      "tips": "Sem sifão em casa? Bata 100 ml de xarope de gengibre, 40 ml de suco de limão e 1 clara pasteurizada com mixer até formar espuma firme."
     },
     {
       "id": "espresso-martini",
@@ -168,12 +168,12 @@
       "subcategory": "Café & Digestivos",
       "baseSpirit": "Vodka",
       "flavorProfile": ["café", "aveludado", "doce-amargo", "intenso"],
-      "description": "Coquetel sofisticado para abrir a noite ou acompanhar sobremesas, com crema espessa e aroma intenso de espresso recém-extraído.",
+      "description": "Coquetel sofisticado para abrir a noite ou acompanhar sobremesas, com crema espessa e aroma intenso de espresso.",
       "prepTime": "4 min",
       "servings": 1,
       "servingLabel": "dose",
       "difficulty": "Fácil",
-      "tags": ["Vodka", "Café", "Digestivo", "Clássico Moderno"],
+      "tags": ["Vodka", "Café", "Digestivo", "Clássico"],
       "image": "./assets/images/espresso-martini.jpg",
       "cocktailDbQuery": "Espresso Martini",
       "visual": {
@@ -194,11 +194,11 @@
       "steps": [
         "Extraia o espresso na hora e deixe esfriar por 1 minuto para não derreter gelo em excesso.",
         "Coloque a vodka, o licor de café, o xarope simples e o espresso na coqueteleira com bastante gelo.",
-        "Bata com muita energia por 18 segundos — esse vigor é o segredo da crema espessa.",
+        "Bata com energia por 18 segundos — esse vigor cria a crema espessa.",
         "Faça dupla coagem para uma taça Coupe previamente gelada.",
         "Apoie delicadamente 3 grãos de café no centro da espuma."
       ],
-      "tips": "Uma pitada minúscula de flor de sal na coqueteleira realça ainda mais as notas de chocolate do café."
+      "tips": "Uma pitada minúscula de flor de sal na coqueteleira realça as notas de chocolate do café."
     },
     {
       "id": "caipirinha-rapadura",
@@ -207,7 +207,7 @@
       "subcategory": "Brasileiros & Autorais",
       "baseSpirit": "Cachaça",
       "flavorProfile": ["cítrico", "brasileiro", "doce-equilibrado", "refrescante"],
-      "description": "Clássico brasileiro elevado com cachaça branca artesanal e xarope de rapadura no lugar do açúcar refinado, trazendo notas carameladas.",
+      "description": "Clássico brasileiro elevado com cachaça artesanal e xarope de rapadura no lugar do açúcar refinado, trazendo notas carameladas.",
       "prepTime": "4 min",
       "servings": 1,
       "servingLabel": "dose",
@@ -230,114 +230,487 @@
         { "amount": 6, "unit": "cubos", "item": "Gelo filtrado" }
       ],
       "steps": [
-        "Corte as pontas do limão, parta em 4 gomos e retire cuidadosamente a fibra branca central para evitar amargor.",
+        "Corte as pontas do limão, parta em 4 gomos e retire a fibra branca central para evitar amargor.",
         "Coloque os gomos no copo Rocks com a polpa voltada para cima e adicione o xarope de rapadura.",
-        "Macere com firmeza porém sem esmagar a casca excessivamente — apenas o suficiente para extrair o suco.",
-        "Adicione a cachaça e encha o copo com cubos de gelo.",
-        "Mexa bem com a colher bailarina (ou passe rapidamente para uma coqueteleira por 5 segundos) e sirva imediatamente."
+        "Macere com firmeza porém sem esmagar excessivamente a casca.",
+        "Adicione a cachaça, encha o copo com gelo e mexa bem antes de servir."
       ],
-      "tips": "Este drink demonstra o modo de ilustração editorial automática e busca de foto de referência ao vivo quando você importa novas notas do Apple Notes."
+      "tips": "Envie suas notas de drinks do Apple Notes para substituir ou somar com este cardápio inicial."
     },
+
     {
-      "id": "risoto-cogumelos-trufado",
-      "title": "Risoto de Cogumelos Trufado",
+      "id": "phillysteak-gorgonzola",
+      "title": "Phillysteak Gorgonzola (Lanche)",
       "category": "food",
-      "subcategory": "Pratos Principais",
-      "flavorProfile": ["cremoso", "umami", "aromático", "conforto"],
-      "description": "Arroz arbóreo al dente envolvido em caldo quente, shiitake e shimeji dourados na manteiga com tomilho e finalização de parmesão e azeite trufado.",
-      "prepTime": "35 min",
-      "servings": 2,
-      "servingLabel": "porções",
-      "difficulty": "Médio",
-      "tags": ["Italiano", "Cogumelos", "Vegetariano", "Jantar"],
-      "image": "./assets/images/risoto-cogumelos.jpg",
-      "ingredients": [
-        { "amount": 180, "unit": "g", "item": "Arroz arbóreo ou carnaroli" },
-        { "amount": 250, "unit": "g", "item": "Mix de cogumelos frescos (shiitake e shimeji)" },
-        { "amount": 800, "unit": "ml", "item": "Caldo de legumes caseiro bem quente" },
-        { "amount": 100, "unit": "ml", "item": "Vinho branco seco" },
-        { "amount": 1, "unit": "un", "item": "Cebola pequena bem picada" },
-        { "amount": 50, "unit": "g", "item": "Queijo parmesão ralado na hora" },
-        { "amount": 40, "unit": "g", "item": "Manteiga gelada sem sal", "note": "dividida em 2 etapas" },
-        { "amount": 1, "unit": "colher de chá", "item": "Azeite trufado", "note": "para finalizar fora do fogo" },
-        { "amount": 2, "unit": "ramos", "item": "Tomilho fresco, sal e pimenta-do-reino" }
-      ],
-      "steps": [
-        "Mantenha o caldo de legumes aquecendo em fogo baixo em uma panela ao lado.",
-        "Salteie os cogumelos em frigideira bem quente com metade da manteiga e tomilho por 5 min até dourar; tempere com sal no final e reserve.",
-        "Na panela do risoto, refogue a cebola em um fio de azeite por 3 min sem deixar escurecer.",
-        "Adicione o arroz arbóreo e toste por 2 min mexendo sempre até os grãos ficarem translúcidos nas bordas.",
-        "Deglaceie com o vinho branco seco e mexa até o álcool evaporar completamente.",
-        "Vá adicionando o caldo quente concha por concha por cerca de 16 min, mexendo com frequência até o arroz ficar al dente e cremoso.",
-        "Desligue o fogo, incorpore a manteiga gelada restante, o parmesão ralado e metade dos cogumelos (mantecatura). Deixe descansar 1 min.",
-        "Sirva nos pratos fundos com o restante dos cogumelos dourados por cima, lascas de parmesão e gotas de azeite trufado."
-      ],
-      "tips": "Nunca lave o arroz do risoto — o amido natural dos grãos é o que cria a cremosidade perfeita."
-    },
-    {
-      "id": "ceviche-classico",
-      "title": "Ceviche Clássico de Peixe Branco",
-      "category": "food",
-      "subcategory": "Entradas & Petiscos",
-      "flavorProfile": ["cítrico", "fresco", "picante", "leve"],
-      "description": "Cubos frescos de peixe branco marinados rapidamente no limão com cebola roxa crocante, coentro, pimenta dedo-de-moça e milho tostado.",
-      "prepTime": "20 min",
-      "servings": 2,
-      "servingLabel": "porções",
-      "difficulty": "Fácil",
-      "tags": ["Peixe", "Entrada", "Refrescante", "Sem Glúten"],
-      "image": "./assets/images/ceviche-classico.jpg",
-      "ingredients": [
-        { "amount": 350, "unit": "g", "item": "Filé de peixe branco bem fresco (robalo, linguado ou saint peter)" },
-        { "amount": 4, "unit": "un", "item": "Limões tahiti (suco coado)" },
-        { "amount": 0.5, "unit": "un", "item": "Cebola roxa fatiada bem fina" },
-        { "amount": 0.5, "unit": "un", "item": "Pimenta dedo-de-moça sem sementes, fatiada fina" },
-        { "amount": 3, "unit": "colheres", "item": "Folhas de coentro fresco" },
-        { "amount": 40, "unit": "g", "item": "Milho espanhol tostado (cancha) ou batata-doce cozida" },
-        { "amount": 1, "unit": "colher de chá", "item": "Sal marinho e fio de azeite extravirgem" }
-      ],
-      "steps": [
-        "Deixe a cebola roxa fatiada de molho em água com gelo por 10 min para perder a ardência e ficar super crocante; escorra bem.",
-        "Corte o peixe bem gelado em cubos uniformes de cerca de 1,5 cm e coloque em uma tigela fria.",
-        "Tempere primeiro o peixe com o sal marinho e misture suavemente para abrir os poros.",
-        "Adicione o suco de limão recém-espremido (sem espremer até o bagaço para não amargar) junto com um cubo de gelo para manter tudo gelado.",
-        "Deixe marinar por 8 min (ou até 12 min se preferir mais curado), junte a cebola roxa, a pimenta dedo-de-moça e o coentro.",
-        "Sirva imediatamente em pratos fundos com bastante caldo (leche de tigre) e finalize com o milho tostado."
-      ],
-      "tips": "Harmoniza perfeitamente com um Fitzgerald bem gelado ou Gin Tônica Botânico."
-    },
-    {
-      "id": "penne-alla-vodka",
-      "title": "Penne alla Vodka Cremoso",
-      "category": "food",
-      "subcategory": "Massas & Conforto",
-      "flavorProfile": ["cremoso", "tomate", "levemente picante", "conforto"],
-      "description": "Massa al dente envolvida em molho rosê aveludado de tomate pelado, toque de vodka que realça o sabor, parmesão e manjericão fresco.",
+      "subcategory": "Pratos",
+      "flavorProfile": ["suculento", "cremoso", "queijo", "conforto"],
+      "description": "Lanche generoso na baguete crocante com tiras finas de carne seladas em fogo alto, cebola caramelizada e creme de gorgonzola derretido.",
       "prepTime": "25 min",
       "servings": 2,
-      "servingLabel": "porções",
+      "servingLabel": "lanches",
       "difficulty": "Fácil",
-      "tags": ["Massa", "Italiano", "Rápido", "Jantar"],
-      "image": "./assets/images/penne-vodka.jpg",
+      "tags": ["Pratos", "Lanche", "Carnes", "Lembretes"],
+      "image": "./assets/images/phillysteak-gorgonzola.jpg",
       "ingredients": [
-        { "amount": 220, "unit": "g", "item": "Macarrão penne rigate" },
-        { "amount": 1, "unit": "lata", "item": "Tomate pelado italiano (400g) amassado" },
-        { "amount": 60, "unit": "ml", "item": "Vodka" },
-        { "amount": 120, "unit": "ml", "item": "Creme de leite fresco" },
-        { "amount": 2, "unit": "dentes", "item": "Alho picado fino e 1/2 cebola picada" },
-        { "amount": 40, "unit": "g", "item": "Parmesão ralado + folhas de manjericão fresco" },
-        { "amount": 1, "unit": "pitada", "item": "Pimenta calabresa seca, azeite e sal" }
+        { "amount": 350, "unit": "g", "item": "Contrafilé, ancho ou alcatra fatiada bem fina" },
+        { "amount": 2, "unit": "un", "item": "Baguetes ou pães ciabatta" },
+        { "amount": 1, "unit": "un", "item": "Cebola grande fatiada em meias-luas" },
+        { "amount": 100, "unit": "g", "item": "Queijo gorgonzola picado" },
+        { "amount": 80, "unit": "ml", "item": "Creme de leite fresco" },
+        { "amount": 1, "unit": "colher de sopa", "item": "Manteiga, molho inglês, sal e pimenta-do-reino" }
       ],
       "steps": [
-        "Cozinhe o penne em água abundante bem salgada até ficar 1 minuto antes do ponto al dente; reserve 1 xícara da água do cozimento.",
-        "Em uma frigideira larga, refogue a cebola no azeite por 4 min em fogo médio; junte o alho e a pimenta calabresa por 1 min.",
-        "Despeje a vodka com cuidado e deixe reduzir por 2 min para evaporar o álcool e concentrar os aromas.",
-        "Acrescente os tomates pelados amassados e cozinhe por 10 min em fogo brando até encorpar.",
-        "Abaixe o fogo, misture o creme de leite fresco e acerte o sal.",
-        "Transfira o penne diretamente para o molho com um pouco da água do cozimento e o parmesão, mexendo por 1 min até emulsificar.",
-        "Sirva imediatamente com manjericão fresco e mais parmesão por cima."
+        "Refogue a cebola na manteiga em fogo médio-baixo por 12 min até ficar macia e caramelizada; reserve.",
+        "Em uma panelinha, aqueça o creme de leite em fogo baixo e derreta o gorgonzola mexendo até virar um creme liso.",
+        "Na mesma chapa ou frigideira bem quente, sele as tiras de carne rapidamente por 2 min com sal, pimenta e um fio de molho inglês.",
+        "Abra os pães, dê uma leve tostada na manteiga, monte com a carne, a cebola caramelizada e regue generosamente com o creme de gorgonzola."
       ],
-      "tips": "A água rica em amido do cozimento da massa é o segredo para o molho grudar perfeitamente no penne."
+      "tips": "Deixar a carne 20 min no freezer antes de cortar facilita fazer fatias super fininhas."
+    },
+    {
+      "id": "carne-seca-na-moranga",
+      "title": "Carne Seca na Moranga",
+      "category": "food",
+      "subcategory": "Pratos",
+      "flavorProfile": ["cremoso", "brasileiro", "conforto", "gratinado"],
+      "description": "Clássico brasileiro: abóbora moranga assada macia recheada com carne seca desfiada refogada, requeijão cremoso e topo gratinado.",
+      "prepTime": "1 h 20 min",
+      "servings": 6,
+      "servingLabel": "porções",
+      "difficulty": "Médio",
+      "tags": ["Pratos", "Brasileiro", "Carnes", "Lembretes"],
+      "image": "./assets/images/carne-seca-moranga.jpg",
+      "ingredients": [
+        { "amount": 1, "unit": "un", "item": "Abóbora moranga média (cerca de 2 kg)" },
+        { "amount": 600, "unit": "g", "item": "Carne seca dessalgada, cozida na pressão e desfiada" },
+        { "amount": 250, "unit": "g", "item": "Requeijão cremoso tipo Catupiry" },
+        { "amount": 1, "unit": "un", "item": "Cebola grande picada + 3 dentes de alho" },
+        { "amount": 2, "unit": "un", "item": "Tomates sem sementes picados" },
+        { "amount": 100, "unit": "ml", "item": "Creme de leite fresco + cheiro-verde e queijo ralado" }
+      ],
+      "steps": [
+        "Abra uma tampa no topo da moranga, retire todas as sementes, tempere por dentro com sal e azeite, envolva em papel-alumínio e asse a 200 °C por 45 min até ficar macia sem desmanchar.",
+        "Refogue a cebola e o alho no azeite ou manteiga de garrafa, junte a carne seca desfiada e os tomates e cozinhe por 8 min.",
+        "Desligue o fogo, misture o creme de leite, metade do requeijão e o cheiro-verde.",
+        "Passe o restante do requeijão nas paredes internas da moranga, preencha com o refogado de carne seca, cubra com mais requeijão e parmesão e leve ao forno por 15 min para gratinar."
+      ],
+      "tips": "Sirva raspando a polpa assada da própria moranga junto com cada colherada do recheio."
+    },
+    {
+      "id": "ratatouille",
+      "title": "Ratatouille",
+      "category": "food",
+      "subcategory": "Pratos",
+      "flavorProfile": ["aromático", "vegetariano", "mediterrâneo", "ervas"],
+      "description": "Legumes fatiados em espiral assados lentamente sobre molho rústico de tomate com ervas frescas, alho e azeite extravirgem.",
+      "prepTime": "55 min",
+      "servings": 4,
+      "servingLabel": "porções",
+      "difficulty": "Médio",
+      "tags": ["Pratos", "Vegetariano", "Forno", "Lembretes"],
+      "image": "./assets/images/ratatouille.jpg",
+      "ingredients": [
+        { "amount": 1, "unit": "un", "item": "Abobrinha italiana fatiada em rodelas finas" },
+        { "amount": 1, "unit": "un", "item": "Berinjela média fatiada em rodelas finas" },
+        { "amount": 3, "unit": "un", "item": "Tomates firmes em rodelas + 1 pimentão amarelo (opcional)" },
+        { "amount": 300, "unit": "g", "item": "Molho de tomate pelado temperado com alho e cebola" },
+        { "amount": 3, "unit": "colheres de sopa", "item": "Azeite extravirgem, tomilho, alecrim, sal e pimenta" }
+      ],
+      "steps": [
+        "Espalhe o molho de tomate bem temperado no fundo de um refratário redondo.",
+        "Alterne as fatias de berinjela, abobrinha e tomate montando uma espiral bem firme sobre o molho.",
+        "Regue com azeite, salpique sal, pimenta-do-reino e folhas de tomilho fresco.",
+        "Cubra com papel-manteiga e asse a 190 °C por 35 min; retire o papel e asse mais 10 min para dourar levemente as bordas."
+      ],
+      "tips": "Fica delicioso tanto como prato principal com pão italiano quanto acompanhando carnes assadas."
+    },
+    {
+      "id": "carne-defumada",
+      "title": "Carne Defumada",
+      "category": "food",
+      "subcategory": "Pratos",
+      "flavorProfile": ["defumado", "suculento", "intenso", "churrasco"],
+      "description": "Corte bovino preparado em baixa temperatura com dry rub de especiarias e aroma defumado, resultando em crosta saborosa e interior desmanchando.",
+      "prepTime": "3 h",
+      "servings": 6,
+      "servingLabel": "porções",
+      "difficulty": "Médio",
+      "tags": ["Pratos", "Carnes", "Churrasco", "Lembretes"],
+      "image": "",
+      "ingredients": [
+        { "amount": 1.5, "unit": "kg", "item": "Peito bovino (brisket), cupim ou costela" },
+        { "amount": 2, "unit": "colheres de sopa", "item": "Sal grosso fino ou parrilha + pimenta-do-reino moída grossa" },
+        { "amount": 1, "unit": "colher de sopa", "item": "Páprica defumada" },
+        { "amount": 1, "unit": "colher de chá", "item": "Alho em pó, cebola em pó e açúcar mascavo" },
+        { "amount": 1, "unit": "colher de sopa", "item": "Mostarda amarela (para aderir o tempero)" }
+      ],
+      "steps": [
+        "Pincele uma camada fina de mostarda em toda a peça e cubra uniformemente com a mistura seca de sal, pimenta, páprica e especiarias.",
+        "Leve ao defumador ou churrasqueira com lenha frutífera (ou forno baixo com toque de fumaça líquida) a 110–120 °C por 2 h até formar crosta (bark).",
+        "Embrulhe firmemente em papel butcher ou papel-alumínio com um pouco de caldo/manteiga e mantenha assando até ficar extremamente macia.",
+        "Deixe descansar embalada por 20 min antes de fatiar contra as fibras."
+      ],
+      "tips": "O descanso final é fundamental para redistribuir os sucos e manter a carne suculenta."
+    },
+    {
+      "id": "legumes-recheados",
+      "title": "Legumes Recheados",
+      "category": "food",
+      "subcategory": "Pratos",
+      "flavorProfile": ["gratinado", "aromático", "caseiro", "conforto"],
+      "description": "Abobrinha, berinjela ou pimentão assados com recheio bem temperado de carne moída (ou cogumelos e ricota) e crosta de parmesão.",
+      "prepTime": "45 min",
+      "servings": 4,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": ["Pratos", "Forno", "Versátil", "Lembretes"],
+      "image": "",
+      "ingredients": [
+        { "amount": 4, "unit": "un", "item": "Legumes à escolha (abobrinhas, pimentões ou berinjelas)" },
+        { "amount": 400, "unit": "g", "item": "Carne moída (patinho) ou mix de cogumelos picados" },
+        { "amount": 1, "unit": "un", "item": "Cebola picada + 2 dentes de alho" },
+        { "amount": 150, "unit": "g", "item": "Molho de tomate rústico" },
+        { "amount": 100, "unit": "g", "item": "Queijo muçarela e parmesão ralado + ervas frescas" }
+      ],
+      "steps": [
+        "Corte os legumes ao meio no comprimento (ou retire a tampa dos pimentões) e cave o miolo com uma colher; pique a polpa retirada.",
+        "Refogue cebola, alho, a carne moída e a polpa picada dos legumes por 8 min; junte o molho de tomate, sal, pimenta e ervas.",
+        "Disponha os legumes em uma assadeira untada com azeite, preencha generosamente com o recheio e cubra com os queijos.",
+        "Asse a 200 °C por 25 min até os legumes ficarem macios e o queijo bem dourado."
+      ],
+      "tips": "Dê uma pré-assada de 10 min nos legumes só com azeite e sal antes de rechear para ficarem no ponto perfeito."
+    },
+    {
+      "id": "rocambole-de-carne",
+      "title": "Rocambole de Carne",
+      "category": "food",
+      "subcategory": "Pratos",
+      "flavorProfile": ["suculento", "caseiro", "queijo", "forno"],
+      "description": "Carne moída bem temperada enrolada com presunto, queijo derretido e fatias de bacon douradas por fora.",
+      "prepTime": "55 min",
+      "servings": 6,
+      "servingLabel": "porções",
+      "difficulty": "Médio",
+      "tags": ["Pratos", "Carnes", "Forno", "Lembretes"],
+      "image": "",
+      "ingredients": [
+        { "amount": 800, "unit": "g", "item": "Carne moída (acém ou patinho com leve gordura)" },
+        { "amount": 1, "unit": "un", "item": "Ovo + 3 colheres de sopa de farinha de rosca ou aveia" },
+        { "amount": 150, "unit": "g", "item": "Queijo muçarela ou provolone fatiado" },
+        { "amount": 150, "unit": "g", "item": "Presunto ou peito de peru fatiado" },
+        { "amount": 150, "unit": "g", "item": "Bacon em fatias finas (para envolver)" },
+        { "amount": 1, "unit": "un", "item": "Cebola ralada, alho, cheiro-verde, sal e páprica" }
+      ],
+      "steps": [
+        "Misture bem a carne moída com o ovo, farinha de rosca, cebola, alho, cheiro-verde e temperos até dar liga.",
+        "Abra a carne em formato de retângulo (1,5 cm de altura) sobre plástico-filme ou papel-alumínio.",
+        "Distribua o presunto e o queijo deixando 2 cm livres nas bordas e enrole apertando delicadamente com ajuda do plástico.",
+        "Cubra o rocambole com as fatias de bacon, envolva em papel-alumínio e asse a 200 °C por 30 min; abra o papel e asse mais 15 min para dourar."
+      ],
+      "tips": "Aguarde 10 min fora do forno antes de fatiar para o queijo ficar cremoso sem escorrer tudo."
+    },
+    {
+      "id": "salpicao",
+      "title": "Salpicão",
+      "category": "food",
+      "subcategory": "Pratos",
+      "flavorProfile": ["cremoso", "crocante", "fresco", "brasileiro"],
+      "description": "Frango desfiado temperado misturado com legumes crocantes, maçã verde, molho cremoso de maionese com toque cítrico e batata palha.",
+      "prepTime": "25 min",
+      "servings": 6,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": ["Pratos", "Frango", "Fresco", "Lembretes"],
+      "image": "",
+      "ingredients": [
+        { "amount": 500, "unit": "g", "item": "Peito de frango cozido e desfiado" },
+        { "amount": 1, "unit": "un", "item": "Cenoura ralada grossa" },
+        { "amount": 2, "unit": "talos", "item": "Salsão (aipo) picado bem fininho" },
+        { "amount": 1, "unit": "un", "item": "Maçã verde em cubinhos (com gotas de limão)" },
+        { "amount": 1, "unit": "lata", "item": "Milho verde escorrido + uvas-passas a gosto" },
+        { "amount": 180, "unit": "g", "item": "Maionese + 2 colheres de creme de leite ou iogurte natural" },
+        { "amount": 150, "unit": "g", "item": "Batata palha extrafina (colocar só na hora de servir)" }
+      ],
+      "steps": [
+        "Tempere o frango desfiado com um fio de azeite, sal, pimenta-do-reino e cheiro-verde picado.",
+        "Em uma tigela grande, junte o frango, a cenoura ralada, o salsão, a maçã verde e o milho.",
+        "Misture a maionese com o creme de leite e suco de meio limão e envolva todos os ingredientes até ficar cremoso.",
+        "Leve à geladeira por 30 min e cubra com bastante batata palha crocante na hora de servir."
+      ],
+      "tips": "Usar metade maionese e metade iogurte natural ou creme de leite deixa o salpicão mais leve e equilibrado."
+    },
+
+    {
+      "id": "carpaccio",
+      "title": "Carpaccio",
+      "category": "food",
+      "subcategory": "Entradinhas",
+      "flavorProfile": ["fresco", "elegante", "cítrico", "petisco"],
+      "description": "Lâminas finíssimas de carne com molho clássico de mostarda, limão e azeite, finalizadas com rúcula baby, alcaparras e lascas de parmesão.",
+      "prepTime": "12 min",
+      "servings": 2,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": ["Entradinhas", "Italiano", "Rápido", "Lembretes"],
+      "image": "./assets/images/carpaccio.jpg",
+      "ingredients": [
+        { "amount": 200, "unit": "g", "item": "Lâminas de carpaccio bovino (lagarto ou filé mignon)" },
+        { "amount": 3, "unit": "colheres de sopa", "item": "Azeite extravirgem" },
+        { "amount": 1, "unit": "colher de sopa", "item": "Suco de limão siciliano" },
+        { "amount": 1, "unit": "colher de chá", "item": "Mostarda Dijon + molho inglês" },
+        { "amount": 40, "unit": "g", "item": "Lascas de queijo parmesão" },
+        { "amount": 1, "unit": "punhado", "item": "Rúcula baby, alcaparras, sal e pimenta-do-reino" }
+      ],
+      "steps": [
+        "Arrume as lâminas de carpaccio bem geladas em um prato grande sem sobrepor demais.",
+        "Bata em um potinho o azeite, o limão, a mostarda Dijon, gotas de molho inglês, sal e pimenta até emulsionar.",
+        "Regue o carpaccio com o molho, espalhe as alcaparras, as folhas de rúcula e as lascas de parmesão.",
+        "Sirva imediatamente acompanhado de torradinhas crocantes."
+      ],
+      "tips": "Harmoniza perfeitamente com Negroni, Gin Tônica Botânico ou um vinho branco seco."
+    },
+    {
+      "id": "pao-de-pita",
+      "title": "Pão de Pita",
+      "category": "food",
+      "subcategory": "Entradinhas",
+      "flavorProfile": ["macio", "artesanal", "pão", "petisco"],
+      "description": "Pão sírio/pita caseiro fofinho feito na frigideira bem quente (ou forno), inflando perfeitamente para abrir e rechear ou servir com pastas.",
+      "prepTime": "45 min",
+      "servings": 6,
+      "servingLabel": "pães",
+      "difficulty": "Médio",
+      "tags": ["Entradinhas", "Pães", "Caseiro", "Lembretes"],
+      "image": "",
+      "ingredients": [
+        { "amount": 300, "unit": "g", "item": "Farinha de trigo" },
+        { "amount": 180, "unit": "ml", "item": "Água morna" },
+        { "amount": 5, "unit": "g", "item": "Fermento biológico seco (½ sachê)" },
+        { "amount": 1, "unit": "colher de sopa", "item": "Azeite de oliva" },
+        { "amount": 1, "unit": "colher de chá", "item": "Sal + ½ colher de chá de açúcar" }
+      ],
+      "steps": [
+        "Misture a água morna, o fermento e o açúcar e aguarde 5 min até espumar.",
+        "Junte a farinha, o sal e o azeite e sove por 6 min até obter massa lisa e macia; deixe descansar coberta por 30 min.",
+        "Divida em 6 bolinhas e abra cada uma com rolo em discos finos (cerca de 3 mm).",
+        "Aqueça bem uma frigideira antiaderente ou de ferro (sem óleo) e asse cada disco por ~1 min de cada lado até inflar e dourar em pontinhos."
+      ],
+      "tips": "Mantenha os pães prontos embrulhados em um pano limpo para ficarem macios. Ótimo com homus, coalhada seca ou carpaccio."
+    },
+    {
+      "id": "batata-frita",
+      "title": "Batata Frita Crocante",
+      "category": "food",
+      "subcategory": "Entradinhas",
+      "flavorProfile": ["crocante", "dourado", "petisco", "clássico"],
+      "description": "Batata frita sequinha e crocante por fora, macia por dentro, usando a técnica da dupla fritura (ou airfryer) com sal e alecrim.",
+      "prepTime": "30 min",
+      "servings": 3,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": ["Entradinhas", "Petisco", "Clássico", "Lembretes"],
+      "image": "",
+      "ingredients": [
+        { "amount": 600, "unit": "g", "item": "Batata Asterix (casca rosada, ideal para fritar)" },
+        { "amount": 1, "unit": "l", "item": "Óleo vegetal para imersão" },
+        { "amount": 1, "unit": "colher de chá", "item": "Sal fino + páprica ou alecrim fresco (opcional)" }
+      ],
+      "steps": [
+        "Corte as batatas em palitos uniformes, lave em água fria para retirar o excesso de amido e deixe de molho por 15 min; seque muito bem em pano limpo.",
+        "Primeira fritura: frite em óleo médio (150 °C) por 5 min apenas para cozinhar por dentro sem dourar; escorra e deixe descansar 5 min.",
+        "Segunda fritura: aqueça o óleo a 185 °C e frite por mais 2–3 min até ficarem bem douradas e crocantes.",
+        "Escorra em grade ou papel-toalha e salgue imediatamente enquanto estão quentes."
+      ],
+      "tips": "A batata Asterix tem menos água que a inglesa comum e garante muito mais crocância."
+    },
+    {
+      "id": "bolinho-porco-agridoce",
+      "title": "Bolinho de Carne de Porco Agridoce",
+      "category": "food",
+      "subcategory": "Entradinhas",
+      "flavorProfile": ["agridoce", "crocante", "aromático", "petisco"],
+      "description": "Bolinhos suculentos de lombo ou pernil suíno com gengibre e cebolinha, glaceados em molho agridoce brilhante de shoyu, mel e limão.",
+      "prepTime": "30 min",
+      "servings": 4,
+      "servingLabel": "porções",
+      "difficulty": "Médio",
+      "tags": ["Entradinhas", "Suíno", "Agridoce", "Lembretes"],
+      "image": "",
+      "ingredients": [
+        { "amount": 400, "unit": "g", "item": "Carne suína moída (pernil ou copa-lombo)" },
+        { "amount": 1, "unit": "colher de chá", "item": "Gengibre fresco ralado + 2 dentes de alho" },
+        { "amount": 3, "unit": "colheres de sopa", "item": "Cebolinha picada + 1 ovo + 3 colheres de farinha panko" },
+        { "amount": 3, "unit": "colheres de sopa", "item": "Molho shoyu + 2 colheres de mel (ou açúcar mascavo)" },
+        { "amount": 2, "unit": "colheres de sopa", "item": "Vinagre de arroz ou suco de limão + gergelim torrado" }
+      ],
+      "steps": [
+        "Misture a carne suína, gengibre, alho, cebolinha, ovo, panko, sal e pimenta; modele bolinhos do tamanho de uma noz.",
+        "Doure os bolinhos em frigideira com fio de óleo (ou airfryer a 200 °C por 12 min) até ficarem cozidos e corados.",
+        "Misture o shoyu, mel e vinagre/limão na frigideira em fogo baixo por 2 min até reduzir levemente e ficar brilhante.",
+        "Envolva os bolinhos no glaze agridoce e finalize com gergelim torrado e cebolinha."
+      ],
+      "tips": "Fica sensacional servido em palitinhos acompanhando Moscow Mule ou Caipirinha."
+    },
+    {
+      "id": "coleslaw",
+      "title": "Coleslaw",
+      "category": "food",
+      "subcategory": "Entradinhas",
+      "flavorProfile": ["crocante", "cremoso", "refrescante", "agridoce"],
+      "description": "Salada americana super crocante de repolho verde, roxo e cenoura envolvidos em molho cremoso levemente ácido.",
+      "prepTime": "15 min",
+      "servings": 4,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": ["Entradinhas", "Salada", "Rápido", "Lembretes"],
+      "image": "",
+      "ingredients": [
+        { "amount": 250, "unit": "g", "item": "Repolho verde fatiado bem fininho" },
+        { "amount": 150, "unit": "g", "item": "Repolho roxo fatiado bem fininho" },
+        { "amount": 1, "unit": "un", "item": "Cenoura ralada" },
+        { "amount": 4, "unit": "colheres de sopa", "item": "Maionese + 2 colheres de iogurte natural ou creme de leite" },
+        { "amount": 1, "unit": "colher de sopa", "item": "Vinagre de maçã + 1 colher de chá de mostarda + 1 colher de chá de mel" }
+      ],
+      "steps": [
+        "Misture em uma tigelinha a maionese, o iogurte, o vinagre de maçã, a mostarda, o mel, sal e pimenta-do-reino.",
+        "Em uma saladeira, junte os repolhos fatiados finos e a cenoura ralada.",
+        "Envolva com o molho e leve à geladeira por pelo menos 20 min antes de servir para apurar o sabor."
+      ],
+      "tips": "Acompanhamento clássico para o Phillysteak Gorgonzola e a Carne Defumada."
+    },
+    {
+      "id": "milho-na-manteiga",
+      "title": "Milho Grelhado na Manteiga Temperada",
+      "category": "food",
+      "subcategory": "Entradinhas",
+      "flavorProfile": ["amanteigado", "tostado", "defumado", "petisco"],
+      "description": "Espigas de milho douradas na grelha ou frigideira, pinceladas com manteiga de páprica defumada, limão e parmesão.",
+      "prepTime": "18 min",
+      "servings": 4,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": ["Entradinhas", "Rápido", "Vegetariano", "Lembretes"],
+      "image": "",
+      "ingredients": [
+        { "amount": 4, "unit": "un", "item": "Espigas de milho verde limpas (ou cortadas em rodelas grossas)" },
+        { "amount": 50, "unit": "g", "item": "Manteiga em ponto de pomada" },
+        { "amount": 1, "unit": "colher de chá", "item": "Páprica defumada + sal marinho" },
+        { "amount": 30, "unit": "g", "item": "Queijo parmesão ralado fino + suco de ½ limão" }
+      ],
+      "steps": [
+        "Cozinhe as espigas em água fervente por 8 min e escorra bem.",
+        "Misture a manteiga com a páprica defumada e o sal.",
+        "Doure o milho na grelha ou frigideira bem quente por 4 min virando até criar marcas tostadas.",
+        "Pincele generosamente com a manteiga temperada, esprema limão e polvilhe parmesão ralado."
+      ],
+      "tips": "Cortar em 'costelinhas de milho' (quartos no comprimento) e fazer na airfryer por 12 min a 200 °C fica um petisco incrível."
+    },
+    {
+      "id": "pastel",
+      "title": "Pastel Sequinho de Feira",
+      "category": "food",
+      "subcategory": "Entradinhas",
+      "flavorProfile": ["crocante", "brasileiro", "petisco", "clássico"],
+      "description": "Pastéis crocantes e cheios de bolhinhas com recheios clássicos de queijo, carne bem temperada ou carne seca com catupiry.",
+      "prepTime": "20 min",
+      "servings": 10,
+      "servingLabel": "pastéis",
+      "difficulty": "Fácil",
+      "tags": ["Entradinhas", "Brasileiro", "Petisco", "Lembretes"],
+      "image": "",
+      "ingredients": [
+        { "amount": 1, "unit": "rolo", "item": "Massa fresca para pastel (500g)" },
+        { "amount": 300, "unit": "g", "item": "Recheio à escolha (queijo muçarela + orégano, ou carne moída seca refogada)" },
+        { "amount": 1, "unit": "l", "item": "Óleo vegetal para fritura em imersão" }
+      ],
+      "steps": [
+        "Corte a massa no tamanho desejado (médio ou mini para entradinha) e coloque o recheio frio no centro sem exagerar na umidade.",
+        "Umedeça levemente as bordas com água, dobre retirando o ar de dentro e aperte bem com um garfo.",
+        "Frite em óleo bem quente (180 °C) por 2 min virando até ficar dourado e cheio de bolhinhas.",
+        "Escorra em papel-toalha e sirva bem quentinho."
+      ],
+      "tips": "Se fizer massa caseira, 1 colher de sopa de cachaça na massa garante casquinha seca e crocante."
+    },
+    {
+      "id": "salada-grega",
+      "title": "Salada Grega",
+      "category": "food",
+      "subcategory": "Entradinhas",
+      "flavorProfile": ["fresco", "mediterrâneo", "cítrico", "leve"],
+      "description": "Combinação clássica mediterrânea de tomates maduros, pepino crocante, cebola roxa, azeitonas pretas, queijo feta e orégano no azeite.",
+      "prepTime": "10 min",
+      "servings": 3,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": ["Entradinhas", "Salada", "Vegetariano", "Lembretes"],
+      "image": "",
+      "ingredients": [
+        { "amount": 250, "unit": "g", "item": "Tomate-cereja ou tomate italiano em cubos grandes" },
+        { "amount": 1, "unit": "un", "item": "Pepino japonês em meias-luas" },
+        { "amount": 0.5, "unit": "un", "item": "Cebola roxa fatiada bem fina" },
+        { "amount": 120, "unit": "g", "item": "Queijo feta em cubos (ou queijo minas padrão temperado)" },
+        { "amount": 60, "unit": "g", "item": "Azeitonas pretas (Kalamata ou Azapa)" },
+        { "amount": 3, "unit": "colheres de sopa", "item": "Azeite extravirgem, suco de ½ limão, orégano seco e sal" }
+      ],
+      "steps": [
+        "Combine em uma travessa o tomate, o pepino, a cebola roxa e as azeitonas pretas.",
+        "Regue com o azeite extravirgem, o limão e ajuste o sal.",
+        "Disponha os cubos de queijo feta por cima e finalize com bastante orégano seco e mais um fio de azeite."
+      ],
+      "tips": "Sirva junto com o Pão de Pita quentinho para aproveitar o caldinho temperado do fundo da tigela."
+    },
+    {
+      "id": "torradinha",
+      "title": "Torradinha de Alho & Ervas",
+      "category": "food",
+      "subcategory": "Entradinhas",
+      "flavorProfile": ["crocante", "aromático", "rápido", "petisco"],
+      "description": "Fatias finas de pão italiano ou baguete assadas no azeite perfumado com alho, orégano e alecrim — base perfeita para pastas e carpaccio.",
+      "prepTime": "12 min",
+      "servings": 4,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": ["Entradinhas", "Rápido", "Petisco", "Lembretes"],
+      "image": "",
+      "ingredients": [
+        { "amount": 1, "unit": "un", "item": "Baguete ou pão italiano amanhecido fatiado fino" },
+        { "amount": 4, "unit": "colheres de sopa", "item": "Azeite extravirgem" },
+        { "amount": 1, "unit": "dente", "item": "Alho amassado (ou alho em pó)" },
+        { "amount": 1, "unit": "colher de chá", "item": "Orégano, alecrim picado e flor de sal" }
+      ],
+      "steps": [
+        "Misture o azeite com o alho amassado e as ervas.",
+        "Disponha as fatias de pão em uma assadeira e pincele os dois lados com o azeite temperado.",
+        "Asse em forno preaquecido a 190 °C por 8–10 min (ou airfryer a 180 °C por 5 min) até dourarem por igual."
+      ],
+      "tips": "Polvilhar um pouco de parmesão ralado antes de assar cria torradinhas irresistíveis para acompanhar drinks."
+    },
+    {
+      "id": "tortilha",
+      "title": "Tortilha Caseira (Tacos & Wraps)",
+      "category": "food",
+      "subcategory": "Entradinhas",
+      "flavorProfile": ["versátil", "caseiro", "macio", "petisco"],
+      "description": "Discos finos e maleáveis feitos em minutos na frigideira — perfeitos para tacos, quesadillas, wraps ou cortados em triângulos crocantes (nachos).",
+      "prepTime": "25 min",
+      "servings": 8,
+      "servingLabel": "tortilhas",
+      "difficulty": "Fácil",
+      "tags": ["Entradinhas", "Pães", "Versátil", "Lembretes"],
+      "image": "",
+      "ingredients": [
+        { "amount": 250, "unit": "g", "item": "Farinha de trigo" },
+        { "amount": 120, "unit": "ml", "item": "Água morna" },
+        { "amount": 3, "unit": "colheres de sopa", "item": "Azeite ou manteiga derretida" },
+        { "amount": 1, "unit": "colher de chá", "item": "Sal + ½ colher de chá de fermento químico" }
+      ],
+      "steps": [
+        "Misture a farinha, o sal e o fermento; adicione o azeite e a água morna aos poucos até formar uma massa lisa e macia.",
+        "Cubra e deixe descansar por 15 min para relaxar o glúten.",
+        "Divida em 8 bolinhas e abra bem fininhas com o rolo.",
+        "Asse cada tortilha em frigideira seca bem quente por 40 segundos de cada lado até surgirem bolhas douradas."
+      ],
+      "tips": "Para transformar em nachos crocantes, corte em triângulos, pincele azeite e sal e asse por 6 min."
     }
   ]
 }

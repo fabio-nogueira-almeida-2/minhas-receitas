@@ -320,7 +320,8 @@ function renderCatalog() {
 const COMMON_PANTRY_ITEMS = [
   'Gin', 'Vodka', 'Cachaça', 'Campari', 'Vermute', 'Tônica',
   'Limão', 'Laranja', 'Gengibre', 'Café', 'Hortelã', 'Alecrim',
-  'Cogumelos', 'Arroz arbóreo', 'Peixe branco', 'Macarrão', 'Tomate', 'Parmesão', 'Creme de leite', 'Manteiga'
+  'Carne', 'Frango', 'Porco', 'Gorgonzola', 'Parmesão', 'Batata',
+  'Tomate', 'Abobrinha', 'Repolho', 'Milho', 'Farinha', 'Azeite'
 ];
 
 function renderPantryView() {

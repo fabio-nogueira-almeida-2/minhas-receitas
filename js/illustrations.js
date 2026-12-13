@@ -212,17 +212,88 @@ export function renderDrinkIllustration(recipe) {
 
 export function renderFoodIllustration(recipe) {
   const title = recipe.title || 'prato';
+  const lower = `${title} ${recipe.subcategory || ''} ${(recipe.tags || []).join(' ')}`.toLowerCase();
+
+  // 1. Saladas (Coleslaw, Salada Grega, Salpicão)
+  if (/salada|coleslaw|salpic/.test(lower)) {
+    return `
+      <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="112" r="76" fill="#3F6347" fill-opacity="0.12"/>
+        <ellipse cx="120" cy="176" rx="64" ry="11" fill="#1E1915" fill-opacity="0.08"/>
+        <path d="M58 116 C58 158, 86 174, 120 174 C154 174, 182 158, 182 116 Z" fill="#FAF6F0" stroke="#3A312B" stroke-width="2.6"/>
+        <ellipse cx="120" cy="116" rx="62" ry="18" fill="#E8E1D5" stroke="#3A312B" stroke-width="2.2"/>
+        <path d="M74 114 C78 90, 102 82, 118 98 C134 80, 162 90, 166 114 Z" fill="#5E8C61"/>
+        <circle cx="96" cy="108" r="9" fill="#C84B31"/>
+        <circle cx="142" cy="106" r="8" fill="#C84B31"/>
+        <rect x="112" y="96" width="14" height="14" rx="2" fill="#FFFDF9" stroke="#D5C8B6" stroke-width="1.5" transform="rotate(12 119 103)"/>
+        <circle cx="128" cy="116" r="5" fill="#362C28"/>
+        <circle cx="84" cy="116" r="4.5" fill="#362C28"/>
+      </svg>
+    `;
+  }
+
+  // 2. Pães, Pita, Torradinha, Tortilha
+  if (/p[ãa]o|pita|torradinha|tortilha/.test(lower)) {
+    return `
+      <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="112" r="76" fill="#C68A2E" fill-opacity="0.13"/>
+        <ellipse cx="120" cy="174" rx="68" ry="11" fill="#1E1915" fill-opacity="0.08"/>
+        <ellipse cx="114" cy="126" rx="64" ry="38" fill="#E8C68E" stroke="#3A312B" stroke-width="2.6"/>
+        <ellipse cx="126" cy="114" rx="60" ry="34" fill="#F3D9A6" stroke="#3A312B" stroke-width="2.6"/>
+        <ellipse cx="106" cy="108" rx="12" ry="6" fill="#B87A3A" fill-opacity="0.45" transform="rotate(-12 106 108)"/>
+        <ellipse cx="144" cy="118" rx="14" ry="6" fill="#B87A3A" fill-opacity="0.4" transform="rotate(10 144 118)"/>
+        <ellipse cx="124" cy="100" rx="8" ry="4" fill="#B87A3A" fill-opacity="0.35"/>
+        <path d="M150 96 C158 82, 174 86, 168 100 C160 104, 154 102, 150 96 Z" fill="#4A724F"/>
+      </svg>
+    `;
+  }
+
+  // 3. Milho grelhado
+  if (/milho/.test(lower)) {
+    return `
+      <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="112" r="76" fill="#E0B03C" fill-opacity="0.15"/>
+        <ellipse cx="120" cy="176" rx="60" ry="10" fill="#1E1915" fill-opacity="0.08"/>
+        <g transform="rotate(-24 120 116)">
+          <rect x="64" y="92" width="112" height="48" rx="24" fill="#E8B93D" stroke="#3A312B" stroke-width="2.6"/>
+          <line x1="82" y1="94" x2="82" y2="138" stroke="#C48F1F" stroke-width="1.8"/>
+          <line x1="100" y1="93" x2="100" y2="139" stroke="#C48F1F" stroke-width="1.8"/>
+          <line x1="118" y1="93" x2="118" y2="139" stroke="#C48F1F" stroke-width="1.8"/>
+          <line x1="136" y1="93" x2="136" y2="139" stroke="#C48F1F" stroke-width="1.8"/>
+          <line x1="154" y1="94" x2="154" y2="138" stroke="#C48F1F" stroke-width="1.8"/>
+          <line x1="68" y1="116" x2="172" y2="116" stroke="#C48F1F" stroke-width="1.8"/>
+          <rect x="108" y="84" width="22" height="14" rx="3" fill="#FFF7DF" stroke="#D7C39A" stroke-width="1.6"/>
+        </g>
+      </svg>
+    `;
+  }
+
+  // 4. Batata frita, Pastel, Bolinho (Petiscos dourados)
+  if (/batata|pastel|bolinho/.test(lower)) {
+    return `
+      <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="112" r="76" fill="#C85A32" fill-opacity="0.12"/>
+        <ellipse cx="120" cy="178" rx="64" ry="10" fill="#1E1915" fill-opacity="0.08"/>
+        <rect x="80" y="64" width="14" height="72" rx="5" fill="#EAB84C" stroke="#3A312B" stroke-width="2.2" transform="rotate(-12 87 100)"/>
+        <rect x="102" y="56" width="14" height="78" rx="5" fill="#F2C96B" stroke="#3A312B" stroke-width="2.2" transform="rotate(-3 109 95)"/>
+        <rect x="124" y="58" width="14" height="76" rx="5" fill="#E4AD3E" stroke="#3A312B" stroke-width="2.2" transform="rotate(5 131 96)"/>
+        <rect x="144" y="66" width="14" height="70" rx="5" fill="#F2C96B" stroke="#3A312B" stroke-width="2.2" transform="rotate(14 151 101)"/>
+        <path d="M72 114 L168 114 L156 174 L84 174 Z" fill="#FAF6F0" stroke="#3A312B" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M88 144 H152" stroke="#C85A32" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+
+  // 5. Carnes, Assados & Pratos quentes (Carne defumada, Rocambole, Legumes recheados)
   return `
     <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração editorial de ${title}" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="120" cy="112" r="76" fill="#3F6347" fill-opacity="0.11"/>
+      <circle cx="120" cy="112" r="76" fill="#B84A27" fill-opacity="0.11"/>
       <ellipse cx="120" cy="176" rx="68" ry="12" fill="#1E1915" fill-opacity="0.08"/>
-      <ellipse cx="120" cy="126" rx="72" ry="44" fill="#FAF6F0" stroke="#3A312B" stroke-width="2.6"/>
-      <ellipse cx="120" cy="126" rx="54" ry="30" fill="#F2E7D8" stroke="#D5C6B2" stroke-width="1.8"/>
-      <path d="M90 124 Q112 104 134 118 Q152 128 144 138 Q122 148 96 138 Z" fill="#C85A32" fill-opacity="0.82"/>
-      <circle cx="110" cy="122" r="8" fill="#E5B45D"/>
-      <circle cx="132" cy="128" r="6" fill="#E5B45D"/>
-      <path d="M118 112 C116 96, 134 90, 140 104 C132 112, 124 114, 118 112 Z" fill="#3F6347"/>
-      <path d="M108 114 C96 102, 102 88, 116 96 C114 106, 112 112, 108 114 Z" fill="#5D8765"/>
+      <ellipse cx="120" cy="128" rx="74" ry="42" fill="#FAF6F0" stroke="#3A312B" stroke-width="2.6"/>
+      <ellipse cx="120" cy="128" rx="56" ry="29" fill="#F2E7D8" stroke="#D5C6B2" stroke-width="1.8"/>
+      <path d="M84 128 Q112 100 144 114 Q162 126 148 140 Q120 150 88 138 Z" fill="#9E4226" stroke="#3A312B" stroke-width="2"/>
+      <path d="M100 120 L114 134 M118 116 L132 132 M134 116 L146 128" stroke="#5A2212" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M122 108 C120 92, 138 86, 144 100 C136 108, 128 110, 122 108 Z" fill="#3F6347"/>
       <path d="M100 66 Q106 56 100 46" fill="none" stroke="#887B70" stroke-width="2.2" stroke-linecap="round"/>
       <path d="M120 60 Q126 50 120 40" fill="none" stroke="#887B70" stroke-width="2.2" stroke-linecap="round"/>
       <path d="M140 66 Q146 56 140 46" fill="none" stroke="#887B70" stroke-width="2.2" stroke-linecap="round"/>
