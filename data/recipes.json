@@ -1,0 +1,343 @@
+{
+  "sourceUrl": "https://www.icloud.com/notes/0b0gbmq7WPiv1X6_Y3_APDFXA",
+  "sourceName": "Pasta 'Receitas' — Apple Notes",
+  "owner": "Fábio Nogueira",
+  "lastSynced": "2026-12-13T12:00:00Z",
+  "isSampleData": true,
+  "recipes": [
+    {
+      "id": "negroni-classico",
+      "title": "Negroni Clássico",
+      "category": "drink",
+      "subcategory": "Clássicos Italianos",
+      "baseSpirit": "Gin",
+      "flavorProfile": ["amargo", "herbáceo", "cítrico", "encorpado"],
+      "description": "Equilíbrio perfeito em partes iguais entre gin seco, Campari e vermute tinto, finalizado com óleos essenciais de casca de laranja.",
+      "prepTime": "3 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": ["Gin", "Clássico", "Amargo", "Aperitivo"],
+      "image": "./assets/images/negroni.jpg",
+      "cocktailDbQuery": "Negroni",
+      "visual": {
+        "glass": "rocks",
+        "liquidColor": "#A8241C",
+        "liquidHighlight": "#D94A2B",
+        "ice": "big-cube",
+        "garnish": "orange-peel",
+        "foam": false
+      },
+      "ingredients": [
+        { "amount": 30, "unit": "ml", "item": "Gin London Dry" },
+        { "amount": 30, "unit": "ml", "item": "Campari" },
+        { "amount": 30, "unit": "ml", "item": "Vermute tinto doce (Carpano ou Cinzano)" },
+        { "amount": 1, "unit": "un", "item": "Casca de laranja Bahia", "note": "para aromatizar e decorar" }
+      ],
+      "steps": [
+        "Resfrie previamente um copo baixo (Rocks) e coloque um cubo grande de gelo translúcido.",
+        "Em um mixing glass com bastante gelo, adicione o gin, o Campari e o vermute tinto.",
+        "Mexa delicadamente com a colher bailarina por 20 segundos até resfriar bem e atingir leve diluição.",
+        "Coe para o copo Rocks com o gelo grande.",
+        "Esprema a casca de laranja sobre a superfície do drink para liberar os óleos cítricos e passe na borda antes de colocar no copo."
+      ],
+      "tips": "Para um perfil mais seco e aromático, teste 40 ml de gin, 25 ml de Campari e 25 ml de vermute tinto."
+    },
+    {
+      "id": "fitzgerald",
+      "title": "Fitzgerald",
+      "category": "drink",
+      "subcategory": "Sours & Cítricos",
+      "baseSpirit": "Gin",
+      "flavorProfile": ["cítrico", "refrescante", "aromático", "equilibrado"],
+      "description": "Um gin sour elegante e vibrante criado por Dale DeGroff, onde os dashes de Angostura trazem complexidade especiada ao limão siciliano.",
+      "prepTime": "4 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": ["Gin", "Cítrico", "Refrescante", "Sour"],
+      "image": "./assets/images/fitzgerald.jpg",
+      "cocktailDbQuery": "Gin Sour",
+      "visual": {
+        "glass": "coupe",
+        "liquidColor": "#DFB861",
+        "liquidHighlight": "#F2D98D",
+        "ice": "none",
+        "garnish": "lemon-twist",
+        "foam": true
+      },
+      "ingredients": [
+        { "amount": 50, "unit": "ml", "item": "Gin seco" },
+        { "amount": 25, "unit": "ml", "item": "Suco de limão siciliano fresco" },
+        { "amount": 20, "unit": "ml", "item": "Xarope de açúcar simples (1:1)" },
+        { "amount": 2, "unit": "dashes", "item": "Angostura Bitters" },
+        { "amount": 1, "unit": "un", "item": "Twist de limão siciliano", "note": "para decorar" }
+      ],
+      "steps": [
+        "Deixe uma taça Coupe no freezer por 5 minutos ou resfrie com gelo e água.",
+        "Adicione o gin, o suco de limão siciliano, o xarope simples e a Angostura na coqueteleira.",
+        "Encha com gelo firme e bata vigorosamente por 15 segundos até a coqueteleira ficar bem gelada.",
+        "Faça dupla coagem (strainer + peneira fina) para a taça Coupe gelada.",
+        "Finalize com um twist de casca de limão siciliano apoiado na borda."
+      ],
+      "tips": "Use sempre suco espremido na hora e peneirado para manter a textura sedosa e limpa na taça."
+    },
+    {
+      "id": "gin-tonica-botanico",
+      "title": "Gin Tônica Botânico",
+      "category": "drink",
+      "subcategory": "Refrescantes & Highballs",
+      "baseSpirit": "Gin",
+      "flavorProfile": ["refrescante", "herbáceo", "cítrico", "leve"],
+      "description": "Versão aromática na taça balão com alecrim fresco, bagas de zimbro e limão siciliano para dias quentes.",
+      "prepTime": "3 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": ["Gin", "Refrescante", "Botânico", "Verão"],
+      "image": "./assets/images/gin-tonica.jpg",
+      "cocktailDbQuery": "Gin and Tonic",
+      "visual": {
+        "glass": "goblet",
+        "liquidColor": "#E5ECE8",
+        "liquidHighlight": "#FFFFFF",
+        "ice": "cubes",
+        "garnish": "rosemary",
+        "foam": false
+      },
+      "ingredients": [
+        { "amount": 50, "unit": "ml", "item": "Gin London Dry ou Botânico" },
+        { "amount": 150, "unit": "ml", "item": "Água tônica bem gelada" },
+        { "amount": 1, "unit": "ramo", "item": "Alecrim fresco" },
+        { "amount": 4, "unit": "un", "item": "Bagas de zimbro" },
+        { "amount": 1, "unit": "rodela", "item": "Limão siciliano" }
+      ],
+      "steps": [
+        "Encha uma taça balão até a borda com cubos grandes de gelo e gire com a colher bailarina para gelar o vidro.",
+        "Descarte o excesso de água derretida do fundo da taça.",
+        "Adicione o gin e as bagas de zimbro levemente pressionadas.",
+        "Despeje a água tônica lentamente pela lateral inclinada da taça (ou pela haste da colher) para preservar o gás.",
+        "Bata suavemente o ramo de alecrim entre as mãos para despertar o aroma e finalize com a rodela de limão siciliano."
+      ],
+      "tips": "Quanto mais gelo na taça, menos ele derrete e mais tempo o drink permanece borbulhante."
+    },
+    {
+      "id": "moscow-mule-espuma",
+      "title": "Moscow Mule com Espuma de Gengibre",
+      "category": "drink",
+      "subcategory": "Brasileiros & Autorais",
+      "baseSpirit": "Vodka",
+      "flavorProfile": ["cítrico", "picante", "cremoso", "refrescante"],
+      "description": "O queridinho brasileiro na caneca de cobre, unindo acidez fresca de limão tahiti, toque picante de gengibre e espuma aveludada.",
+      "prepTime": "5 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Médio",
+      "tags": ["Vodka", "Gengibre", "Refrescante", "Espuma"],
+      "image": "./assets/images/moscow-mule.jpg",
+      "cocktailDbQuery": "Moscow Mule",
+      "visual": {
+        "glass": "copper-mug",
+        "liquidColor": "#D5B87A",
+        "liquidHighlight": "#EFE0B9",
+        "ice": "crushed",
+        "garnish": "lime-mint",
+        "foam": true
+      },
+      "ingredients": [
+        { "amount": 50, "unit": "ml", "item": "Vodka de boa qualidade" },
+        { "amount": 25, "unit": "ml", "item": "Suco de limão tahiti fresco" },
+        { "amount": 25, "unit": "ml", "item": "Xarope de gengibre caseiro" },
+        { "amount": 60, "unit": "ml", "item": "Água com gás ou ginger beer" },
+        { "amount": 2, "unit": "colheres", "item": "Espuma de gengibre", "note": "para finalizar no topo" },
+        { "amount": 1, "unit": "ramo", "item": "Hortelã fresca e gomo de limão" }
+      ],
+      "steps": [
+        "Resfrie a caneca de cobre com bastante gelo triturado ou cubos pequenos.",
+        "Misture a vodka, o suco de limão tahiti e o xarope de gengibre diretamente na caneca.",
+        "Complete delicadamente com a água com gás deixando 2 dedos livres no topo.",
+        "Cubra generosamente com a espuma de gengibre usando sifão ou colher.",
+        "Decore com um gomo de limão tahiti e um raminho de hortelã fresca."
+      ],
+      "tips": "Sem sifão em casa? Bata 100 ml de xarope de gengibre, 40 ml de suco de limão e 1 clara pasteurizada (ou 2 colheres de emulsificante) com mixer até formar espuma firme."
+    },
+    {
+      "id": "espresso-martini",
+      "title": "Espresso Martini",
+      "category": "drink",
+      "subcategory": "Café & Digestivos",
+      "baseSpirit": "Vodka",
+      "flavorProfile": ["café", "aveludado", "doce-amargo", "intenso"],
+      "description": "Coquetel sofisticado para abrir a noite ou acompanhar sobremesas, com crema espessa e aroma intenso de espresso recém-extraído.",
+      "prepTime": "4 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": ["Vodka", "Café", "Digestivo", "Clássico Moderno"],
+      "image": "./assets/images/espresso-martini.jpg",
+      "cocktailDbQuery": "Espresso Martini",
+      "visual": {
+        "glass": "coupe",
+        "liquidColor": "#2C1810",
+        "liquidHighlight": "#6B4226",
+        "ice": "none",
+        "garnish": "coffee-beans",
+        "foam": true
+      },
+      "ingredients": [
+        { "amount": 45, "unit": "ml", "item": "Vodka" },
+        { "amount": 30, "unit": "ml", "item": "Café espresso tirado na hora", "note": "deixe amornar 1 min" },
+        { "amount": 20, "unit": "ml", "item": "Licor de café (Kahlúa ou Tia Maria)" },
+        { "amount": 10, "unit": "ml", "item": "Xarope de açúcar simples", "note": "ajuste ao seu gosto" },
+        { "amount": 3, "unit": "un", "item": "Grãos de café torrados", "note": "para decoração" }
+      ],
+      "steps": [
+        "Extraia o espresso na hora e deixe esfriar por 1 minuto para não derreter gelo em excesso.",
+        "Coloque a vodka, o licor de café, o xarope simples e o espresso na coqueteleira com bastante gelo.",
+        "Bata com muita energia por 18 segundos — esse vigor é o segredo da crema espessa.",
+        "Faça dupla coagem para uma taça Coupe previamente gelada.",
+        "Apoie delicadamente 3 grãos de café no centro da espuma."
+      ],
+      "tips": "Uma pitada minúscula de flor de sal na coqueteleira realça ainda mais as notas de chocolate do café."
+    },
+    {
+      "id": "caipirinha-rapadura",
+      "title": "Caipirinha de Limão & Rapadura",
+      "category": "drink",
+      "subcategory": "Brasileiros & Autorais",
+      "baseSpirit": "Cachaça",
+      "flavorProfile": ["cítrico", "brasileiro", "doce-equilibrado", "refrescante"],
+      "description": "Clássico brasileiro elevado com cachaça branca artesanal e xarope de rapadura no lugar do açúcar refinado, trazendo notas carameladas.",
+      "prepTime": "4 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": ["Cachaça", "Brasileiro", "Cítrico", "Refrescante"],
+      "image": "",
+      "cocktailDbQuery": "Caipirinha",
+      "visual": {
+        "glass": "rocks",
+        "liquidColor": "#C6A45B",
+        "liquidHighlight": "#E4CA86",
+        "ice": "cubes",
+        "garnish": "lime-wedge",
+        "foam": false
+      },
+      "ingredients": [
+        { "amount": 60, "unit": "ml", "item": "Cachaça artesanal branca (ou envelhecida em amburana)" },
+        { "amount": 1, "unit": "un", "item": "Limão tahiti fresco", "note": "sem o miolo branco" },
+        { "amount": 20, "unit": "ml", "item": "Xarope de rapadura (ou 2 colheres de chá de açúcar demerara)" },
+        { "amount": 6, "unit": "cubos", "item": "Gelo filtrado" }
+      ],
+      "steps": [
+        "Corte as pontas do limão, parta em 4 gomos e retire cuidadosamente a fibra branca central para evitar amargor.",
+        "Coloque os gomos no copo Rocks com a polpa voltada para cima e adicione o xarope de rapadura.",
+        "Macere com firmeza porém sem esmagar a casca excessivamente — apenas o suficiente para extrair o suco.",
+        "Adicione a cachaça e encha o copo com cubos de gelo.",
+        "Mexa bem com a colher bailarina (ou passe rapidamente para uma coqueteleira por 5 segundos) e sirva imediatamente."
+      ],
+      "tips": "Este drink demonstra o modo de ilustração editorial automática e busca de foto de referência ao vivo quando você importa novas notas do Apple Notes."
+    },
+    {
+      "id": "risoto-cogumelos-trufado",
+      "title": "Risoto de Cogumelos Trufado",
+      "category": "food",
+      "subcategory": "Pratos Principais",
+      "flavorProfile": ["cremoso", "umami", "aromático", "conforto"],
+      "description": "Arroz arbóreo al dente envolvido em caldo quente, shiitake e shimeji dourados na manteiga com tomilho e finalização de parmesão e azeite trufado.",
+      "prepTime": "35 min",
+      "servings": 2,
+      "servingLabel": "porções",
+      "difficulty": "Médio",
+      "tags": ["Italiano", "Cogumelos", "Vegetariano", "Jantar"],
+      "image": "./assets/images/risoto-cogumelos.jpg",
+      "ingredients": [
+        { "amount": 180, "unit": "g", "item": "Arroz arbóreo ou carnaroli" },
+        { "amount": 250, "unit": "g", "item": "Mix de cogumelos frescos (shiitake e shimeji)" },
+        { "amount": 800, "unit": "ml", "item": "Caldo de legumes caseiro bem quente" },
+        { "amount": 100, "unit": "ml", "item": "Vinho branco seco" },
+        { "amount": 1, "unit": "un", "item": "Cebola pequena bem picada" },
+        { "amount": 50, "unit": "g", "item": "Queijo parmesão ralado na hora" },
+        { "amount": 40, "unit": "g", "item": "Manteiga gelada sem sal", "note": "dividida em 2 etapas" },
+        { "amount": 1, "unit": "colher de chá", "item": "Azeite trufado", "note": "para finalizar fora do fogo" },
+        { "amount": 2, "unit": "ramos", "item": "Tomilho fresco, sal e pimenta-do-reino" }
+      ],
+      "steps": [
+        "Mantenha o caldo de legumes aquecendo em fogo baixo em uma panela ao lado.",
+        "Salteie os cogumelos em frigideira bem quente com metade da manteiga e tomilho por 5 min até dourar; tempere com sal no final e reserve.",
+        "Na panela do risoto, refogue a cebola em um fio de azeite por 3 min sem deixar escurecer.",
+        "Adicione o arroz arbóreo e toste por 2 min mexendo sempre até os grãos ficarem translúcidos nas bordas.",
+        "Deglaceie com o vinho branco seco e mexa até o álcool evaporar completamente.",
+        "Vá adicionando o caldo quente concha por concha por cerca de 16 min, mexendo com frequência até o arroz ficar al dente e cremoso.",
+        "Desligue o fogo, incorpore a manteiga gelada restante, o parmesão ralado e metade dos cogumelos (mantecatura). Deixe descansar 1 min.",
+        "Sirva nos pratos fundos com o restante dos cogumelos dourados por cima, lascas de parmesão e gotas de azeite trufado."
+      ],
+      "tips": "Nunca lave o arroz do risoto — o amido natural dos grãos é o que cria a cremosidade perfeita."
+    },
+    {
+      "id": "ceviche-classico",
+      "title": "Ceviche Clássico de Peixe Branco",
+      "category": "food",
+      "subcategory": "Entradas & Petiscos",
+      "flavorProfile": ["cítrico", "fresco", "picante", "leve"],
+      "description": "Cubos frescos de peixe branco marinados rapidamente no limão com cebola roxa crocante, coentro, pimenta dedo-de-moça e milho tostado.",
+      "prepTime": "20 min",
+      "servings": 2,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": ["Peixe", "Entrada", "Refrescante", "Sem Glúten"],
+      "image": "./assets/images/ceviche-classico.jpg",
+      "ingredients": [
+        { "amount": 350, "unit": "g", "item": "Filé de peixe branco bem fresco (robalo, linguado ou saint peter)" },
+        { "amount": 4, "unit": "un", "item": "Limões tahiti (suco coado)" },
+        { "amount": 0.5, "unit": "un", "item": "Cebola roxa fatiada bem fina" },
+        { "amount": 0.5, "unit": "un", "item": "Pimenta dedo-de-moça sem sementes, fatiada fina" },
+        { "amount": 3, "unit": "colheres", "item": "Folhas de coentro fresco" },
+        { "amount": 40, "unit": "g", "item": "Milho espanhol tostado (cancha) ou batata-doce cozida" },
+        { "amount": 1, "unit": "colher de chá", "item": "Sal marinho e fio de azeite extravirgem" }
+      ],
+      "steps": [
+        "Deixe a cebola roxa fatiada de molho em água com gelo por 10 min para perder a ardência e ficar super crocante; escorra bem.",
+        "Corte o peixe bem gelado em cubos uniformes de cerca de 1,5 cm e coloque em uma tigela fria.",
+        "Tempere primeiro o peixe com o sal marinho e misture suavemente para abrir os poros.",
+        "Adicione o suco de limão recém-espremido (sem espremer até o bagaço para não amargar) junto com um cubo de gelo para manter tudo gelado.",
+        "Deixe marinar por 8 min (ou até 12 min se preferir mais curado), junte a cebola roxa, a pimenta dedo-de-moça e o coentro.",
+        "Sirva imediatamente em pratos fundos com bastante caldo (leche de tigre) e finalize com o milho tostado."
+      ],
+      "tips": "Harmoniza perfeitamente com um Fitzgerald bem gelado ou Gin Tônica Botânico."
+    },
+    {
+      "id": "penne-alla-vodka",
+      "title": "Penne alla Vodka Cremoso",
+      "category": "food",
+      "subcategory": "Massas & Conforto",
+      "flavorProfile": ["cremoso", "tomate", "levemente picante", "conforto"],
+      "description": "Massa al dente envolvida em molho rosê aveludado de tomate pelado, toque de vodka que realça o sabor, parmesão e manjericão fresco.",
+      "prepTime": "25 min",
+      "servings": 2,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": ["Massa", "Italiano", "Rápido", "Jantar"],
+      "image": "./assets/images/penne-vodka.jpg",
+      "ingredients": [
+        { "amount": 220, "unit": "g", "item": "Macarrão penne rigate" },
+        { "amount": 1, "unit": "lata", "item": "Tomate pelado italiano (400g) amassado" },
+        { "amount": 60, "unit": "ml", "item": "Vodka" },
+        { "amount": 120, "unit": "ml", "item": "Creme de leite fresco" },
+        { "amount": 2, "unit": "dentes", "item": "Alho picado fino e 1/2 cebola picada" },
+        { "amount": 40, "unit": "g", "item": "Parmesão ralado + folhas de manjericão fresco" },
+        { "amount": 1, "unit": "pitada", "item": "Pimenta calabresa seca, azeite e sal" }
+      ],
+      "steps": [
+        "Cozinhe o penne em água abundante bem salgada até ficar 1 minuto antes do ponto al dente; reserve 1 xícara da água do cozimento.",
+        "Em uma frigideira larga, refogue a cebola no azeite por 4 min em fogo médio; junte o alho e a pimenta calabresa por 1 min.",
+        "Despeje a vodka com cuidado e deixe reduzir por 2 min para evaporar o álcool e concentrar os aromas.",
+        "Acrescente os tomates pelados amassados e cozinhe por 10 min em fogo brando até encorpar.",
+        "Abaixe o fogo, misture o creme de leite fresco e acerte o sal.",
+        "Transfira o penne diretamente para o molho com um pouco da água do cozimento e o parmesão, mexendo por 1 min até emulsificar.",
+        "Sirva imediatamente com manjericão fresco e mais parmesão por cima."
+      ],
+      "tips": "A água rica em amido do cozimento da massa é o segredo para o molho grudar perfeitamente no penne."
+    }
+  ]
+}

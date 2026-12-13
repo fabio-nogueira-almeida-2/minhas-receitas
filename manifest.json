@@ -1,0 +1,19 @@
+{
+  "name": "Caderno de Receitas — Bebidas & Comidas",
+  "short_name": "Receitas",
+  "description": "Minhas receitas de bebidas e comidas sincronizadas com o Apple Notes, com modo bar/cozinha interativo e descoberta inteligente de receitas parecidas.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6F0",
+  "theme_color": "#1E1915",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
