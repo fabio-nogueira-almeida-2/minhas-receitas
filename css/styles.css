@@ -761,9 +761,13 @@ a {
 
 .card-media {
   position: relative;
-  aspect-ratio: 4 / 3;
+  height: 164px;
   background: var(--bg-subtle);
   overflow: hidden;
+}
+
+.card-media.is-illustration-only {
+  height: 82px;
 }
 
 .card-media img {
@@ -783,13 +787,21 @@ a {
   display: grid;
   place-items: center;
   background: radial-gradient(circle at 50% 35%, var(--surface-elevated), var(--bg-subtle));
-  padding: 16px;
+  padding: 8px 12px;
 }
 
 .card-illustration-wrap svg {
   width: 100%;
   height: 100%;
-  max-height: 210px;
+  max-height: 140px;
+}
+
+.card-media.is-illustration-only .card-illustration-wrap {
+  padding: 6px 12px;
+}
+
+.card-media.is-illustration-only .card-illustration-wrap svg {
+  max-height: 68px;
 }
 
 .card-top-overlay {
@@ -1126,10 +1138,14 @@ a {
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  height: 220px;
   background: var(--bg-subtle);
   margin-bottom: 20px;
   border: 1px solid var(--border);
+}
+
+.detail-hero.is-illustration-only {
+  height: 110px;
 }
 
 .detail-hero img {
@@ -1139,7 +1155,11 @@ a {
 }
 
 .detail-hero .card-illustration-wrap svg {
-  max-height: 280px;
+  max-height: 180px;
+}
+
+.detail-hero.is-illustration-only .card-illustration-wrap svg {
+  max-height: 92px;
 }
 
 .detail-visual-switch {
@@ -2451,3 +2471,95 @@ a {
     gap: 24px;
   }
 }
+
+/* ==========================================================================
+   Per-Category Submenu ("Receitas" / "Tenho em Casa") & Subcategory Pills
+   ========================================================================== */
+
+.category-submenu-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 18px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+
+.category-submenu-bar[hidden] {
+  display: none;
+}
+
+.submenu-tab {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.submenu-tab:hover {
+  color: var(--ink-primary);
+}
+
+.submenu-tab.is-active {
+  background: var(--surface);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.subcat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.subcat-bar[hidden] {
+  display: none;
+}
+
+.subcat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.subcat-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.subcat-pill.is-active {
+  background: var(--ink-primary);
+  color: var(--surface);
+  border-color: var(--ink-primary);
+}
+
+.subcat-count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  opacity: 0.78;
+}
+
+.bbq-hero-media {
+  max-height: 230px;
+}
+

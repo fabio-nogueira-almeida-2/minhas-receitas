@@ -526,14 +526,17 @@ body.theme-dark .recipe-card {
   border-color: #332B24;
 }
 
-/* Classic 4:3 media container (no aspect-ratio required!) */
+/* Reduced card media height (Safari 9 safe, no aspect-ratio) */
 .card-media {
   position: relative;
   width: 100%;
-  height: 0;
-  padding-top: 75%;
+  height: 164px;
   background-color: #F2EBE1;
   overflow: hidden;
+}
+
+.card-media.is-illustration-only {
+  height: 82px;
 }
 
 body.theme-dark .card-media {
@@ -554,14 +557,22 @@ body.theme-dark .card-media {
   left: 0;
   width: 100%;
   height: 100%;
-  padding: 12px;
+  padding: 8px;
   text-align: center;
 }
 
 .card-svg-box svg {
   width: 100%;
   height: 100%;
-  max-height: 190px;
+  max-height: 144px;
+}
+
+.card-media.is-illustration-only .card-svg-box {
+  padding: 6px;
+}
+
+.card-media.is-illustration-only .card-svg-box svg {
+  max-height: 68px;
 }
 
 .card-badge {
@@ -722,12 +733,19 @@ body.theme-dark .detail-card {
   width: 100%;
   max-width: 560px;
   margin: 0 auto 16px auto;
-  height: 0;
-  padding-top: 62%;
+  height: 220px;
   border-radius: 12px;
   overflow: hidden;
   background-color: #F2EBE1;
   border: 1px solid #E7DDD0;
+}
+
+.detail-media.is-illustration-only {
+  height: 110px;
+}
+
+.detail-media.is-illustration-only .card-svg-box svg {
+  max-height: 92px;
 }
 
 body.theme-dark .detail-media {
@@ -1318,3 +1336,39 @@ body.theme-dark .site-footer {
     margin-top: 6px;
   }
 }
+
+.submenu-row {
+  margin-bottom: 14px;
+}
+
+.submenu-btn {
+  display: inline-block;
+  padding: 7px 15px;
+  margin-right: 6px;
+  border-radius: 20px;
+  border: 1px solid #DED3C4;
+  background-color: #FFFFFF;
+  color: #5C5148;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submenu-btn.is-active {
+  background-color: #1E1915;
+  color: #FFFFFF;
+  border-color: #1E1915;
+}
+
+body.theme-dark .submenu-btn {
+  background-color: #211C18;
+  color: #C7B9A8;
+  border-color: #332B24;
+}
+
+body.theme-dark .submenu-btn.is-active {
+  background-color: #E28743;
+  color: #1A1511;
+  border-color: #E28743;
+}
+

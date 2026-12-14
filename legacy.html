@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
-  <title>Caderno de Receitas — Drinks, Comidas &amp; American Barbecue</title>
+  <title>My Receipts - Drinks, Comida e BBQ</title>
   <meta name="description" content="Caderno de Receitas dividido em American Barbecue, Drinks e Comidas — Modo Clássico compatível com iPad mini 1 (iOS 9)." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
@@ -37,13 +37,18 @@
         <button type="button" class="nav-btn" id="nav-food">Comidas <span class="pill-count" id="count-food">0</span></button>
         <button type="button" class="nav-btn" id="nav-bbq">American Barbecue <span class="pill-count" id="count-bbq">0</span></button>
         <button type="button" class="nav-btn" id="nav-favorites">Favoritas <span class="pill-count" id="count-favorites">0</span></button>
-        <button type="button" class="nav-btn" id="nav-pantry">Tenho em Casa</button>
         <button type="button" class="nav-btn nav-btn-accent" id="nav-discover">Descobrir Parecidas</button>
       </nav>
     </div>
   </header>
 
   <main class="container main" id="top">
+    <!-- Per-Category Submenu (Receitas / Tenho em Casa) -->
+    <div class="submenu-row" id="submenu-bar">
+      <button type="button" class="submenu-btn is-active" id="subbtn-list">Receitas</button>
+      <button type="button" class="submenu-btn" id="subbtn-pantry">Tenho em Casa</button>
+    </div>
+
     <!-- VIEW 1: Strictly Isolated Category Catalog (Drinks, Comidas, or Favoritas) -->
     <section id="view-catalog">
       <div class="cat-intro clearfix">
@@ -55,6 +60,14 @@
           <button type="button" class="vbtn is-active" id="vbtn-photo">Foto</button>
           <button type="button" class="vbtn" id="vbtn-illus">Ilustração</button>
         </div>
+      </div>
+
+      <!-- Food Subcategories (Todas / Comida / Entradinhas / Molhos) -->
+      <div class="filter-row is-hidden" id="food-subcat-row">
+        <button type="button" class="cat-pill is-active" id="fsub-all">Todas</button>
+        <button type="button" class="cat-pill" id="fsub-comida">Comida</button>
+        <button type="button" class="cat-pill" id="fsub-entradinhas">Entradinhas</button>
+        <button type="button" class="cat-pill" id="fsub-molhos">Molhos</button>
       </div>
 
       <div class="controls-box">
@@ -85,7 +98,6 @@
         <div class="bbq-banner-body">
           <span class="bbq-kicker">Pit Smoker &middot; Low &amp; Slow</span>
           <h2 class="detail-title">American Barbecue</h2>
-          <p class="detail-desc">Tudo sobre defumação no pit: temperaturas dos 10 cortes, distribuição nas grelhas, calculadora de Spritz, regras de envelopamento e suas receitas de BBQ.</p>
           <div class="kpi-grid">
             <div class="kpi-col"><div class="kpi-box"><span>Temperatura do Pit</span><strong>110 °C – 130 °C</strong></div></div>
             <div class="kpi-col"><div class="kpi-box"><span>Stall (Embalar)</span><strong>~72 °C internos</strong></div></div>
@@ -154,7 +166,7 @@
         <h3>Quando começar a embalar?</h3>
         <ol class="step-list">
           <li class="step-item"><span class="step-num">1</span><strong>Qualidade da crosta (bark):</strong> firme e bem assentada ao toque.</li>
-          <li class="step-item"><span class="step-num">2</span><strong>Aparência &amp; cor:</strong> cor mogno/dourada formada antes de fechar.</li>
+          <li class="step-item"><span class="step-num">2</span><strong>Aparência &amp; cor:</strong> cor mogno/dourada formada antes de fechar em papel butcher ou alumínio.</li>
           <li class="step-item"><span class="step-num">3</span><strong>Stall (~72 °C internos):</strong> quando a temperatura interna estaciona e para de subir.</li>
         </ol>
       </div>
@@ -164,12 +176,29 @@
         <ol class="step-list">
           <li class="step-item"><span class="step-num">1</span><strong>Temperatura interna 96 °C / 98 °C</strong> (ou o ponto alvo do corte na tabela acima).</li>
           <li class="step-item"><span class="step-num">2</span><strong>Facilidade do termômetro de ponta:</strong> a sonda deve entrar na carne sem resistência.</li>
+          <li class="step-item"><span class="step-num">3</span><strong>Descanso obrigatório:</strong> deixe descansar embalada por 20 min antes de fatiar contra as fibras.</li>
+        </ol>
+      </div>
+
+      <!-- Preparo Padrão de Carne Defumada -->
+      <div class="section-card">
+        <h3>Preparo Padrão de Carne Defumada (Low &amp; Slow)</h3>
+        <ol class="step-list">
+          <li class="step-item"><span class="step-num">1</span><strong>Binder &amp; Dry Rub (~1,5 kg):</strong> pincele 1 colher (sopa) de mostarda amarela e cubra com 2 colheres (sopa) de sal de parrilha + pimenta-do-reino grossa, 1 colher (sopa) de páprica defumada e 1 colher (chá) de alho em pó, cebola em pó e açúcar mascavo.</li>
+          <li class="step-item"><span class="step-num">2</span><strong>Pit com fumaça limpa (110 °C – 130 °C):</strong> coloque a carne bovina na grelha de cima (costela iniciando embaixo perto da Firebox).</li>
+          <li class="step-item"><span class="step-num">3</span><strong>Spritz, Envelopamento &amp; Descanso:</strong> borrife Spritz apenas na carne após firmar o bark; envolva no Stall (~72 °C) até a temperatura alvo com sonda entrando fácil e descanse embalada por 20 min antes de fatiar contra as fibras.</li>
         </ol>
       </div>
 
       <!-- Exclusively BBQ Recipes -->
       <div style="margin-bottom:14px;">
         <h3 style="font-family:Georgia,serif;font-size:21px;margin:0 0 10px 0;">Receitas de American Barbecue</h3>
+        <div class="filter-row" id="bbq-subcat-row">
+          <button type="button" class="cat-pill is-active" id="bsub-all">Todas</button>
+          <button type="button" class="cat-pill" id="bsub-cortes">Cortes</button>
+          <button type="button" class="cat-pill" id="bsub-molhos">Molhos &amp; Rubs</button>
+          <button type="button" class="cat-pill" id="bsub-acomp">Acompanhamentos</button>
+        </div>
         <div class="cards-grid" id="bbq-cards"></div>
       </div>
 
@@ -183,11 +212,11 @@
       </div>
     </section>
 
-    <!-- VIEW 4: Pantry -->
+    <!-- VIEW 4: Pantry (Scoped per Active Category) -->
     <section id="view-pantry" class="is-hidden">
       <div class="section-card">
         <div class="clearfix" style="margin-bottom:10px;">
-          <h2 class="detail-title" style="float:left;margin:0;">O que você tem em casa?</h2>
+          <h2 class="detail-title" id="pantry-title" style="float:left;margin:0;">Tenho em Casa — Drinks</h2>
           <button type="button" class="btn btn-sm btn-outline" style="float:right;" id="btn-pantry-clear">Limpar</button>
         </div>
         <div id="pantry-chips" style="margin-bottom:12px;"></div>

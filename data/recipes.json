@@ -1382,7 +1382,7 @@
       "id": "pork-belly-burnt-ends",
       "title": "Pork Belly Burnt Ends — \"Bolo de Cenoura\"",
       "category": "bbq",
-      "subcategory": "American Barbecue",
+      "subcategory": "Cortes & Defumados",
       "flavorProfile": [
         "defumado",
         "caramelizado",
@@ -1510,7 +1510,7 @@
       "id": "molho-barbecue-pitmaster",
       "title": "Molho Barbecue do Pitmaster",
       "category": "bbq",
-      "subcategory": "American Barbecue",
+      "subcategory": "Molhos & Rubs",
       "flavorProfile": [
         "agridoce",
         "picante",
@@ -1630,7 +1630,7 @@
       "id": "dry-rub-bbq",
       "title": "Dry Rub para BBQ",
       "category": "bbq",
-      "subcategory": "American Barbecue",
+      "subcategory": "Molhos & Rubs",
       "flavorProfile": [
         "especiado",
         "defumado",
@@ -1697,7 +1697,7 @@
       "id": "chimichurri",
       "title": "Chimichurri",
       "category": "bbq",
-      "subcategory": "American Barbecue",
+      "subcategory": "Molhos & Rubs",
       "flavorProfile": [
         "herbáceo",
         "ácido",
@@ -1767,115 +1767,10 @@
       "tips": "No dia seguinte na geladeira fica ainda mais gostoso — ótimo para carnes defumadas, empanadas e pão de pita."
     },
     {
-      "id": "acompanhamentos-bbq",
-      "title": "Acompanhamentos para American BBQ",
-      "category": "bbq",
-      "subcategory": "American Barbecue",
-      "flavorProfile": [
-        "bbq",
-        "conforto",
-        "variado",
-        "churrasco"
-      ],
-      "description": "Cardápio curado com seus 12 acompanhamentos favoritos para montar uma mesa completa de American BBQ.",
-      "prepTime": "Guia",
-      "servings": 1,
-      "servingLabel": "mesa completa",
-      "difficulty": "Fácil",
-      "tags": [
-        "BBQ",
-        "Acompanhamento",
-        "Churrasco",
-        "Entradinhas"
-      ],
-      "image": "",
-      "ingredientsHeading": "Base da Maionese Temperada da Casa",
-      "stepsHeading": "Ideias de Montagem da Mesa",
-      "referenceTables": [
-        {
-          "title": "12 Acompanhamentos Clássicos do seu BBQ",
-          "subtitle": "Escolha 3 a 4 por churrasco",
-          "rows": [
-            {
-              "label": "Milho",
-              "value": "Sweet Corn"
-            },
-            {
-              "label": "Massa",
-              "value": "Mac & Cheese"
-            },
-            {
-              "label": "Petisco",
-              "value": "Bolinho de Mac & Cheese"
-            },
-            {
-              "label": "Grão BBQ",
-              "value": "Feijão Adocicado"
-            },
-            {
-              "label": "Arroz 1",
-              "value": "Arroz Amarelo"
-            },
-            {
-              "label": "Arroz 2",
-              "value": "Mexican Rice"
-            },
-            {
-              "label": "Salada fresca",
-              "value": "Coleslaw"
-            },
-            {
-              "label": "Acidez 1",
-              "value": "Pickles"
-            },
-            {
-              "label": "Acidez 2",
-              "value": "Cebola Roxa em Conserva"
-            },
-            {
-              "label": "Assado",
-              "value": "Abóbora-Moranga Assada"
-            },
-            {
-              "label": "Molho",
-              "value": "Maionese Temperada"
-            },
-            {
-              "label": "Vegetal",
-              "value": "Beterraba com Molho Pesto"
-            }
-          ]
-        }
-      ],
-      "ingredients": [
-        {
-          "amount": 200,
-          "unit": "g",
-          "item": "Maionese (Hellmann’s ou Heinz)"
-        },
-        {
-          "amount": 100,
-          "unit": "g",
-          "item": "Creme de leite"
-        },
-        {
-          "amount": 1,
-          "unit": "colher de chá",
-          "item": "Mix de especiarias (páprica, alho em pó, limão e ervas)"
-        }
-      ],
-      "steps": [
-        "Equilibre a gordura das carnes defumadas escolhendo sempre 1 item ácido (Pickles, Cebola roxa em conserva ou Coleslaw).",
-        "Combine com 1 acompanhamento cremoso/conforto (Mac & Cheese, Bolinho de Mac & Cheese ou Feijão Adocicado).",
-        "Complete com 1 vegetal ou milho (Sweet Corn, Abóbora-moranga assada ou Beterraba com molho pesto) e a Maionese temperada (Hellmann’s/Heinz + creme de leite + especiarias)."
-      ],
-      "tips": "Veja também as receitas completas de Coleslaw, Molho Pesto, Maionese de Manjericão e Milho Grelhado no seu caderno."
-    },
-    {
       "id": "maionese-manjericao",
       "title": "Maionese de Manjericão",
       "category": "food",
-      "subcategory": "Molhos & Entradinhas",
+      "subcategory": "Molhos",
       "flavorProfile": [
         "cremoso",
         "herbáceo",
@@ -1932,7 +1827,7 @@
       "id": "molho-pesto",
       "title": "Molho Pesto",
       "category": "food",
-      "subcategory": "Molhos & Entradinhas",
+      "subcategory": "Molhos",
       "flavorProfile": [
         "herbáceo",
         "aromático",
@@ -2212,7 +2107,7 @@
       "id": "ossobuco",
       "title": "Ossobuco Cozido Lentamente",
       "category": "food",
-      "subcategory": "Pratos",
+      "subcategory": "Comida",
       "flavorProfile": [
         "encorpado",
         "aromático",
@@ -2276,7 +2171,7 @@
       "id": "risoto-carne-seca-pimentoes",
       "title": "Risoto de Carne Seca e Pimentões",
       "category": "food",
-      "subcategory": "Pratos",
+      "subcategory": "Comida",
       "flavorProfile": [
         "cremoso",
         "brasileiro",
@@ -2350,7 +2245,7 @@
       "id": "pao-enrolado-vovo-marilia",
       "title": "Pão Enrolado da Vovó Marília",
       "category": "food",
-      "subcategory": "Pratos",
+      "subcategory": "Comida",
       "flavorProfile": [
         "caseiro",
         "macio",
@@ -2418,7 +2313,7 @@
       "id": "pizza-massa-artesanal",
       "title": "Massa de Pizza Artesanal",
       "category": "food",
-      "subcategory": "Pratos",
+      "subcategory": "Comida",
       "flavorProfile": [
         "artesanal",
         "crocante",
@@ -2482,7 +2377,7 @@
       "id": "phillysteak-gorgonzola",
       "title": "Phillysteak Gorgonzola (Lanche)",
       "category": "food",
-      "subcategory": "Pratos",
+      "subcategory": "Comida",
       "flavorProfile": [
         "suculento",
         "cremoso",
@@ -2545,7 +2440,7 @@
       "id": "carne-seca-na-moranga",
       "title": "Carne Seca na Moranga",
       "category": "food",
-      "subcategory": "Pratos",
+      "subcategory": "Comida",
       "flavorProfile": [
         "cremoso",
         "brasileiro",
@@ -2608,7 +2503,7 @@
       "id": "ratatouille",
       "title": "Ratatouille",
       "category": "food",
-      "subcategory": "Pratos",
+      "subcategory": "Comida",
       "flavorProfile": [
         "aromático",
         "vegetariano",
@@ -2663,230 +2558,10 @@
       "tips": "Fica delicioso tanto como prato principal com pão italiano quanto acompanhando carnes assadas."
     },
     {
-      "id": "american-bbq-guia-pit",
-      "title": "American BBQ — Guia do Pit Smoker",
-      "category": "bbq",
-      "subcategory": "American Barbecue",
-      "flavorProfile": [
-        "defumado",
-        "bbq",
-        "churrasco",
-        "técnica"
-      ],
-      "description": "Guia completo do seu Pit Smoker: temperatura ideal (110 °C a 130 °C), fórmulas de Spritz, ponto de Stall e envelopamento, ordem nas grelhas e tabela de temperaturas internas de 10 cortes.",
-      "prepTime": "Low & Slow",
-      "pitTemp": "110 °C a 130 °C",
-      "servings": 1,
-      "servingLabel": "borrifador (300 ml)",
-      "difficulty": "Guia Técnico",
-      "tags": [
-        "BBQ",
-        "Churrasco",
-        "Carnes",
-        "Pit Smoker"
-      ],
-      "image": "./assets/images/american-bbq.jpg",
-      "ingredientsHeading": "Fórmulas de Spritz (Borrifador)",
-      "stepsHeading": "Regras do Pit & Fluxo de Defumação",
-      "referenceTables": [
-        {
-          "title": "Temperatura Interna — Carnes Prontas",
-          "subtitle": "Ponto alvo no termômetro",
-          "rows": [
-            {
-              "label": "Brisket",
-              "value": "96 °C"
-            },
-            {
-              "label": "Costela de Porco",
-              "value": "96 °C"
-            },
-            {
-              "label": "Costela Bovina",
-              "value": "94 °C"
-            },
-            {
-              "label": "Cupim (para corte)",
-              "value": "92 °C"
-            },
-            {
-              "label": "Cupim (para desfiar)",
-              "value": "97 °C"
-            },
-            {
-              "label": "Pulled Pork",
-              "value": "96 °C a 98 °C"
-            },
-            {
-              "label": "Frango (peito)",
-              "value": "76 °C"
-            },
-            {
-              "label": "Frango (coxa)",
-              "value": "82 °C"
-            },
-            {
-              "label": "Maminha",
-              "value": "96 °C a 98 °C"
-            },
-            {
-              "label": "Hambúrguer",
-              "value": "máx. 70 °C"
-            }
-          ]
-        },
-        {
-          "title": "Distribuição no Pit & Marcos",
-          "subtitle": "Grelhas, Firebox e Stall",
-          "rows": [
-            {
-              "label": "Temperatura do Pit",
-              "value": "110 °C a 130 °C"
-            },
-            {
-              "label": "Início do Envelopamento (Stall)",
-              "value": "~72 °C internos"
-            },
-            {
-              "label": "Saída do Envelopamento",
-              "value": "96 °C a 98 °C"
-            },
-            {
-              "label": "Costela (início)",
-              "value": "Perto da Firebox, embaixo"
-            },
-            {
-              "label": "Grelha de baixo",
-              "value": "Frango"
-            },
-            {
-              "label": "Grelha do meio",
-              "value": "Porco"
-            },
-            {
-              "label": "Grelha de cima",
-              "value": "Carne bovina"
-            }
-          ]
-        }
-      ],
-      "ingredients": [
-        {
-          "amount": 100,
-          "unit": "ml",
-          "item": "Vinagre de maçã",
-          "note": "Spritz Clássico — 1/3 da mistura"
-        },
-        {
-          "amount": 200,
-          "unit": "ml",
-          "item": "Suco de maçã",
-          "note": "Spritz Clássico — 2/3 da mistura"
-        },
-        {
-          "amount": 150,
-          "unit": "ml",
-          "item": "Coca-Cola",
-          "note": "Spritz Alternativo — 50%"
-        },
-        {
-          "amount": 150,
-          "unit": "ml",
-          "item": "Água filtrada",
-          "note": "Spritz Alternativo — 50% (diluição)"
-        }
-      ],
-      "steps": [
-        "Estabilize a temperatura do pit smoker entre 110 °C e 130 °C com fumaça limpa antes de colocar as carnes.",
-        "Distribuição no pit: posicione a costela no início perto da Firebox embaixo (ponto mais quente). Ao assar múltiplos cortes juntos, organize por camadas: Frango embaixo, Porco no meio e Carne bovina em cima.",
-        "Aplicação do Spritz: borrife a mistura (1/3 vinagre de maçã + 2/3 suco de maçã, ou Coca-Cola diluída em 50% de água) apenas na carne exposta — nunca diretamente na camada de gordura, para não atrapalhar a renderização e a crosta.",
-        "Quando começar a embalar (envelopamento): avalie 3 sinais juntos — qualidade da crosta (bark bem formado), aparência da cor e a chegada no Stall (quando a temperatura interna estaciona e para de subir, por volta de ~72 °C internos).",
-        "Quando tirar do envelopamento: confirme temperatura interna entre 96 °C e 98 °C (ou a temperatura alvo do corte na tabela acima) E faça o teste físico — o termômetro de ponta deve entrar na carne com total facilidade, sem resistência."
-      ],
-      "tips": "A temperatura interna guia o processo, mas o sinal definitivo nos cortes longos (Brisket, Pulled Pork, Cupim) é a ponta do termômetro deslizar como em manteiga.",
-      "references": [
-        {
-          "label": "Barbecue Bible — 10 Beginner BBQ Recipes",
-          "url": "https://barbecuebible.com/2020/05/01/10-beginner-barbecue-recipes/"
-        },
-        {
-          "label": "BBQ Pit Boys — Receitas",
-          "url": "https://bbqpitboys.com/blogs/recipes"
-        }
-      ]
-    },
-    {
-      "id": "carne-defumada",
-      "title": "Carne Defumada",
-      "category": "bbq",
-      "subcategory": "American Barbecue",
-      "flavorProfile": [
-        "defumado",
-        "suculento",
-        "intenso",
-        "churrasco"
-      ],
-      "description": "Corte bovino preparado no pit smoker entre 110 °C e 130 °C com dry rub, borrifadas de Spritz na carne e envelopamento no Stall até ficar desmanchando.",
-      "prepTime": "Low & Slow",
-      "pitTemp": "110 °C a 130 °C",
-      "servings": 6,
-      "servingLabel": "porções",
-      "difficulty": "Médio",
-      "tags": [
-        "Pratos",
-        "BBQ",
-        "Carnes",
-        "Churrasco"
-      ],
-      "image": "",
-      "ingredients": [
-        {
-          "amount": 1.5,
-          "unit": "kg",
-          "item": "Brisket (96 °C), Costela bovina (94 °C), Cupim (92–97 °C) ou Maminha (96–98 °C)"
-        },
-        {
-          "amount": 2,
-          "unit": "colheres de sopa",
-          "item": "Sal de parrilha + pimenta-do-reino moída grossa"
-        },
-        {
-          "amount": 1,
-          "unit": "colher de sopa",
-          "item": "Páprica defumada"
-        },
-        {
-          "amount": 1,
-          "unit": "colher de chá",
-          "item": "Alho em pó, cebola em pó e açúcar mascavo"
-        },
-        {
-          "amount": 1,
-          "unit": "colher de sopa",
-          "item": "Mostarda amarela (para aderir o dry rub)"
-        },
-        {
-          "amount": 300,
-          "unit": "ml",
-          "item": "Spritz (1/3 vinagre de maçã + 2/3 suco de maçã)",
-          "note": "borrifar na carne, nunca na gordura"
-        }
-      ],
-      "steps": [
-        "Pincele uma camada fina de mostarda na peça e cubra uniformemente com o dry rub de sal, pimenta, páprica e especiarias.",
-        "Estabilize o pit smoker entre 110 °C e 130 °C e coloque a carne bovina na grelha superior (se houver costela iniciando, posicione-a embaixo perto da Firebox).",
-        "Após firmar a crosta inicial, borrife o Spritz (1/3 vinagre de maçã + 2/3 suco de maçã ou Coca-Cola 50% diluída) somente na carne — evitando a gordura.",
-        "Quando a crosta (bark) e a aparência estiverem no ponto e a carne atingir o Stall (~72 °C internos), envolva firmemente em papel butcher ou alumínio.",
-        "Retire do envelopamento quando atingir a temperatura alvo do corte (Brisket 96 °C, Costela bovina 94 °C, Cupim corte 92 °C / desfiar 97 °C, Maminha 96–98 °C) e o termômetro de ponta entrar com total facilidade.",
-        "Deixe descansar embalada por 20 min antes de fatiar contra as fibras."
-      ],
-      "tips": "Consulte o card 'American BBQ — Guia do Pit Smoker' para ver a tabela completa dos 10 cortes e as camadas de distribuição das grelhas."
-    },
-    {
       "id": "legumes-recheados",
       "title": "Legumes Recheados",
       "category": "food",
-      "subcategory": "Pratos",
+      "subcategory": "Comida",
       "flavorProfile": [
         "gratinado",
         "aromático",
@@ -2944,7 +2619,7 @@
       "id": "rocambole-de-carne",
       "title": "Rocambole de Carne",
       "category": "food",
-      "subcategory": "Pratos",
+      "subcategory": "Comida",
       "flavorProfile": [
         "suculento",
         "caseiro",
@@ -3007,7 +2682,7 @@
       "id": "salpicao",
       "title": "Salpicão",
       "category": "food",
-      "subcategory": "Pratos",
+      "subcategory": "Comida",
       "flavorProfile": [
         "cremoso",
         "crocante",
@@ -3327,8 +3002,8 @@
     {
       "id": "coleslaw",
       "title": "Coleslaw",
-      "category": "food",
-      "subcategory": "Entradinhas",
+      "category": "bbq",
+      "subcategory": "Acompanhamentos",
       "flavorProfile": [
         "crocante",
         "cremoso",
@@ -3341,9 +3016,10 @@
       "servingLabel": "porções",
       "difficulty": "Fácil",
       "tags": [
-        "Entradinhas",
+        "BBQ",
+        "Acompanhamentos",
         "Salada",
-        "Acompanhamento"
+        "Fresco"
       ],
       "image": "",
       "ingredients": [
@@ -3657,6 +3333,680 @@
         "Asse cada tortilha em frigideira seca bem quente por 40 segundos de cada lado até surgirem bolhas douradas."
       ],
       "tips": "Para transformar em nachos crocantes, corte em triângulos, pincele azeite e sal e asse por 6 min."
+    },
+    {
+      "id": "sweet-corn",
+      "title": "Sweet Corn",
+      "category": "bbq",
+      "subcategory": "Acompanhamentos",
+      "flavorProfile": [
+        "adocicado",
+        "amanteigado",
+        "cremoso",
+        "bbq"
+      ],
+      "description": "Milho doce salteado na manteiga com toque de açúcar mascavo, creme leve e pimenta-do-reino — clássico acompanhamento de churrasco americano.",
+      "prepTime": "15 min",
+      "servings": 4,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Acompanhamentos",
+        "Milho",
+        "Clássico"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 400,
+          "unit": "g",
+          "item": "Milho doce em grãos (fresco cozido ou congelado)"
+        },
+        {
+          "amount": 40,
+          "unit": "g",
+          "item": "Manteiga sem sal"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de sopa",
+          "item": "Açúcar mascavo ou mel"
+        },
+        {
+          "amount": 60,
+          "unit": "ml",
+          "item": "Creme de leite ou cream cheese"
+        },
+        {
+          "amount": 1,
+          "unit": "pitada",
+          "item": "Sal, pimenta-do-reino e páprica defumada"
+        }
+      ],
+      "steps": [
+        "Derreta a manteiga em frigideira larga ou panela de ferro em fogo médio.",
+        "Salteie o milho doce por 4 min até começar a dourar levemente nas bordas.",
+        "Adicione o açúcar mascavo, sal, pimenta-do-reino e páprica defumada e mexa por 1 min.",
+        "Incorpore o creme de leite (ou cream cheese), reduza por 2 min até ficar brilhante e sirva quente."
+      ],
+      "tips": "Pode ir direto para o pit smoker numa assadeira de ferro por 20 min para pegar um leve toque defumado."
+    },
+    {
+      "id": "mac-and-cheese",
+      "title": "Mac & Cheese",
+      "category": "bbq",
+      "subcategory": "Acompanhamentos",
+      "flavorProfile": [
+        "cremoso",
+        "queijo",
+        "conforto",
+        "bbq"
+      ],
+      "description": "Massa tipo cotovelo envolta em molho cremoso de cheddar e parmesão com toque de mostarda e páprica.",
+      "prepTime": "25 min",
+      "servings": 6,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Acompanhamentos",
+        "Massa",
+        "Queijo"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 350,
+          "unit": "g",
+          "item": "Macarrão tipo cotovelo (elbow) ou caracolinho"
+        },
+        {
+          "amount": 40,
+          "unit": "g",
+          "item": "Manteiga"
+        },
+        {
+          "amount": 30,
+          "unit": "g",
+          "item": "Farinha de trigo"
+        },
+        {
+          "amount": 500,
+          "unit": "ml",
+          "item": "Leite integral morno"
+        },
+        {
+          "amount": 200,
+          "unit": "g",
+          "item": "Queijo cheddar ralado"
+        },
+        {
+          "amount": 100,
+          "unit": "g",
+          "item": "Queijo muçarela ou gruyère ralado"
+        },
+        {
+          "amount": 50,
+          "unit": "g",
+          "item": "Queijo parmesão ralado"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Mostarda dijon ou amarela + páprica defumada e noz-moscada"
+        }
+      ],
+      "steps": [
+        "Cozinhe o macarrão em água salgada até ficar al dente (1 min antes do ponto) e escorra.",
+        "Derreta a manteiga na panela, junte a farinha e mexa por 1 min para formar um roux claro.",
+        "Adicione o leite morno aos poucos mexendo com fouet até engrossar em um bechamel liso.",
+        "Abaixe o fogo, misture os queijos, a mostarda, a páprica, sal e noz-moscada até derreter por completo.",
+        "Envolva o macarrão no molho e sirva cremoso (ou leve ao forno/pit por 15 min para gratinar)."
+      ],
+      "tips": "Guarde uma porção fria na geladeira se quiser preparar o Bolinho de Mac & Cheese no dia seguinte."
+    },
+    {
+      "id": "bolinho-mac-and-cheese",
+      "title": "Bolinho de Mac & Cheese",
+      "category": "bbq",
+      "subcategory": "Acompanhamentos",
+      "flavorProfile": [
+        "crocante",
+        "cremoso",
+        "queijo",
+        "petisco"
+      ],
+      "description": "Bolinhas crocantes de Mac & Cheese empanadas na farinha panko e fritas até dourar — petisco irresistível de BBQ.",
+      "prepTime": "30 min",
+      "servings": 6,
+      "servingLabel": "porções",
+      "difficulty": "Médio",
+      "tags": [
+        "BBQ",
+        "Acompanhamentos",
+        "Petisco",
+        "Queijo"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 500,
+          "unit": "g",
+          "item": "Mac & Cheese pronto e bem gelado (firme)"
+        },
+        {
+          "amount": 100,
+          "unit": "g",
+          "item": "Queijo muçarela ou cheddar em cubinhos (opcional para rechear)"
+        },
+        {
+          "amount": 100,
+          "unit": "g",
+          "item": "Farinha de trigo"
+        },
+        {
+          "amount": 2,
+          "unit": "un",
+          "item": "Ovos batidos com pitada de sal"
+        },
+        {
+          "amount": 150,
+          "unit": "g",
+          "item": "Farinha panko"
+        },
+        {
+          "amount": 500,
+          "unit": "ml",
+          "item": "Óleo para fritura por imersão"
+        }
+      ],
+      "steps": [
+        "Com o Mac & Cheese bem gelado e firme, modele bolinhas apertando bem com as mãos (se quiser, coloque 1 cubinho de queijo no centro).",
+        "Leve as bolinhas ao congelador por 20 min para firmarem.",
+        "Empane passando na farinha de trigo, nos ovos batidos e na farinha panko.",
+        "Frite em óleo quente (180 °C) por 2 a 3 min até ficarem bem douradas e crocantes.",
+        "Escorra em papel-toalha e sirva imediatamente com Molho Barbecue ou Maionese Temperada."
+      ],
+      "tips": "Empanar duas vezes (ovo + panko novamente) garante que o queijo não vaze durante a fritura."
+    },
+    {
+      "id": "feijao-adocicado",
+      "title": "Feijão Adocicado (BBQ Baked Beans)",
+      "category": "bbq",
+      "subcategory": "Acompanhamentos",
+      "flavorProfile": [
+        "agridoce",
+        "defumado",
+        "rico",
+        "bbq"
+      ],
+      "description": "Feijão branco cozido lentamente com bacon, cebola, açúcar mascavo, molho barbecue e mostarda — clássico do churrasco texano.",
+      "prepTime": "45 min",
+      "servings": 6,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Acompanhamentos",
+        "Defumado",
+        "Clássico"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 500,
+          "unit": "g",
+          "item": "Feijão branco cozido (ou 2 latas escorridas)"
+        },
+        {
+          "amount": 150,
+          "unit": "g",
+          "item": "Bacon em cubinhos"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cebola picada fina + 2 dentes de alho"
+        },
+        {
+          "amount": 150,
+          "unit": "ml",
+          "item": "Molho Barbecue do Pitmaster"
+        },
+        {
+          "amount": 3,
+          "unit": "colheres de sopa",
+          "item": "Açúcar mascavo (ou melaço de cana)"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de sopa",
+          "item": "Mostarda amarela + 1 colher de sopa de molho inglês"
+        },
+        {
+          "amount": 100,
+          "unit": "ml",
+          "item": "Caldo do cozimento ou água"
+        }
+      ],
+      "steps": [
+        "Doure o bacon em panela ou assadeira de ferro até ficar crocante.",
+        "Refogue a cebola e o alho na gordura do bacon até ficarem macios.",
+        "Adicione o feijão, o molho barbecue, o açúcar mascavo, a mostarda, o molho inglês e o caldo.",
+        "Cozinhe em fogo baixo (ou no pit smoker a 120 °C) por 30 a 40 min até o molho ficar espesso e brilhante."
+      ],
+      "tips": "Se colocar a assadeira de feijão no pit abaixo da costela ou do pulled pork, ela absorve os sucos defumados da carne."
+    },
+    {
+      "id": "arroz-amarelo",
+      "title": "Arroz Amarelo (Arroz Amarilho)",
+      "category": "bbq",
+      "subcategory": "Acompanhamentos",
+      "flavorProfile": [
+        "aromático",
+        "soltinho",
+        "temperado",
+        "bbq"
+      ],
+      "description": "Arroz soltinho perfumado com cúrcuma (açafrão-da-terra), alho, cebola e manteiga para acompanhar carnes defumadas.",
+      "prepTime": "25 min",
+      "servings": 6,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Acompanhamentos",
+        "Arroz",
+        "Clássico"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "xícaras",
+          "item": "Arroz branco tipo 1"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Manteiga ou azeite"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cebola pequena picada fina + 2 dentes de alho"
+        },
+        {
+          "amount": 1.5,
+          "unit": "colher de chá",
+          "item": "Cúrcuma (açafrão-da-terra) em pó"
+        },
+        {
+          "amount": 4,
+          "unit": "xícaras",
+          "item": "Caldo de legumes ou frango quente"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Sal + salsinha picada para finalizar"
+        }
+      ],
+      "steps": [
+        "Refogue a cebola e o alho na manteiga até ficarem translúcidos.",
+        "Adicione a cúrcuma e o arroz, mexendo por 1 a 2 min para envolver todos os grãos.",
+        "Despeje o caldo quente e o sal, misture uma vez e cozinhe em fogo baixo com a panela semitampada até secar.",
+        "Desligue o fogo, deixe descansar tampado por 5 min, solte com um garfo e finalize com salsinha."
+      ],
+      "tips": "Uma folha de louro no cozimento deixa o aroma ainda mais marcante."
+    },
+    {
+      "id": "mexican-rice",
+      "title": "Mexican Rice",
+      "category": "bbq",
+      "subcategory": "Acompanhamentos",
+      "flavorProfile": [
+        "temperado",
+        "tomate",
+        "aromático",
+        "bbq"
+      ],
+      "description": "Arroz mexicano tostado e cozido em caldo de tomate com cominho, páprica, alho e coentro fresco.",
+      "prepTime": "25 min",
+      "servings": 6,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Acompanhamentos",
+        "Arroz",
+        "Tex-Mex"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "xícaras",
+          "item": "Arroz branco longo"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Óleo ou azeite"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Cebola picada + 2 dentes de alho"
+        },
+        {
+          "amount": 200,
+          "unit": "g",
+          "item": "Tomate pelado ou molho de tomate rústico"
+        },
+        {
+          "amount": 3.5,
+          "unit": "xícaras",
+          "item": "Caldo de frango ou legumes quente"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Cominho em pó + páprica (e jalapeño opcional)"
+        },
+        {
+          "amount": 1,
+          "unit": "punhado",
+          "item": "Coentro fresco e suco de ½ limão para finalizar"
+        }
+      ],
+      "steps": [
+        "Aqueça o óleo e toste o arroz cru em fogo médio por 3 min mexendo até ficar levemente dourado.",
+        "Junte a cebola, o alho, o cominho e a páprica e refogue por 1 min.",
+        "Adicione o tomate, o caldo quente e ajuste o sal.",
+        "Tampe e cozinhe em fogo baixo por ~15 min até absorver todo o líquido.",
+        "Descanse 5 min tampado, solte com garfo e finalize com coentro e limão."
+      ],
+      "tips": "Tostar o arroz antes de colocar o líquido é o segredo para o Mexican Rice não empapar."
+    },
+    {
+      "id": "pickles-bbq",
+      "title": "Pickles (Pepino em Conserva)",
+      "category": "bbq",
+      "subcategory": "Acompanhamentos",
+      "flavorProfile": [
+        "ácido",
+        "crocante",
+        "agridoce",
+        "fresco"
+      ],
+      "description": "Pepino japonês fatiado em conserva rápida agridoce com vinagre, açúcar, mostarda em grão e endro — essencial para cortar a gordura do BBQ.",
+      "prepTime": "15 min",
+      "servings": 8,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Acompanhamentos",
+        "Conserva",
+        "Ácido"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "un",
+          "item": "Pepinos japoneses firmes fatiados em rodelas de 3 mm"
+        },
+        {
+          "amount": 200,
+          "unit": "ml",
+          "item": "Vinagre de álcool ou vinagre de maçã"
+        },
+        {
+          "amount": 200,
+          "unit": "ml",
+          "item": "Água filtrada"
+        },
+        {
+          "amount": 3,
+          "unit": "colheres de sopa",
+          "item": "Açúcar"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de sopa",
+          "item": "Sal"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Sementes de mostarda + grãos de pimenta + 1 dente de alho"
+        }
+      ],
+      "steps": [
+        "Acomode as rodelas de pepino com o alho e os grãos de mostarda e pimenta em um pote de vidro limpo.",
+        "Ferva a água, o vinagre, o açúcar e o sal até dissolver completamente.",
+        "Despeje a salmoura quente sobre os pepinos até cobrir tudo.",
+        "Deixe esfriar em temperatura ambiente, tampe e leve à geladeira (fica pronto em 2 horas e ainda melhor no dia seguinte)."
+      ],
+      "tips": "Sirva sempre ao lado de Brisket, Pulled Pork ou Pork Belly para equilibrar a gordura da carne."
+    },
+    {
+      "id": "cebola-roxa-conserva",
+      "title": "Cebola Roxa em Conserva",
+      "category": "bbq",
+      "subcategory": "Acompanhamentos",
+      "flavorProfile": [
+        "ácido",
+        "crocante",
+        "vibrante",
+        "fresco"
+      ],
+      "description": "Picles rápido de cebola roxa em meias-luas finas, rosa vibrante e crocante para carnes defumadas e sanduíches.",
+      "prepTime": "10 min",
+      "servings": 8,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Acompanhamentos",
+        "Conserva",
+        "Ácido"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "un",
+          "item": "Cebolas roxas fatiadas bem finas em meia-lua"
+        },
+        {
+          "amount": 150,
+          "unit": "ml",
+          "item": "Vinagre de maçã (ou vinagre de vinho tinto)"
+        },
+        {
+          "amount": 150,
+          "unit": "ml",
+          "item": "Água filtrada"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Açúcar"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Sal + grãos de pimenta-do-reino e 1 folha de louro"
+        }
+      ],
+      "steps": [
+        "Coloque as fatias de cebola roxa em um pote de vidro limpo.",
+        "Aqueça a água, o vinagre, o açúcar, o sal, a pimenta e o louro até levantar fervura e dissolver.",
+        "Despeje o líquido quente sobre as cebolas e pressione para ficarem submersas.",
+        "Espere esfriar e leve à geladeira — em 30 min já está pronta para servir."
+      ],
+      "tips": "Dura até 2 semanas na geladeira e combina perfeitamente com pulled pork e sanduíches de brisket."
+    },
+    {
+      "id": "abobora-moranga-assada",
+      "title": "Abóbora-Moranga Assada",
+      "category": "bbq",
+      "subcategory": "Acompanhamentos",
+      "flavorProfile": [
+        "caramelizado",
+        "adocicado",
+        "defumado",
+        "bbq"
+      ],
+      "description": "Gomos de abóbora-moranga assados com azeite, manteiga, alecrim, alho e toque de açúcar mascavo até caramelizar.",
+      "prepTime": "40 min",
+      "servings": 6,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Acompanhamentos",
+        "Assado",
+        "Vegetariano"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "kg",
+          "item": "Abóbora-moranga cortada em gomos grossos (com casca limpa)"
+        },
+        {
+          "amount": 3,
+          "unit": "colheres de sopa",
+          "item": "Azeite de oliva extra virgem"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Manteiga derretida (ou mel / açúcar mascavo)"
+        },
+        {
+          "amount": 3,
+          "unit": "dentes",
+          "item": "Alho amassados com casca"
+        },
+        {
+          "amount": 2,
+          "unit": "ramos",
+          "item": "Alecrim ou tomilho fresco + sal grosso e pimenta-do-reino"
+        }
+      ],
+      "steps": [
+        "Tempere os gomos de abóbora com azeite, manteiga, sal, pimenta, alho e ramos de alecrim.",
+        "Disponha em assadeira com a casca voltada para baixo.",
+        "Asse em forno a 200 °C (ou no pit smoker) por 35 a 45 min até ficar macia por dentro e caramelizada nas bordas.",
+        "Sirva quente direto na mesa do churrasco."
+      ],
+      "tips": "Uma pitada do próprio Dry Rub de BBQ por cima antes de assar cria uma crosta agridoce incrível."
+    },
+    {
+      "id": "maionese-temperada-bbq",
+      "title": "Maionese Temperada de BBQ",
+      "category": "bbq",
+      "subcategory": "Acompanhamentos",
+      "flavorProfile": [
+        "cremoso",
+        "temperado",
+        "fresco",
+        "bbq"
+      ],
+      "description": "Maionese cremosa da casa feita com Hellmann’s ou Heinz, creme de leite e mix de especiarias — base curinga para a mesa de BBQ.",
+      "prepTime": "5 min",
+      "servings": 6,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Acompanhamentos",
+        "Molhos",
+        "Rápido"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 200,
+          "unit": "g",
+          "item": "Maionese (Hellmann’s ou Heinz)"
+        },
+        {
+          "amount": 100,
+          "unit": "g",
+          "item": "Creme de leite"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Mix de especiarias (páprica, alho em pó, limão e ervas)"
+        }
+      ],
+      "steps": [
+        "Em uma tigela, misture a maionese e o creme de leite até ficar bem liso e aerado.",
+        "Tempere com páprica, alho em pó, gotas de limão e ervas picadas a gosto.",
+        "Mantenha refrigerada até a hora de servir com carnes, batatas ou bolinho de Mac & Cheese."
+      ],
+      "tips": "Para uma versão defumada, use páprica defumada e 1 colher de chá de Molho Barbecue."
+    },
+    {
+      "id": "beterraba-com-pesto",
+      "title": "Beterraba com Molho Pesto",
+      "category": "bbq",
+      "subcategory": "Acompanhamentos",
+      "flavorProfile": [
+        "terroso",
+        "herbal",
+        "fresco",
+        "bbq"
+      ],
+      "description": "Beterrabas assadas macias e adocicadas servidas com generosas colheradas de Molho Pesto e toque cítrico.",
+      "prepTime": "45 min",
+      "servings": 4,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Acompanhamentos",
+        "Vegetariano",
+        "Fresco"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 4,
+          "unit": "un",
+          "item": "Beterrabas médias lavadas"
+        },
+        {
+          "amount": 4,
+          "unit": "colheres de sopa",
+          "item": "Molho Pesto fresco"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Azeite de oliva + sal e pimenta-do-reino"
+        },
+        {
+          "amount": 30,
+          "unit": "g",
+          "item": "Nozes picadas ou queijo parmesão/feta esfarelado (opcional)"
+        }
+      ],
+      "steps": [
+        "Envolva as beterrabas com azeite e sal em papel-alumínio e asse a 200 °C (ou na brasa/pit) por 45 a 55 min até ficarem macias ao espetar.",
+        "Descasque ainda mornas, corte em gomos ou rodelas grossas.",
+        "Disponha em uma travessa, regue com o Molho Pesto e finalize com nozes ou queijo se desejar."
+      ],
+      "tips": "Use a sua receita de Molho Pesto (na aba Comidas > Molhos) para preparar na hora."
     }
   ]
 }

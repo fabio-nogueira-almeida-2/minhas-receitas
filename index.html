@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Caderno de Receitas — Drinks, Comidas &amp; American Barbecue</title>
+  <title>My Receipts - Drinks, Comida e BBQ</title>
   <meta name="description" content="Caderno interativo de receitas dividido em American Barbecue, Drinks e Comidas." />
   <meta name="theme-color" content="#1E1915" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -70,7 +70,6 @@
           <button type="button" class="nav-link" data-section="food" id="nav-food">Comidas</button>
           <button type="button" class="nav-link" data-section="bbq" id="nav-bbq">American Barbecue</button>
           <button type="button" class="nav-link" data-section="favorites" id="nav-favorites">Favoritas</button>
-          <button type="button" class="nav-link" data-section="pantry" id="nav-pantry">Tenho em Casa</button>
         </nav>
 
         <div class="topbar-actions">
@@ -116,11 +115,14 @@
           <button type="button" class="util-pill" data-section="favorites" id="pill-favorites">
             Favoritas <span class="tab-count" id="count-favorites">0</span>
           </button>
-          <button type="button" class="util-pill" data-section="pantry" id="pill-pantry">
-            Tenho em Casa
-          </button>
         </div>
       </section>
+
+      <!-- Per-Category Submenu (Receitas / Tenho em Casa) -->
+      <nav class="category-submenu-bar" id="category-submenu-bar" aria-label="Submenu da categoria">
+        <button type="button" class="submenu-tab is-active" data-subview="list" id="subtab-list">Receitas</button>
+        <button type="button" class="submenu-tab" data-subview="pantry" id="subtab-pantry">Tenho em Casa</button>
+      </nav>
 
       <!-- VIEW 1: Drinks / Comidas / Favoritas Catalog (Strictly Isolated per Category) -->
       <section class="view-section" id="view-catalog">
@@ -133,6 +135,14 @@
             <button type="button" class="vtoggle-btn is-active" data-visual="photo" id="btn-visual-photo" title="Mostrar foto de referência">Foto</button>
             <button type="button" class="vtoggle-btn" data-visual="illustration" id="btn-visual-illustration" title="Mostrar ilustração de coquetelaria">Ilustração</button>
           </div>
+        </div>
+
+        <!-- Food Subcategories (Comida / Entradinhas / Molhos) -->
+        <div class="subcat-bar" id="food-subcat-bar" hidden role="group" aria-label="Subcategorias de Comidas">
+          <button type="button" class="subcat-pill is-active" data-food-subcat="all">Todas <span class="subcat-count" id="fsub-all">0</span></button>
+          <button type="button" class="subcat-pill" data-food-subcat="Comida">Comida <span class="subcat-count" id="fsub-comida">0</span></button>
+          <button type="button" class="subcat-pill" data-food-subcat="Entradinhas">Entradinhas <span class="subcat-count" id="fsub-entradinhas">0</span></button>
+          <button type="button" class="subcat-pill" data-food-subcat="Molhos">Molhos <span class="subcat-count" id="fsub-molhos">0</span></button>
         </div>
 
         <!-- Search & Category-Specific Tags -->
@@ -171,7 +181,6 @@
           <div class="bbq-hero-content">
             <span class="bbq-kicker">Pit Smoker &middot; Low &amp; Slow</span>
             <h2 class="bbq-title">American Barbecue</h2>
-            <p class="bbq-lead">Tudo sobre defumação no pit: temperaturas internas de 10 cortes, distribuição nas grelhas, calculadora de Spritz, regras de envelopamento e suas receitas de BBQ.</p>
             <div class="bbq-kpi-row">
               <div class="bbq-kpi">
                 <span>Temperatura do Pit</span>
@@ -272,7 +281,7 @@
             <div class="bbq-panel-header">
               <div>
                 <h3>Quando começar a embalar?</h3>
-                <p>Avalie estes 3 sinais antes de envelopar a carne.</p>
+                <p>Avalie estes 3 sinais antes de envelopar em papel butcher ou alumínio.</p>
               </div>
             </div>
             <ul class="bbq-checklist">
@@ -322,8 +331,48 @@
                   <span>A sonda deve entrar na carne com total facilidade, sem resistência (sensação de manteiga).</span>
                 </div>
               </li>
+              <li>
+                <span class="bbq-step-badge">3</span>
+                <div>
+                  <strong>Descanso obrigatório (20 min)</strong>
+                  <span>Deixe a peça descansar embalada por 20 min antes de fatiar contra as fibras.</span>
+                </div>
+              </li>
             </ul>
           </div>
+        </div>
+
+        <!-- Panel 3.5: Preparo Padrão de Carne Defumada (Low & Slow) -->
+        <div class="bbq-panel">
+          <div class="bbq-panel-header">
+            <div>
+              <h3>Preparo Padrão de Carne Defumada (Low &amp; Slow)</h3>
+              <p>Brisket, Costela Bovina, Cupim ou Maminha (~1,5 kg por peça).</p>
+            </div>
+          </div>
+          <ul class="bbq-checklist">
+            <li>
+              <span class="bbq-step-badge">1</span>
+              <div>
+                <strong>Binder &amp; Dry Rub</strong>
+                <span>Pincele 1 colher (sopa) de mostarda amarela na peça e cubra com 2 colheres (sopa) de sal de parrilha + pimenta-do-reino grossa, 1 colher (sopa) de páprica defumada e 1 colher (chá) de alho em pó, cebola em pó e açúcar mascavo.</span>
+              </div>
+            </li>
+            <li>
+              <span class="bbq-step-badge">2</span>
+              <div>
+                <strong>Pit estabilizado com fumaça limpa (110 °C – 130 °C)</strong>
+                <span>Coloque a carne bovina na grelha de cima (e a costela iniciando embaixo, perto da Firebox).</span>
+              </div>
+            </li>
+            <li>
+              <span class="bbq-step-badge">3</span>
+              <div>
+                <strong>Spritz, Envelopamento &amp; Descanso</strong>
+                <span>Após firmar o bark, borrife Spritz apenas na carne; no Stall (~72 °C) envolva em papel butcher ou alumínio até atingir a temperatura alvo com sonda entrando fácil e descanse embalada por 20 min antes de fatiar contra as fibras.</span>
+              </div>
+            </li>
+          </ul>
         </div>
 
         <!-- Panel 4: Exclusively American Barbecue Recipes -->
@@ -331,7 +380,12 @@
           <div class="bbq-panel-header">
             <div>
               <h3>Receitas de American Barbecue</h3>
-              <p>Cortes defumados, rubs, molhos e acompanhamentos exclusivos de BBQ.</p>
+            </div>
+            <div class="subcat-bar" id="bbq-subcat-bar" role="group" aria-label="Filtrar receitas de BBQ">
+              <button type="button" class="subcat-pill is-active" data-bbq-subcat="all">Todas <span class="subcat-count" id="bsub-all">0</span></button>
+              <button type="button" class="subcat-pill" data-bbq-subcat="Cortes &amp; Defumados">Cortes <span class="subcat-count" id="bsub-cortes">0</span></button>
+              <button type="button" class="subcat-pill" data-bbq-subcat="Molhos &amp; Rubs">Molhos &amp; Rubs <span class="subcat-count" id="bsub-molhos">0</span></button>
+              <button type="button" class="subcat-pill" data-bbq-subcat="Acompanhamentos">Acompanhamentos <span class="subcat-count" id="bsub-acomp">0</span></button>
             </div>
           </div>
           <div class="recipe-grid" id="bbq-recipe-grid"></div>
@@ -356,12 +410,12 @@
         </div>
       </section>
 
-      <!-- VIEW 3: Pantry ("Tenho em Casa") -->
+      <!-- VIEW 3: Pantry ("Tenho em Casa" — Scoped per Active Category) -->
       <section class="view-section" id="view-pantry" hidden>
         <div class="pantry-header">
           <div>
-            <h2 class="section-heading">O que você tem em casa?</h2>
-            <p class="section-sub">Toque nos ingredientes disponíveis para ver quais receitas da sua lista combinam.</p>
+            <h2 class="section-heading" id="pantry-heading">Tenho em Casa — Drinks</h2>
+            <p class="section-sub" id="pantry-sub">Toque nos ingredientes disponíveis para ver quais receitas desta categoria combinam.</p>
           </div>
           <button type="button" class="btn btn-sm btn-outline" id="btn-clear-pantry" hidden>Limpar seleção</button>
         </div>

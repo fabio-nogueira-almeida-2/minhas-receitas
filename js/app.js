@@ -44,7 +44,10 @@ const CATEGORY_META = {
 const state = {
   recipes: [],
   favorites: new Set(),
-  activeSection: 'drink',      // 'drink' | 'food' | 'bbq' | 'favorites' | 'pantry'
+  activeSection: 'drink',      // 'drink' | 'food' | 'bbq' | 'favorites'
+  activeSubview: 'list',       // 'list' | 'pantry' (submenu inside drink, food, bbq)
+  foodSubcategory: 'all',      // 'all' | 'Comida' | 'Entradinhas' | 'Molhos'
+  bbqSubcategory: 'all',       // 'all' | 'Cortes & Defumados' | 'Molhos & Rubs' | 'Acompanhamentos'
   selectedTag: '',
   searchQuery: '',
   visualMode: 'photo',         // 'photo' | 'illustration'
@@ -160,11 +163,14 @@ function persistFavorites() {
 // Rendering: Guaranteed Non-Blank Media, Cards, Tags, Counts
 // ============================================================================
 
-function renderMediaBlock(recipe, forceMode = null) {
+function isIllustrationOnly(recipe, forceMode = null) {
   const mode = forceMode || (recipe.category === 'drink' ? state.visualMode : 'photo');
   const hasPhoto = Boolean(recipe.image && recipe.image.trim());
+  return mode === 'illustration' || !hasPhoto;
+}
 
-  if (mode === 'illustration' || !hasPhoto) {
+function renderMediaBlock(recipe, forceMode = null) {
+  if (isIllustrationOnly(recipe, forceMode)) {
     return `<div class="card-illustration-wrap">${renderRecipeIllustration(recipe)}</div>`;
   }
 
@@ -174,18 +180,31 @@ function renderMediaBlock(recipe, forceMode = null) {
 
 function updateCounts() {
   const drinks = state.recipes.filter((r) => r.category === 'drink').length;
-  const foods = state.recipes.filter((r) => r.category === 'food').length;
-  const bbq = state.recipes.filter((r) => r.category === 'bbq').length;
+  const foodList = state.recipes.filter((r) => r.category === 'food');
+  const bbqList = state.recipes.filter((r) => r.category === 'bbq');
   const favs = state.recipes.filter((r) => state.favorites.has(r.id)).length;
 
-  const elDrink = $('#count-drink');
-  const elFood = $('#count-food');
-  const elBbq = $('#count-bbq');
-  const elFav = $('#count-favorites');
-  if (elDrink) elDrink.textContent = drinks;
-  if (elFood) elFood.textContent = foods;
-  if (elBbq) elBbq.textContent = bbq;
-  if (elFav) elFav.textContent = favs;
+  const setText = (sel, val) => {
+    const el = $(sel);
+    if (el) el.textContent = val;
+  };
+
+  setText('#count-drink', drinks);
+  setText('#count-food', foodList.length);
+  setText('#count-bbq', bbqList.length);
+  setText('#count-favorites', favs);
+
+  // Food subcategory counts
+  setText('#fsub-all', foodList.length);
+  setText('#fsub-comida', foodList.filter((r) => r.subcategory === 'Comida').length);
+  setText('#fsub-entradinhas', foodList.filter((r) => r.subcategory === 'Entradinhas').length);
+  setText('#fsub-molhos', foodList.filter((r) => r.subcategory === 'Molhos').length);
+
+  // BBQ subcategory counts
+  setText('#bsub-all', bbqList.length);
+  setText('#bsub-cortes', bbqList.filter((r) => r.subcategory === 'Cortes & Defumados').length);
+  setText('#bsub-molhos', bbqList.filter((r) => r.subcategory === 'Molhos & Rubs').length);
+  setText('#bsub-acomp', bbqList.filter((r) => r.subcategory === 'Acompanhamentos').length);
 }
 
 function renderTagStrip() {
@@ -194,7 +213,11 @@ function renderTagStrip() {
 
   const relevant = state.recipes.filter((r) => {
     if (state.activeSection === 'drink') return r.category === 'drink';
-    if (state.activeSection === 'food') return r.category === 'food';
+    if (state.activeSection === 'food') {
+      if (r.category !== 'food') return false;
+      if (state.foodSubcategory !== 'all' && r.subcategory !== state.foodSubcategory) return false;
+      return true;
+    }
     if (state.activeSection === 'favorites') return state.favorites.has(r.id);
     return false;
   });
@@ -227,7 +250,10 @@ function getFilteredRecipes() {
   const q = norm(state.searchQuery);
   return state.recipes.filter((r) => {
     if (state.activeSection === 'drink' && r.category !== 'drink') return false;
-    if (state.activeSection === 'food' && r.category !== 'food') return false;
+    if (state.activeSection === 'food') {
+      if (r.category !== 'food') return false;
+      if (state.foodSubcategory !== 'all' && r.subcategory !== state.foodSubcategory) return false;
+    }
     if (state.activeSection === 'favorites' && !state.favorites.has(r.id)) return false;
     if (state.selectedTag && !(r.tags || []).includes(state.selectedTag)) return false;
 
@@ -250,6 +276,7 @@ function buildRecipeCardHtml(recipe, matchLabel = '') {
   const isFav = state.favorites.has(recipe.id);
   const badgeClass = getCategoryBadgeClass(recipe.category);
   const badgeLabel = getCategoryLabel(recipe.category);
+  const illusClass = isIllustrationOnly(recipe) ? ' is-illustration-only' : '';
   const tagsHtml = (recipe.tags || [])
     .slice(0, 3)
     .map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`)
@@ -257,7 +284,7 @@ function buildRecipeCardHtml(recipe, matchLabel = '') {
 
   return `
     <article class="recipe-card" data-recipe-id="${escapeHtml(recipe.id)}" tabindex="0" role="button" aria-label="Abrir receita ${escapeHtml(recipe.title)}">
-      <div class="card-media">
+      <div class="card-media${illusClass}">
         ${renderMediaBlock(recipe)}
         <div class="card-top-overlay">
           <span class="cat-badge ${badgeClass}">${badgeLabel}</span>
@@ -293,12 +320,20 @@ function renderCatalog() {
   const caption = $('#catalog-caption');
   const searchInput = $('#search-input');
   const visualWrap = $('#visual-toggle-wrap');
+  const foodSubBar = $('#food-subcat-bar');
 
   if (heading) heading.textContent = meta.title;
   if (caption) caption.textContent = meta.caption;
   if (searchInput) searchInput.placeholder = meta.placeholder;
   // Photo/Illustration switcher is specific to Drinks
   if (visualWrap) visualWrap.hidden = state.activeSection !== 'drink';
+  // Subcategory filter bar (Comida / Entradinhas / Molhos) is specific to Comidas
+  if (foodSubBar) {
+    foodSubBar.hidden = state.activeSection !== 'food';
+    $$('[data-food-subcat]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.foodSubcat === state.foodSubcategory);
+    });
+  }
 
   renderTagStrip();
 
@@ -320,27 +355,46 @@ function renderCatalog() {
 }
 
 // ============================================================================
-// Pantry ("Tenho em Casa") View
+// Pantry ("Tenho em Casa") Submenu — Strictly Scoped per Category
 // ============================================================================
 
-const COMMON_PANTRY_ITEMS = [
-  'Gin', 'Campari', 'Vermute', 'Whisky', 'Bourbon', 'Jack Daniel’s', 'Vodka', 'Cachaça', 'Pisco', 'Ouzo', 'Tônica',
-  'Limão', 'Laranja', 'Maracujá', 'Gengibre', 'Café', 'Hortelã', 'Manjericão', 'Alecrim',
-  'Carne', 'Carne seca', 'Bacon', 'Frango', 'Porco', 'Gorgonzola', 'Parmesão', 'Batata',
-  'Tomate', 'Pimentão', 'Abobrinha', 'Repolho', 'Milho', 'Farinha', 'Azeite', 'Vinagre de maçã'
-];
+const PANTRY_ITEMS_BY_CATEGORY = {
+  drink: [
+    'Gin', 'Campari', 'Vermute', 'Whisky', 'Bourbon', 'Jack Daniel’s', 'Vodka', 'Cachaça', 'Pisco', 'Ouzo',
+    'Tônica', 'Água com gás', 'Limão', 'Laranja', 'Maracujá', 'Gengibre', 'Café', 'Angostura', 'Hortelã', 'Água de coco'
+  ],
+  food: [
+    'Carne', 'Carne seca', 'Frango', 'Porco', 'Bacon', 'Gorgonzola', 'Parmesão', 'Muçarela',
+    'Manjericão', 'Tomate', 'Pimentão', 'Abobrinha', 'Batata', 'Milho', 'Farinha', 'Azeite', 'Maionese', 'Limão', 'Vinho'
+  ],
+  bbq: [
+    'Porco', 'Bacon', 'Ketchup', 'Mostarda', 'Açúcar mascavo', 'Vinagre de maçã', 'Molho inglês',
+    'Maionese', 'Creme de leite', 'Milho', 'Cheddar', 'Macarrão', 'Feijão', 'Arroz', 'Repolho', 'Pepino', 'Cebola roxa', 'Abóbora', 'Beterraba', 'Pesto'
+  ]
+};
 
 function renderPantryView() {
   const chipsContainer = $('#pantry-chips');
   const clearBtn = $('#btn-clear-pantry');
   const header = $('#pantry-results-header');
   const grid = $('#pantry-grid');
+  const pantryHeading = $('#pantry-heading');
+  const pantrySub = $('#pantry-sub');
 
-  // Merge common pantry staples with ingredients actually found in user recipes
-  const dynamicItems = new Set(COMMON_PANTRY_ITEMS);
-  state.recipes.forEach((r) => {
-    if (r.baseSpirit) dynamicItems.add(r.baseSpirit);
-  });
+  const scopeCat = ['drink', 'food', 'bbq'].includes(state.activeSection) ? state.activeSection : 'drink';
+  const scopeMeta = CATEGORY_META[scopeCat] || { title: 'Drinks' };
+  const scopedRecipes = state.recipes.filter((r) => r.category === scopeCat);
+
+  if (pantryHeading) pantryHeading.textContent = `Tenho em Casa — ${scopeMeta.title}`;
+  if (pantrySub) pantrySub.textContent = `Selecione os ingredientes que você tem para ver quais receitas de ${scopeMeta.title} combinam.`;
+
+  const baseItems = PANTRY_ITEMS_BY_CATEGORY[scopeCat] || [];
+  const dynamicItems = new Set(baseItems);
+  if (scopeCat === 'drink') {
+    scopedRecipes.forEach((r) => {
+      if (r.baseSpirit) dynamicItems.add(r.baseSpirit);
+    });
+  }
 
   chipsContainer.innerHTML = [...dynamicItems]
     .map((item) => {
@@ -352,15 +406,15 @@ function renderPantryView() {
   clearBtn.hidden = state.pantrySelected.size === 0;
 
   if (state.pantrySelected.size === 0) {
-    header.textContent = 'Selecione 1 ou mais ingredientes acima para descobrir quais das suas receitas combinam.';
-    grid.innerHTML = state.recipes.slice(0, 6).map((r) => buildRecipeCardHtml(r)).join('');
+    header.textContent = `Selecione 1 ou mais ingredientes acima para filtrar suas receitas de ${scopeMeta.title}.`;
+    grid.innerHTML = scopedRecipes.slice(0, 6).map((r) => buildRecipeCardHtml(r)).join('');
     return;
   }
 
   const chosen = [...state.pantrySelected].map(norm);
-  const scored = state.recipes
+  const scored = scopedRecipes
     .map((r) => {
-      const ingText = norm([r.title, r.baseSpirit, ...(r.ingredients || []).map((i) => i.item)].join(' '));
+      const ingText = norm([r.title, r.baseSpirit, r.subcategory, ...(r.ingredients || []).map((i) => i.item)].join(' '));
       const hits = chosen.filter((c) => ingText.includes(c)).length;
       return { recipe: r, hits };
     })
@@ -368,21 +422,21 @@ function renderPantryView() {
     .sort((a, b) => b.hits - a.hits);
 
   if (scored.length === 0) {
-    header.innerHTML = 'Nenhuma receita da sua lista usa esses ingredientes. <button type="button" class="text-link" id="btn-pantry-discover-inline">Buscar receitas fora da lista com eles &rarr;</button>';
+    header.innerHTML = `Nenhuma receita de ${escapeHtml(scopeMeta.title)} usa esses ingredientes. <button type="button" class="text-link" id="btn-pantry-discover-inline">Buscar receitas fora da lista com eles &rarr;</button>`;
     grid.innerHTML = '';
     const inlineBtn = $('#btn-pantry-discover-inline');
     if (inlineBtn) {
       inlineBtn.addEventListener('click', () => {
         openDiscoverModal({
           query: `Receitas usando ${[...state.pantrySelected].join(', ')}`,
-          typeFilter: 'all'
+          typeFilter: scopeCat === 'drink' ? 'drink' : 'food'
         });
       });
     }
     return;
   }
 
-  header.textContent = `${scored.length} receita(s) da sua lista combinam com sua seleção:`;
+  header.textContent = `${scored.length} receita(s) de ${scopeMeta.title} combinam com sua seleção:`;
   grid.innerHTML = scored
     .map(({ recipe, hits }) => {
       const label = hits === chosen.length ? 'Combinação perfeita' : `${hits}/${chosen.length} ingredientes`;
@@ -534,8 +588,10 @@ function renderRecipeDetailBody(recipe) {
   const ingredientsHeading = recipe.ingredientsHeading || 'Ingredientes';
   const stepsHeading = recipe.stepsHeading || 'Modo de Preparo';
 
+  const detailIllusClass = isIllustrationOnly(recipe, effectiveVisual) ? ' is-illustration-only' : '';
+
   $('#detail-body').innerHTML = `
-    <div class="detail-hero">
+    <div class="detail-hero${detailIllusClass}">
       ${renderMediaBlock(recipe, effectiveVisual)}
       ${visualSwitchHtml}
     </div>
@@ -862,38 +918,84 @@ function renderBbqView() {
   renderBbqTemps();
   renderBbqSpritz();
 
+  $$('[data-bbq-subcat]').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.bbqSubcat === state.bbqSubcategory);
+  });
+
   const bbqGrid = $('#bbq-recipe-grid');
   if (!bbqGrid) return;
   // Strictly show only recipes categorized as 'bbq' — never mix with Comidas or Drinks
-  const bbqRecipes = state.recipes.filter((r) => r.category === 'bbq');
+  const bbqRecipes = state.recipes.filter((r) => {
+    if (r.category !== 'bbq') return false;
+    if (state.bbqSubcategory !== 'all' && r.subcategory !== state.bbqSubcategory) return false;
+    return true;
+  });
   bbqGrid.innerHTML = bbqRecipes.map((r) => buildRecipeCardHtml(r)).join('');
 }
 
+function updateSectionVisibility() {
+  const isPantry = state.activeSubview === 'pantry' && ['drink', 'food', 'bbq'].includes(state.activeSection);
+  const isCatalogSection = !isPantry && (state.activeSection === 'drink' || state.activeSection === 'food' || state.activeSection === 'favorites');
+  const isBbqMain = !isPantry && state.activeSection === 'bbq';
+
+  $('#view-catalog').hidden = !isCatalogSection;
+  $('#view-bbq').hidden = !isBbqMain;
+  $('#view-pantry').hidden = !isPantry;
+
+  // Submenu bar ("Receitas" / "Tenho em Casa") is shown under Drinks, Comidas, and American Barbecue
+  const submenuBar = $('#category-submenu-bar');
+  if (submenuBar) {
+    submenuBar.hidden = !['drink', 'food', 'bbq'].includes(state.activeSection);
+    const listBtn = $('#subtab-list');
+    if (listBtn) {
+      listBtn.textContent = state.activeSection === 'bbq' ? 'Guia & Receitas' : 'Receitas';
+    }
+    $$('.submenu-tab').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.subview === (isPantry ? 'pantry' : 'list'));
+    });
+  }
+}
+
 function renderActiveSection() {
-  if (state.activeSection === 'bbq') renderBbqView();
-  else if (state.activeSection === 'pantry') renderPantryView();
-  else renderCatalog();
+  updateSectionVisibility();
+  if (state.activeSubview === 'pantry' && ['drink', 'food', 'bbq'].includes(state.activeSection)) {
+    renderPantryView();
+  } else if (state.activeSection === 'bbq') {
+    renderBbqView();
+  } else {
+    renderCatalog();
+  }
+}
+
+function switchSubview(subview, { scroll = false } = {}) {
+  const nextSub = subview === 'pantry' ? 'pantry' : 'list';
+  state.activeSubview = nextSub;
+  renderActiveSection();
+  if (scroll) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }
 
 function switchSection(section, { scroll = true } = {}) {
-  const valid = ['drink', 'food', 'bbq', 'favorites', 'pantry'];
+  const valid = ['drink', 'food', 'bbq', 'favorites'];
   const next = valid.includes(section) ? section : 'drink';
   const changed = state.activeSection !== next;
   state.activeSection = next;
 
   if (changed) {
+    state.activeSubview = 'list';
+    state.pantrySelected.clear();
     state.selectedTag = '';
     state.searchQuery = '';
+    state.foodSubcategory = 'all';
+    state.bbqSubcategory = 'all';
     const searchInput = $('#search-input');
     const searchClear = $('#search-clear');
     if (searchInput) searchInput.value = '';
     if (searchClear) searchClear.hidden = true;
+  } else if (state.activeSubview === 'pantry') {
+    state.activeSubview = 'list';
   }
-
-  const isCatalogSection = next === 'drink' || next === 'food' || next === 'favorites';
-  $('#view-catalog').hidden = !isCatalogSection;
-  $('#view-bbq').hidden = next !== 'bbq';
-  $('#view-pantry').hidden = next !== 'pantry';
 
   // Sync active state across desktop nav, 3-pillar switcher, utility pills, and mobile bottom nav
   $$('[data-section]').forEach((el) => {
@@ -932,7 +1034,7 @@ async function shareContent({ title, text, url }) {
 
 function bindEvents() {
   // Guaranteed never-blank fallback: if ANY recipe or discovery image fails to load,
-  // swap it immediately for a tailored editorial SVG illustration.
+  // swap it immediately for a tailored editorial SVG illustration at half height.
   document.addEventListener('error', (e) => {
     const img = e.target;
     if (!img || img.tagName !== 'IMG') return;
@@ -944,6 +1046,9 @@ function bindEvents() {
           category: img.dataset.fallbackCat || 'food',
           title: img.dataset.fallbackTitle || img.alt || ''
         };
+
+    const mediaBox = img.closest('.card-media, .detail-hero');
+    if (mediaBox) mediaBox.classList.add('is-illustration-only');
 
     const wrap = document.createElement('div');
     wrap.className = 'card-illustration-wrap';
@@ -966,6 +1071,28 @@ function bindEvents() {
   // Strict 3-Category & Utility Navigation (Desktop, Pillar Strip, Mobile Bottom Nav)
   $$('[data-section]').forEach((btn) => {
     btn.addEventListener('click', () => switchSection(btn.dataset.section));
+  });
+
+  // Per-Category Submenu ("Receitas" / "Tenho em Casa")
+  $$('.submenu-tab').forEach((btn) => {
+    btn.addEventListener('click', () => switchSubview(btn.dataset.subview));
+  });
+
+  // Food Subcategories (Todas / Comida / Entradinhas / Molhos)
+  $$('[data-food-subcat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.foodSubcategory = btn.dataset.foodSubcat;
+      state.selectedTag = '';
+      renderCatalog();
+    });
+  });
+
+  // BBQ Subcategories (Todas / Cortes / Molhos & Rubs / Acompanhamentos)
+  $$('[data-bbq-subcat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.bbqSubcategory = btn.dataset.bbqSubcat;
+      renderBbqView();
+    });
   });
 
   $$('[data-action="open-discover"]').forEach((btn) => {
@@ -1300,7 +1427,7 @@ function bindEvents() {
   // Footer Share
   $('#btn-footer-share').addEventListener('click', () => {
     shareContent({
-      title: 'Caderno de Receitas — Drinks, Comidas & American Barbecue',
+      title: 'My Receipts - Drinks, Comida e BBQ',
       text: 'Confira meu caderno interativo de receitas!',
       url: window.location.origin + window.location.pathname
     });
@@ -1348,10 +1475,10 @@ async function hydrateDrinkReferencePhotos() {
     }
   }
   if (updated && state.visualMode === 'photo') {
-    if (state.activeSection === 'drink' || state.activeSection === 'favorites') {
-      renderCatalog();
-    } else if (state.activeSection === 'pantry') {
+    if (state.activeSubview === 'pantry' && state.activeSection === 'drink') {
       renderPantryView();
+    } else if (state.activeSection === 'drink' || state.activeSection === 'favorites') {
+      renderCatalog();
     }
   }
 }
