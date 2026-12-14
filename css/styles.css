@@ -691,8 +691,8 @@ a {
 }
 
 .vtoggle-btn.is-active {
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
   box-shadow: var(--shadow-sm);
 }
 
@@ -2505,12 +2505,12 @@ a {
 }
 
 .submenu-tab:hover {
-  color: var(--ink-primary);
+  color: var(--ink);
 }
 
 .submenu-tab.is-active {
-  background: var(--surface);
-  color: var(--ink-primary);
+  background: var(--accent);
+  color: #FFFDF9;
   box-shadow: var(--shadow-sm);
 }
 
@@ -2544,13 +2544,18 @@ a {
 
 .subcat-pill:hover {
   border-color: var(--border-strong);
-  color: var(--ink-primary);
+  color: var(--ink);
 }
 
 .subcat-pill.is-active {
-  background: var(--ink-primary);
-  color: var(--surface);
-  border-color: var(--ink-primary);
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.subcat-pill.is-active .subcat-count {
+  opacity: 0.85;
+  color: inherit;
 }
 
 .subcat-count {
