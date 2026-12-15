@@ -2275,7 +2275,7 @@
       "id": "pao-enrolado-vovo-marilia",
       "title": "Pão Enrolado da Vovó Marília",
       "category": "food",
-      "subcategory": "Comida",
+      "subcategory": "Máquina de Pão",
       "flavorProfile": [
         "caseiro",
         "macio",
@@ -2288,6 +2288,7 @@
       "servingLabel": "fatias",
       "difficulty": "Médio",
       "tags": [
+        "Máquina de Pão",
         "Pratos",
         "Pães",
         "Caseiro",
@@ -2337,13 +2338,13 @@
         "Passe uma fina camada de manteiga sobre a massa e distribua o presunto, a muçarela, tomate, cebola e orégano.",
         "Enrole firme como um rocambole, acomode em assadeira untada, pincele gema misturada com um fio de óleo e leve ao forno preaquecido a 180 °C por ~30–35 min até dourar bem."
       ],
-      "tips": "Retire as sementes do tomate para manter a massa bem sequinha e fofinha por dentro."
+      "tips": "Na máquina de pão: coloque os líquidos (leite morno, óleo e ovos) primeiro, depois farinha, açúcar, sal e fermento no ciclo Massa para sovar e crescer; depois abra com o rolo, recheie, enrole e asse."
     },
     {
       "id": "pizza-massa-artesanal",
       "title": "Massa de Pizza Artesanal",
       "category": "food",
-      "subcategory": "Comida",
+      "subcategory": "Máquina de Pão",
       "flavorProfile": [
         "artesanal",
         "crocante",
@@ -2356,6 +2357,7 @@
       "servingLabel": "pizzas individuais",
       "difficulty": "Médio",
       "tags": [
+        "Máquina de Pão",
         "Pratos",
         "Pães",
         "Italiano",
@@ -2401,7 +2403,7 @@
         "Deixe fermentar coberta até dobrar de volume (ou maturar na geladeira por 12–24 h para ainda mais sabor).",
         "Abra com as mãos empurrando o ar para as bordas, cubra com seu molho e recheio favoritos e asse na temperatura máxima do forno."
       ],
-      "tips": "Use o multiplicador 2x ou 3x para fazer mais discos para receber amigos!",
+      "tips": "Na máquina de pão: coloque primeiro os líquidos (água gelada e azeite), depois a farinha, sal e açúcar nos cantos e o fermento por cima; selecione o ciclo Massa / Pizza.",
       "references": [
         {
           "label": "Vídeo de Referência 1 — Massa de Pizza (YouTube)",
@@ -2853,7 +2855,7 @@
       "id": "pao-de-pita",
       "title": "Greek Pita Bread (Pão de Pita)",
       "category": "food",
-      "subcategory": "Entradinhas",
+      "subcategory": "Máquina de Pão",
       "flavorProfile": [
         "macio",
         "artesanal",
@@ -2866,6 +2868,7 @@
       "servingLabel": "discos (~20 cm)",
       "difficulty": "Médio",
       "tags": [
+        "Máquina de Pão",
         "Entradinhas",
         "Pães",
         "Grego",
@@ -2925,7 +2928,7 @@
         "Abra cada porção com rolo em discos de aproximadamente 20 cm de diâmetro.",
         "Aqueça uma frigideira em fogo médio com gotas de azeite e doure cada disco por 1 a 2 min de cada lado."
       ],
-      "tips": "Mantenha os pães prontos embrulhados em um pano limpo para conservar o vapor e a maciez.",
+      "tips": "Na máquina de pão: você pode usar o ciclo Massa para sovar e fazer o primeiro descanso de 40 min; depois divida em 6 discos de ~20 cm e doure na frigideira.",
       "references": [
         {
           "label": "Vídeo de referência — Greek Pita Bread (YouTube)",
@@ -4208,7 +4211,7 @@
       "id": "iogurte-caseiro",
       "title": "Iogurte Natural Caseiro",
       "category": "food",
-      "subcategory": "Comida",
+      "subcategory": "Máquina de Pão",
       "flavorProfile": [
         "cremoso",
         "fresco",
@@ -4221,6 +4224,7 @@
       "servingLabel": "porções",
       "difficulty": "Fácil",
       "tags": [
+        "Máquina de Pão",
         "Caseiro",
         "Natural",
         "Rápido",
@@ -4246,7 +4250,7 @@
         "Tampe o recipiente, envolva em um pano de prato ou coloque no forno desligado por 8 a 12 horas até firmar.",
         "Leve à geladeira por pelo menos 4 horas antes de consumir."
       ],
-      "tips": "Use sempre um iogurte natural de apenas 2 ingredientes (leite + fermento) para garantir a fermentação e uma textura bem cremosa.",
+      "tips": "Na máquina de pão: aqueça/mornifique o leite (~45 °C), dissolva o iogurte natural de 2 ingredientes e use a função Iogurte da máquina por 8 a 12 horas; depois leve à geladeira.",
       "references": [
         {
           "label": "Vídeo de Referência — Iogurte Caseiro (YouTube Shorts)",
@@ -4258,7 +4262,7 @@
       "id": "pao-fermento-natural",
       "title": "Pão com Fermento Natural (Levain)",
       "category": "food",
-      "subcategory": "Comida",
+      "subcategory": "Máquina de Pão",
       "flavorProfile": [
         "artesanal",
         "crocante",
@@ -4271,6 +4275,7 @@
       "servingLabel": "pão grande",
       "difficulty": "Médio",
       "tags": [
+        "Máquina de Pão",
         "Pães",
         "Fermentação Natural",
         "Forno",

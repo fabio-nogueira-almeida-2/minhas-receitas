@@ -199,6 +199,7 @@ function updateCounts() {
   setText('#fsub-comida', foodList.filter((r) => r.subcategory === 'Comida').length);
   setText('#fsub-entradinhas', foodList.filter((r) => r.subcategory === 'Entradinhas').length);
   setText('#fsub-molhos', foodList.filter((r) => r.subcategory === 'Molhos').length);
+  setText('#fsub-maquina', foodList.filter((r) => r.subcategory === 'Máquina de Pão').length);
 
   // BBQ subcategory counts
   setText('#bsub-all', bbqList.length);

@@ -677,7 +677,8 @@
       ['fsub-all', 'all'],
       ['fsub-comida', 'Comida'],
       ['fsub-entradinhas', 'Entradinhas'],
-      ['fsub-molhos', 'Molhos']
+      ['fsub-molhos', 'Molhos'],
+      ['fsub-maquina', 'M\u00E1quina de P\u00E3o']
     ];
     var f;
     for (f = 0; f < fMap.length; f++) {
@@ -1360,7 +1361,8 @@
       ['fsub-all', 'all'],
       ['fsub-comida', 'Comida'],
       ['fsub-entradinhas', 'Entradinhas'],
-      ['fsub-molhos', 'Molhos']
+      ['fsub-molhos', 'Molhos'],
+      ['fsub-maquina', 'M\u00E1quina de P\u00E3o']
     ];
     var fs;
     for (fs = 0; fs < foodSubs.length; fs++) {
