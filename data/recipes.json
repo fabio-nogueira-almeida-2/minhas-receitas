@@ -3532,7 +3532,7 @@
     },
     {
       "id": "feijao-adocicado",
-      "title": "Feijão Adocicado (BBQ Baked Beans)",
+      "title": "Baked Beans (Feijão Adocicado)",
       "category": "bbq",
       "subcategory": "Acompanhamentos",
       "flavorProfile": [
@@ -3541,7 +3541,7 @@
         "rico",
         "bbq"
       ],
-      "description": "Feijão branco cozido lentamente com bacon, cebola, açúcar mascavo, molho barbecue e mostarda — clássico do churrasco texano.",
+      "description": "Feijão adocicado estilo American BBQ com bacon, cebola, pimentão verde, molho barbecue, açúcar mascavo, vinagre e mostarda.",
       "prepTime": "45 min",
       "servings": 6,
       "servingLabel": "porções",
@@ -3555,48 +3555,59 @@
       "image": "",
       "ingredients": [
         {
-          "amount": 500,
-          "unit": "g",
-          "item": "Feijão branco cozido (ou 2 latas escorridas)"
-        },
-        {
-          "amount": 150,
-          "unit": "g",
-          "item": "Bacon em cubinhos"
+          "amount": 8,
+          "unit": "fatias",
+          "item": "Bacon cortado ao meio"
         },
         {
           "amount": 1,
           "unit": "un",
-          "item": "Cebola picada fina + 2 dentes de alho"
+          "item": "Cebola média picada"
         },
         {
-          "amount": 150,
-          "unit": "ml",
-          "item": "Molho Barbecue do Pitmaster"
+          "amount": 0.5,
+          "unit": "un",
+          "item": "Pimentão verde médio picado"
         },
         {
           "amount": 3,
-          "unit": "colheres de sopa",
-          "item": "Açúcar mascavo (ou melaço de cana)"
+          "unit": "latas",
+          "item": "Feijão tipo pork and beans (28 oz / ~800 g cada)"
         },
         {
-          "amount": 1,
-          "unit": "colher de sopa",
-          "item": "Mostarda amarela + 1 colher de sopa de molho inglês"
+          "amount": 0.75,
+          "unit": "xícara",
+          "item": "Molho barbecue"
         },
         {
-          "amount": 100,
-          "unit": "ml",
-          "item": "Caldo do cozimento ou água"
+          "amount": 0.5,
+          "unit": "xícara",
+          "item": "Açúcar mascavo"
+        },
+        {
+          "amount": 0.25,
+          "unit": "xícara",
+          "item": "Vinagre de álcool ou vinagre de maçã"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de chá",
+          "item": "Mostarda seca em pó (ou 2 colheres de sopa de mostarda Dijon)"
         }
       ],
       "steps": [
-        "Doure o bacon em panela ou assadeira de ferro até ficar crocante.",
-        "Refogue a cebola e o alho na gordura do bacon até ficarem macios.",
-        "Adicione o feijão, o molho barbecue, o açúcar mascavo, a mostarda, o molho inglês e o caldo.",
-        "Cozinhe em fogo baixo (ou no pit smoker a 120 °C) por 30 a 40 min até o molho ficar espesso e brilhante."
+        "Doure as fatias de bacon em frigideira ou panela de ferro; reserve o bacon e use parte da gordura.",
+        "Refogue a cebola e o pimentão verde picados na gordura do bacon até ficarem macios.",
+        "Misture os feijões (pork and beans), o molho barbecue, o açúcar mascavo, o vinagre e a mostarda.",
+        "Transfira para uma assadeira, acomode as fatias de bacon por cima e asse no forno (ou no pit smoker a 120 °C) por 45 a 60 min até borbulhar e engrossar."
       ],
-      "tips": "Se colocar a assadeira de feijão no pit abaixo da costela ou do pulled pork, ela absorve os sucos defumados da carne."
+      "tips": "Se colocar a assadeira de feijão no pit abaixo da costela ou do pulled pork, ela absorve os sucos defumados da carne.",
+      "references": [
+        {
+          "label": "The Pioneer Woman — The Best Baked Beans Ever",
+          "url": "https://www.thepioneerwoman.com/food-cooking/recipes/a9890/the-best-baked-beans-ever/"
+        }
+      ]
     },
     {
       "id": "arroz-amarelo",
@@ -4007,6 +4018,147 @@
         "Disponha em uma travessa, regue com o Molho Pesto e finalize com nozes ou queijo se desejar."
       ],
       "tips": "Use a sua receita de Molho Pesto (na aba Comidas > Molhos) para preparar na hora."
+    },
+    {
+      "id": "bbq-hamburguer",
+      "title": "Hambúrguer BBQ (Defumado no Pit)",
+      "category": "bbq",
+      "subcategory": "Cortes & Defumados",
+      "flavorProfile": [
+        "defumado",
+        "suculento",
+        "intenso",
+        "bbq"
+      ],
+      "description": "Blend artesanal de acém, peito e gordura moldado entre 140 g e 170 g, preparado no pit smoker entre 100 °C e 110 °C até no máximo 70 °C internos.",
+      "prepTime": "35 min",
+      "pitTemp": "100 °C a 110 °C",
+      "servings": 4,
+      "servingLabel": "hambúrgueres",
+      "difficulty": "Fácil",
+      "tags": [
+        "BBQ",
+        "Burger",
+        "Carnes",
+        "Pit Smoker"
+      ],
+      "image": "",
+      "referenceTables": [
+        {
+          "title": "Proporção do Blend & Parâmetros",
+          "subtitle": "Receita original de BBQ",
+          "rows": [
+            {
+              "label": "Acém",
+              "value": "50%"
+            },
+            {
+              "label": "Peito bovino",
+              "value": "50%"
+            },
+            {
+              "label": "Gordura bovina",
+              "value": "+25%"
+            },
+            {
+              "label": "Peso por disco",
+              "value": "140 g a 170 g"
+            },
+            {
+              "label": "Temperatura do Pit",
+              "value": "100 °C a 110 °C"
+            },
+            {
+              "label": "Interna máxima",
+              "value": "máx. 70 °C"
+            }
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "amount": 250,
+          "unit": "g",
+          "item": "Acém bovino moído (50% da base de carne)"
+        },
+        {
+          "amount": 250,
+          "unit": "g",
+          "item": "Peito bovino moído (50% da base de carne)"
+        },
+        {
+          "amount": 125,
+          "unit": "g",
+          "item": "Gordura bovina moída (25% sobre a carne)"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de chá",
+          "item": "Sal de parrilha e pimenta-do-reino moída grossa a gosto"
+        }
+      ],
+      "steps": [
+        "Misture delicadamente o acém (50%), o peito (50%) e a gordura (25%) sem compactar demais a carne.",
+        "Divida em discos de 140 g a 170 g e leve à geladeira por 15 min para firmar.",
+        "Estabilize o pit smoker entre 100 °C e 110 °C.",
+        "Tempere os discos com sal e pimenta apenas na hora de ir para a grelha.",
+        "Defume até atingir no máximo 70 °C de temperatura interna para manter o hambúrguer suculento (se quiser crosta extra, dê uma selada rápida em fogo alto no final)."
+      ],
+      "tips": "Nunca ultrapasse 70 °C internos no hambúrguer — acima disso a carne perde suculência rapidamente."
+    },
+    {
+      "id": "barriga-porco-torresmo",
+      "title": "Barriga de Porco / Torresmo (Pele Seca)",
+      "category": "bbq",
+      "subcategory": "Cortes & Defumados",
+      "flavorProfile": [
+        "crocante",
+        "defumado",
+        "suculento",
+        "bbq"
+      ],
+      "description": "Barriga de porco com técnica de secagem da pele por 2 dias na geladeira e proteção da carne com papel-alumínio na base para pururuca perfeita.",
+      "prepTime": "2 dias + forno/pit",
+      "servings": 6,
+      "servingLabel": "porções",
+      "difficulty": "Médio",
+      "tags": [
+        "BBQ",
+        "Suíno",
+        "Torresmo",
+        "Crocante"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 1.5,
+          "unit": "kg",
+          "item": "Barriga de porco com pele (em peça)"
+        },
+        {
+          "amount": 2,
+          "unit": "colheres de sopa",
+          "item": "Sal grosso ou sal de parrilha (para a pele e a carne)"
+        },
+        {
+          "amount": 1,
+          "unit": "colher de sopa",
+          "item": "Temperos secos a gosto (pimenta-do-reino, alho em pó ou dry rub na parte da carne)"
+        },
+        {
+          "amount": 1,
+          "unit": "folha",
+          "item": "Papel-alumínio resistente para envolver a base da carne"
+        }
+      ],
+      "steps": [
+        "Seque muito bem a pele com papel-toalha e deixe a peça destampada na geladeira com a gordura/pele virada para cima durante 2 dias para desidratar a pele.",
+        "Na hora de preparar, tempere apenas o lado da carne (evite molhar a pele seca).",
+        "Envolva a parte de baixo da peça com papel-alumínio cobrindo toda a carne e as laterais, deixando apenas a pele exposta no topo.",
+        "Asse ou leve ao pit até a carne ficar macia e finalize em temperatura alta para a pele secar e pururucar por completo.",
+        "Deixe descansar 10 min antes de cortar em cubos ou tiras crocantes."
+      ],
+      "tips": "Os 2 dias na geladeira com a gordura para cima são o segredo da crocância; o papel-alumínio na parte de baixo impede que a carne resseque ou queime enquanto a pele pururuca."
     }
   ]
 }
