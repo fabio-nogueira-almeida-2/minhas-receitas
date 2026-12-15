@@ -2401,7 +2401,17 @@
         "Deixe fermentar coberta até dobrar de volume (ou maturar na geladeira por 12–24 h para ainda mais sabor).",
         "Abra com as mãos empurrando o ar para as bordas, cubra com seu molho e recheio favoritos e asse na temperatura máxima do forno."
       ],
-      "tips": "Use o multiplicador 2x ou 3x para fazer mais discos para receber amigos!"
+      "tips": "Use o multiplicador 2x ou 3x para fazer mais discos para receber amigos!",
+      "references": [
+        {
+          "label": "Vídeo de Referência 1 — Massa de Pizza (YouTube)",
+          "url": "https://www.youtube.com/watch?v=K98cyNuFlfo"
+        },
+        {
+          "label": "Vídeo de Referência 2 — Massa de Pizza (YouTube)",
+          "url": "https://www.youtube.com/watch?v=Ndxopnpg7hA"
+        }
+      ]
     },
     {
       "id": "phillysteak-gorgonzola",
@@ -4101,6 +4111,10 @@
             {
               "label": "Interna máxima",
               "value": "máx. 70 °C"
+            },
+            {
+              "label": "Ponto p/ regenerar depois",
+              "value": "40 °C a 45 °C"
             }
           ]
         }
@@ -4134,7 +4148,7 @@
         "Tempere os discos com sal e pimenta apenas na hora de ir para a grelha.",
         "Defume até atingir no máximo 70 °C de temperatura interna para manter o hambúrguer suculento (se quiser crosta extra, dê uma selada rápida em fogo alto no final)."
       ],
-      "tips": "Nunca ultrapasse 70 °C internos no hambúrguer — acima disso a carne perde suculência rapidamente."
+      "tips": "Nunca ultrapasse 70 °C internos ao servir na hora. Se for regenerar o hambúrguer posteriormente, tire antes deixando o ponto interno entre 40 °C e 45 °C."
     },
     {
       "id": "barriga-porco-torresmo",
@@ -4237,6 +4251,199 @@
         {
           "label": "Vídeo de Referência — Iogurte Caseiro (YouTube Shorts)",
           "url": "https://youtube.com/shorts/yj70f9sqc5M?si=nr5G9-FSUtoQiYaU"
+        }
+      ]
+    },
+    {
+      "id": "pao-fermento-natural",
+      "title": "Pão com Fermento Natural (Levain)",
+      "category": "food",
+      "subcategory": "Comida",
+      "flavorProfile": [
+        "artesanal",
+        "crocante",
+        "fermentação natural",
+        "caseiro"
+      ],
+      "description": "Pão artesanal de fermentação natural com levain ativo, sovado na máquina de pão até o ponto véu e assado com casca crocante.",
+      "prepTime": "9h (fermentação)",
+      "servings": 1,
+      "servingLabel": "pão grande",
+      "difficulty": "Médio",
+      "tags": [
+        "Pães",
+        "Fermentação Natural",
+        "Forno",
+        "Caseiro"
+      ],
+      "image": "",
+      "referenceTables": [
+        {
+          "title": "Fórmulas de Massa (Levain)",
+          "subtitle": "Escolha a proporção desejada (opcional: 1,5 g fermento biológico)",
+          "rows": [
+            {
+              "label": "450 g Farinha Branca",
+              "value": "300 g água · 150 g levain · 7,5 g sal"
+            },
+            {
+              "label": "500 g Farinha Branca",
+              "value": "333 g água · 167 g levain · 8 g sal"
+            },
+            {
+              "label": "Mix Integral (600 g)",
+              "value": "400 g branca + 200 g integral · 400 g água · 200 g levain · 10 g sal"
+            }
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "amount": 500,
+          "unit": "g",
+          "item": "Farinha de trigo branca (ou 450 g / mix integral da tabela)"
+        },
+        {
+          "amount": 333,
+          "unit": "g",
+          "item": "Água (para hidratar toda a farinha)"
+        },
+        {
+          "amount": 167,
+          "unit": "g",
+          "item": "Levain ativo (fermento natural)"
+        },
+        {
+          "amount": 8,
+          "unit": "g",
+          "item": "Sal (7 a 8 g)"
+        }
+      ],
+      "steps": [
+        "Coloque o levain ativo na máquina de pão.",
+        "Adicione a farinha já hidratada com toda a água da receita e misture até ficar homogêneo.",
+        "Acrescente o sal e deixe sovando (apenas no modo de bater) até atingir o ponto véu, controlando para não subir demais a temperatura da massa.",
+        "Retire da máquina, transfira para uma vasilha e deixe descansar por aproximadamente 4 horas até aumentar de volume.",
+        "Tire da vasilha, enfarinhe a bancada, modele o pão e deixe fermentar novamente por 4 horas em temperatura ambiente.",
+        "Leve o pão por mais 1 hora na geladeira.",
+        "Retire, enfarinhe, faça o corte (scoring) e leve ao forno pré-aquecido em temperatura alta.",
+        "Asse por 10 minutos em temperatura alta e finalize por 30 minutos em temperatura média (ou 20 a 30 min se usar panela de pão)."
+      ],
+      "tips": "O ponto véu é fundamental para uma boa textura — evite que a massa aqueça demais durante a sova na máquina.",
+      "references": [
+        {
+          "label": "Pão de fermentação natural sovado na máquina de pão (YouTube)",
+          "url": "https://www.youtube.com/watch?v=IhYcBzW-7L4"
+        }
+      ]
+    },
+    {
+      "id": "pudim-leite-airfryer",
+      "title": "Pudim de Leite (Air Fryer)",
+      "category": "food",
+      "subcategory": "Comida",
+      "flavorProfile": [
+        "doce",
+        "cremoso",
+        "caramelizado",
+        "sobremesa"
+      ],
+      "description": "Pudim lisinho de leite condensado com gemas extras para máxima cremosidade, preparado na Air Fryer a 130–140 °C por 30 minutos.",
+      "prepTime": "40 min",
+      "servings": 8,
+      "servingLabel": "fatias",
+      "difficulty": "Fácil",
+      "tags": [
+        "Sobremesa",
+        "Air Fryer",
+        "Doce",
+        "Clássico"
+      ],
+      "image": "",
+      "referenceTables": [
+        {
+          "title": "Receita Inteira vs. Meia Receita",
+          "subtitle": "Air Fryer a 130 °C – 140 °C por 30 minutos",
+          "rows": [
+            {
+              "label": "Leite condensado",
+              "value": "1 caixinha (395 g)  //  200 g"
+            },
+            {
+              "label": "Ovos inteiros",
+              "value": "2 ovos  //  1 ovo"
+            },
+            {
+              "label": "Gemas",
+              "value": "4 gemas  //  2 gemas"
+            },
+            {
+              "label": "Leite",
+              "value": "450 ml  //  250 ml"
+            },
+            {
+              "label": "Calda (açúcar + água)",
+              "value": "300 g + 200 ml  //  150 g + 100 ml"
+            }
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "caixinha",
+          "item": "Leite condensado (meia receita: 200 g)"
+        },
+        {
+          "amount": 2,
+          "unit": "un",
+          "item": "Ovos inteiros (meia receita: 1 ovo)"
+        },
+        {
+          "amount": 4,
+          "unit": "un",
+          "item": "Gemas (meia receita: 2 gemas)"
+        },
+        {
+          "amount": 450,
+          "unit": "ml",
+          "item": "Leite integral (meia receita: 250 ml)"
+        },
+        {
+          "amount": 300,
+          "unit": "g",
+          "item": "Açúcar para a calda (meia receita: 150 g)"
+        },
+        {
+          "amount": 200,
+          "unit": "ml",
+          "item": "Água para a calda (meia receita: 100 ml)"
+        }
+      ],
+      "steps": [
+        "Prepare a calda derretendo o açúcar até caramelizar, adicione a água com cuidado e misture até dissolver; forre a forma.",
+        "Bata o leite condensado, os ovos, as gemas e o leite no liquidificador até ficar homogêneo.",
+        "Retire toda a espuma da superfície com uma colher (ou passe pela peneira) para o pudim ficar bem liso.",
+        "Despeje na forma caramelizada, cubra com papel-alumínio e leve à Air Fryer a 130 °C – 140 °C por 30 minutos.",
+        "Espere esfriar completamente e leve à geladeira por pelo menos 4 horas antes de desenformar."
+      ],
+      "tips": "Retirar a espuma antes de assar evita furinhos indesejados e garante um pudim super cremoso.",
+      "references": [
+        {
+          "label": "Vídeo de Referência 1 — Pudim (YouTube)",
+          "url": "https://www.youtube.com/watch?v=665qRlfQfAk"
+        },
+        {
+          "label": "Vídeo de Referência 2 — Pudim (YouTube)",
+          "url": "https://www.youtube.com/watch?v=WOrtpXIuApY"
+        },
+        {
+          "label": "Vídeo de Referência 3 — Pudim (YouTube)",
+          "url": "https://www.youtube.com/watch?v=zxpSY2lJR5E"
+        },
+        {
+          "label": "Pudim Gelado (YouTube)",
+          "url": "https://www.youtube.com/watch?v=l1RHDbMaUCI"
         }
       ]
     }
