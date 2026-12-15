@@ -1964,7 +1964,37 @@
         "Massa: misture água, manteiga/gordura, sal e farinha; sove até ficar lisa, abra e corte círculos (porções de 35 g a 45 g).",
         "Recheie com o recheio bem frio, feche fazendo a dobra (repulgue), pincele gema de ovo e asse em forno bem quente a 220 °C até dourar."
       ],
-      "tips": "Rechear com o preparo frio (ou de um dia para o outro) evita que a gordura derreta a massa antes de assar."
+      "tips": "Deixe dourar bem os vegetais e a carne até formar casca (fundo) na panela; jogue os temperos direto na panela com o fogo ligado; use gordura suficiente para o recheio firmar quando esfriar; pincele ovo antes de levar ao forno a 220 °C.",
+      "referenceTables": [
+        {
+          "title": "Proporções da Massa (Farinha / Gordura / Água)",
+          "subtitle": "Escolha o tamanho da fornada",
+          "rows": [
+            {
+              "label": "Fornada grande",
+              "value": "1000 g / 150 ml / 700 ml"
+            },
+            {
+              "label": "Fornada média",
+              "value": "500 g / 75 ml / 350 ml"
+            },
+            {
+              "label": "Fornada pequena",
+              "value": "250 g / 35 ml / 175 ml"
+            },
+            {
+              "label": "Porcionamento",
+              "value": "Bolinha 35 g · Disco 45 g"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "label": "Vídeo de Referência — Empanada de Carne (YouTube)",
+          "url": "https://youtu.be/1FtljvKmJZk?si=N2NfckX8qBxjUTEA"
+        }
+      ]
     },
     {
       "id": "empanada-milho",
@@ -4159,6 +4189,56 @@
         "Deixe descansar 10 min antes de cortar em cubos ou tiras crocantes."
       ],
       "tips": "Os 2 dias na geladeira com a gordura para cima são o segredo da crocância; o papel-alumínio na parte de baixo impede que a carne resseque ou queime enquanto a pele pururuca."
+    },
+    {
+      "id": "iogurte-caseiro",
+      "title": "Iogurte Natural Caseiro",
+      "category": "food",
+      "subcategory": "Comida",
+      "flavorProfile": [
+        "cremoso",
+        "fresco",
+        "natural",
+        "caseiro"
+      ],
+      "description": "Iogurte natural artesanal feito em casa com apenas 2 ingredientes: leite integral e um pote de iogurte natural puro.",
+      "prepTime": "15 min + fermentação",
+      "servings": 6,
+      "servingLabel": "porções",
+      "difficulty": "Fácil",
+      "tags": [
+        "Caseiro",
+        "Natural",
+        "Rápido",
+        "Vegetariano"
+      ],
+      "image": "",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "l",
+          "item": "Leite integral"
+        },
+        {
+          "amount": 1,
+          "unit": "pote",
+          "item": "Iogurte natural de dois ingredientes (leite e fermento lácteo)"
+        }
+      ],
+      "steps": [
+        "Aqueça 1 litro de leite até quase ferver (ou morno, ~45 °C — ponto em que você consegue manter o dedo limpo por 10 segundos sem queimar).",
+        "Se aqueceu até levantar fervura, espere esfriar até ficar morno (~45 °C) antes de misturar o fermento.",
+        "Dissolva o pote de iogurte natural de dois ingredientes em um pouco do leite morno e incorpore ao restante misturando suavemente.",
+        "Tampe o recipiente, envolva em um pano de prato ou coloque no forno desligado por 8 a 12 horas até firmar.",
+        "Leve à geladeira por pelo menos 4 horas antes de consumir."
+      ],
+      "tips": "Use sempre um iogurte natural de apenas 2 ingredientes (leite + fermento) para garantir a fermentação e uma textura bem cremosa.",
+      "references": [
+        {
+          "label": "Vídeo de Referência — Iogurte Caseiro (YouTube Shorts)",
+          "url": "https://youtube.com/shorts/yj70f9sqc5M?si=nr5G9-FSUtoQiYaU"
+        }
+      ]
     }
   ]
 }
