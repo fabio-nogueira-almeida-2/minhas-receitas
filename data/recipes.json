@@ -4446,6 +4446,134 @@
           "url": "https://www.youtube.com/watch?v=l1RHDbMaUCI"
         }
       ]
+    },
+    {
+      "id": "whisky-sour",
+      "title": "Whisky Sour",
+      "category": "drink",
+      "subcategory": "Sour / Clássico",
+      "baseSpirit": "Bourbon",
+      "flavorProfile": [
+        "cítrico",
+        "equilibrado",
+        "aveludado",
+        "clássico"
+      ],
+      "description": "Clássico sour de Bourbon com limão siciliano e xarope de açúcar, com opção de clara de ovo em dry shake para espuma aveludada.",
+      "prepTime": "3 min",
+      "servings": 1,
+      "servingLabel": "dose",
+      "difficulty": "Fácil",
+      "tags": [
+        "Whisky",
+        "Bourbon",
+        "Sour",
+        "Cítrico",
+        "Clássico"
+      ],
+      "image": "",
+      "cocktailDbQuery": "Whiskey Sour",
+      "visual": {
+        "glass": "rocks",
+        "liquidTop": "#E8A63A",
+        "liquidBottom": "#B56A14",
+        "ice": "large-cube",
+        "garnish": "lemon-twist"
+      },
+      "ingredients": [
+        {
+          "amount": 60,
+          "unit": "ml",
+          "item": "Bourbon Whisky"
+        },
+        {
+          "amount": 20,
+          "unit": "ml",
+          "item": "Suco de limão siciliano fresco"
+        },
+        {
+          "amount": 20,
+          "unit": "ml",
+          "item": "Xarope de açúcar (1:1)"
+        },
+        {
+          "amount": 1,
+          "unit": "un",
+          "item": "Clara de ovo (opcional, para espuma cremosa)"
+        }
+      ],
+      "steps": [
+        "Se usar clara de ovo, coloque todos os ingredientes na coqueteleira SEM gelo primeiro e bata vigorosamente (dry shake) para emulsionar.",
+        "Adicione bastante gelo na coqueteleira e bata novamente por 15 segundos.",
+        "Faça uma coagem dupla (strainer + peneira fina) para um copo baixo com gelo."
+      ],
+      "tips": "Bater primeiro sem gelo e depois com gelo (dry shake) deixa a espuma muito mais densa e aveludada."
+    },
+    {
+      "id": "xarope-de-acucar",
+      "title": "Xarope de Açúcar (Simples 1:1 & Duplo 2:1)",
+      "category": "drink",
+      "subcategory": "Base / Insumo",
+      "baseSpirit": "Sem Álcool",
+      "flavorProfile": [
+        "doce",
+        "neutro",
+        "base",
+        "coquetelaria"
+      ],
+      "description": "Base essencial para sours e coquetéis clássicos: água quente e açúcar na proporção 1:1 (simples) ou 2:1 (duplo).",
+      "prepTime": "5 min",
+      "servings": 1,
+      "servingLabel": "frasco (~160 ml)",
+      "difficulty": "Fácil",
+      "tags": [
+        "Base",
+        "Xarope",
+        "Clássico",
+        "Rápido"
+      ],
+      "image": "",
+      "visual": {
+        "glass": "coupe",
+        "liquidTop": "#F6E7C8",
+        "liquidBottom": "#DFC18A",
+        "ice": "none",
+        "garnish": "none"
+      },
+      "referenceTables": [
+        {
+          "title": "Proporções de Xarope",
+          "subtitle": "Misture com água quente até dissolver completamente",
+          "rows": [
+            {
+              "label": "Xarope Simples (1:1)",
+              "value": "100 ml água + 100 g açúcar"
+            },
+            {
+              "label": "Xarope Duplo (2:1)",
+              "value": "100 ml água + 200 g açúcar"
+            }
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "amount": 100,
+          "unit": "ml",
+          "item": "Água quente"
+        },
+        {
+          "amount": 100,
+          "unit": "g",
+          "item": "Açúcar refinado ou cristal (para xarope duplo, use 200 g)"
+        }
+      ],
+      "steps": [
+        "Misture a água quente com o açúcar em um recipiente limpo.",
+        "Mexa até o açúcar derreter por completo e o líquido ficar transparente.",
+        "Espere esfriar, transfira para uma garrafinha limpa e conserve na geladeira."
+      ],
+      "tips": "O xarope simples (1:1) é o padrão de sours como Whisky Sour, Mark Twain e Pisco Sour; o duplo (2:1) entrega mais corpo e dura mais tempo na geladeira."
     }
   ]
 }
